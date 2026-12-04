@@ -1231,7 +1231,7 @@ const indiaBatsmen = [
   'Washington Sundar',
   'Dhruv Jurel',
   'Nitish Kumar Reddy',
-  'Mohammed Siraj',
+  'Aakash Deep',
   'Gurnoor Brar',
   'Jasprit Bumrah',
 ];
@@ -1344,6 +1344,35 @@ const newZealandBatsmen = [
   "Kyle Jamieson",
   "Matt Henry",
   "Jacob Duffy"
+];
+
+
+const australiaBatsmen = [
+  "Travis Head",
+  "Matt Renshaw",
+  "Marnus Labuschagne",
+  "Cameron Green",
+  "Josh Inglis",
+  "Alex Carey",
+  "Cooper Connolly",
+  "Pat Cummins",
+  "Mitchell Starc",
+  "Nathan Lyon",
+  "Josh Hazlewood"
+];
+
+const southAfricaBatsmen = [
+  "Aiden Markram",
+  "Marques Ackerman",
+  "David Bedingham",
+  "Temba Bavuma",
+  "Matthew Breetzke",
+  "Ryan Rickelton",
+  "Wiaan Mulder",
+  "Marco Jansen",
+  "Simon Harmer",
+  "Gerald Coetzee",
+  "Kagiso Rabada"
 ];
 
 
