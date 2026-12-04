@@ -73,118 +73,66 @@
     <link rel="preload" as="image" href="./img/delhi.webp" />
 
     <link rel="stylesheet" href="css/apollo_stylesheet.css" />
+    <link rel="stylesheet" href="./public/css/doubletick.css" />
+    <script src="./public/js/doubletick.js"></script>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Hospital",
-        "name": "Indraprastha Apollo Hospital,New Delhi, India",
-        "image": "https://apollo-delhi.hosplan.com/img/delhi.webp",
-        "@id": "https://apollo-delhi.hosplan.com/",
-        "url": "https://apollo-delhi.hosplan.com/",
-        "telephone": "+91-9911163990",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Sarita Vihar, Mathura Road",
-          "addressLocality": "New Delhi",
-          "addressRegion": "Delhi",
-          "postalCode": "110076",
-          "addressCountry": "IN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "28.553502",
-          "longitude": "77.282402"
-        },
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "Sunday"
-          ],
-          "opens": "00:00",
-          "closes": "23:59"
-        },
-        "medicalSpecialty": [
-          "Cardiology",
-          "Orthopedic",
-          "General Surgery",
-          "Pediatrics",
-          "Emergency"
-        ]
-      }
-    </script>
-
     <style>
-      #main,
-      .err {
+      #main {
         display: none;
-      }
-
-      .err i {
-        font-style: normal;
-        font-size: 200px;
-      }
-
-      .midcontainer {
-        text-align: center;
-        margin-left: auto;
-        margin-right: auto;
       }
     </style>
 
-    <!-- Ip Lookup -->
+    <!-- Redirect visitors in India to the hospital information page -->
     <script>
+      function setVisible(selector, visible) {
+        const element = document.querySelector(selector);
+        if (element) {
+          element.style.display = visible ? "block" : "none";
+        }
+      }
+
       function ipLookUp() {
-        var xhttp = new XMLHttpRequest();
-        xhttp.onreadystatechange = function () {
-          if (this.readyState == 4 && this.status == 200) {
-            var response = JSON.parse(xhttp.response);
-            console.log("location responce ", response, response.country);
-            window.ttLocation = response.country;
-            if (response.country === "IN") {
-              // console.log("please redirect my page is https://devtest.intpatient.com/ip.html");
-              //window.location.href = "https://www.treatmenttraveller.com/";
-              document.title = "Page not found";
-              setVisible(".err", true);
-              setVisible("#loader", false);
-            } else {
-              setVisible("#main", true);
-              setVisible("#loader", false);
-              initChat();
-            }
+        const request = new XMLHttpRequest();
+
+        request.onreadystatechange = function () {
+          if (request.readyState !== 4) {
+            return;
           }
+
+          if (request.status !== 200) {
+            console.error(
+              "Could not determine visitor location.",
+              request.status,
+            );
+            return;
+          }
+
+          const response = JSON.parse(request.responseText);
+          window.ttLocation = response.country;
+
+          if (response.country === "IN") {
+            window.location.replace(
+              "https://www.hosplan.com/hospital/indraprastha-apollo-hospital-new-delhi/603931521338ee777603f270",
+            );
+            return;
+          }
+
+          setVisible("#main", true);
+          setVisible("#loader", false);
         };
-        xhttp.open(
+
+        request.open(
           "GET",
           "https://asia-east2-handy-amplifier-259811.cloudfunctions.net/geolocation",
           true,
         );
-        xhttp.send();
-      }
-      ipLookUp();
-      function onReady(callback) {
-        var intervalId = window.setInterval(function () {
-          if (document.getElementsByTagName("body")[0] !== undefined) {
-            window.clearInterval(intervalId);
-            callback.call(this);
-          }
-        }, 1000);
+        request.send();
       }
 
-      function setVisible(selector, visible) {
-        document.querySelector(selector).style.display = visible
-          ? "block"
-          : "none";
-      }
+      document.addEventListener("DOMContentLoaded", ipLookUp);
     </script>
   </head>
 
@@ -205,14 +153,6 @@
     <!-- End of Pre loader -->
 
     <div id="loader"></div>
-    <div class="err">
-      <div class="midcontainer">
-        <h1>Not found <span>:(</span></h1>
-        <p>Sorry, but the page you were trying to view does not exist.</p>
-
-        <i>404</i>
-      </div>
-    </div>
     <!--topbar-->
     <main id="main">
       <header>
@@ -273,7 +213,7 @@
                 style="color: white"
                 rel="noopener noreferrer"
                class="doubletick-trigger">
-                (+91) 99111 63990
+                (+91) 87968 54848
               </a>
             </div>
           </div>
@@ -361,7 +301,7 @@
             ><br />
             <button
               type="button"
-              class="btn btn-primary2"
+              class="btn btn-primary2 doubletick-trigger"
               rel="noopener noreferrer"
               aria-label="link-referel"
               onclick="trackConversion()"
@@ -489,7 +429,7 @@
                   <h1 class="card-title">Dr. Amita Mahajan</h1>
                   <p class="card-text">Oncology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -524,7 +464,7 @@
                   <h1 class="card-title">Dr. Dipanjan Panda</h1>
                   <p class="card-text">Oncology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -558,7 +498,7 @@
                   <h1 class="card-title">Dr. Ganesh Jadhav</h1>
                   <p class="card-text">Oncology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -594,7 +534,7 @@
                   <h1 class="card-title">Dr. P K Das</h1>
                   <p class="card-text">Oncology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -627,7 +567,7 @@
                   <h1 class="card-title">Dr. Praveen Kumar Garg</h1>
                   <p class="card-text">Oncology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -660,7 +600,7 @@
                   <h1 class="card-title">Dr. Ramesh Sarin</h1>
                   <p class="card-text">Oncology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -693,7 +633,7 @@
                   <h1 class="card-title">Dr. Robin Khosa</h1>
                   <p class="card-text">Oncology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -726,7 +666,7 @@
                   <h1 class="card-title">Dr. Ruquaya Ahmad Mir</h1>
                   <p class="card-text">Oncology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -759,7 +699,7 @@
                   <h1 class="card-title">Dr. Sameer Kaul</h1>
                   <p class="card-text">Oncology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -792,7 +732,7 @@
                   <h1 class="card-title">Dr. Sarika Gupta</h1>
                   <p class="card-text">Oncology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -825,7 +765,7 @@
                   <h1 class="card-title">Dr. Shishir Seth</h1>
                   <p class="card-text">Oncology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -858,7 +798,7 @@
                   <h1 class="card-title">Dr Rajinder Kaur Saggu</h1>
                   <p class="card-text">Oncology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -891,7 +831,7 @@
                   <h1 class="card-title">Dr spana Manocha Verma</h1>
                   <p class="card-text">Oncology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -924,7 +864,7 @@
                   <h1 class="card-title">Dr Vikram Pratap Singh</h1>
                   <p class="card-text">Oncology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -957,7 +897,7 @@
                   <h1 class="card-title">Dr. Harsh Dua</h1>
                   <p class="card-text">Oncology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1022,7 +962,7 @@
                   <h1 class="card-title">Dr. Anoop K Ganjoo</h1>
                   <p class="card-text">Cardiology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1057,7 +997,7 @@
                   <h1 class="card-title">Dr. Amit Mittal</h1>
                   <p class="card-text">Cardiology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1091,7 +1031,7 @@
                   <h1 class="card-title">Dr. K K Kapur</h1>
                   <p class="card-text">Cardiology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1130,7 +1070,7 @@
                   <h1 class="card-title">Dr. Col V Hariharan</h1>
                   <p class="card-text">Cardiology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1163,7 +1103,7 @@
                   <h1 class="card-title">Dr. Mukesh Goel</h1>
                   <p class="card-text">Cardiology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1197,7 +1137,7 @@
                   <h1 class="card-title">Dr. Prashanta Kumar</h1>
                   <p class="card-text">Cardiology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1264,7 +1204,7 @@
                   <h1 class="card-title">Dr. Anoop Kohli</h1>
                   <p class="card-text">Neurology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1298,7 +1238,7 @@
                   <h1 class="card-title">Dr. Charu Gauba</h1>
                   <p class="card-text">Neurology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1332,7 +1272,7 @@
                   <h1 class="card-title">Dr. Mukul Varma</h1>
                   <p class="card-text">Neurology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1365,7 +1305,7 @@
                   <h1 class="card-title">Dr. Mukul Varma</h1>
                   <p class="card-text">Neurology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1398,7 +1338,7 @@
                   <h1 class="card-title">Dr Pushpendra Nath</h1>
                   <p class="card-text">Neurology</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1469,7 +1409,7 @@
                   <h1 class="card-title">Dr. Chander Shekar</h1>
                   <p class="card-text">Orthopedic</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1503,7 +1443,7 @@
                   <h1 class="card-title">Dr. Harsh Bhargava</h1>
                   <p class="card-text">Orthopedic</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1537,7 +1477,7 @@
                   <h1 class="card-title">Dr. Havind Tandon</h1>
                   <p class="card-text">Orthopedic</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1575,7 +1515,7 @@
                   <h1 class="card-title">Dr. Raju Vaishya</h1>
                   <p class="card-text">Orthopedic</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1609,7 +1549,7 @@
                   <h1 class="card-title">Dr. Ramani Narasimhan</h1>
                   <p class="card-text">Orthopedic</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1643,7 +1583,7 @@
                   <h1 class="card-title">Dr. Vibhu Bahl</h1>
                   <p class="card-text">Orthopedic</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1676,7 +1616,7 @@
                   <h1 class="card-title">Dr. Vinod Sukhija</h1>
                   <p class="card-text">Orthopedic</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1709,7 +1649,7 @@
                   <h1 class="card-title">Dr. M N Sehar</h1>
                   <p class="card-text">Orthopedic</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1742,7 +1682,7 @@
                   <h1 class="card-title">Dr. Yash Gulati</h1>
                   <p class="card-text">Orthopedic</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1777,7 +1717,7 @@
                   <h1 class="card-title">Dr. Prof Amit Kumar</h1>
                   <p class="card-text">Orthopedic</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1843,7 +1783,7 @@
                   <h1 class="card-title">Dr. S N Mehta</h1>
                   <p class="card-text">Kidney Transplant</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1877,7 +1817,7 @@
                   <h1 class="card-title">Dr. Sandeep Guleria</h1>
                   <p class="card-text">Kidney Transplant</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -1910,7 +1850,7 @@
                   <h1 class="card-title">Dr. Neerav Goyal</h1>
                   <p class="card-text">Liver Transplant</p>
                   <button
-                    class="dr_btn"
+                    class="dr_btn doubletick-trigger"
                     onclick="trackConversion()"
                     rel="noopener noreferrer"
                     aria-label="link-referel"
@@ -2188,67 +2128,6 @@
           </div>
         </div>
       </section>
-
-      <section id="corner-drawer">
-        <button
-          id="openBtn"
-          class="btn doubletick-trigger"
-          style="background: #25d366"
-          rel="noopener noreferrer"
-        >
-          <i class="fab fa-whatsapp fa-4x" style="color: #fff"></i>
-        </button>
-      </section>
-      <!--sidebar-->
-
-      <!-- <div id="sidebar" class="drawer">
-        <div class="drawer-content">
-          <button id="closeBtn">Close</button>
-          <h2>Drawer  Content</h2>
-          <p>This is a sliding drawer from the bottom.</p>
-        </div>
-      </div> -->
-      <!-- <div id="sidebar"> -->
-
-      <!--slider inner  contant -->
-      <!-- <div class="container text-center sidebar-top">
-      <a aria-label="alpx" class="text-left" style="cursor:pointer;" onclick="closeNav()" href="#stop"><i
-          class="fa fa-close " style="color:#ffffff"></i>
-      </a>
-      <div class="container">
-        <div class="row">
-          <div class="col">
-            <div class="background-div text-center text-white">
-            </div>
-          </div>
-        </div>
-      </div>
-
-
-
-
-
-      <div class="content">
-        <p class="sidebar_top_font"> Indraprastha Apollo Hospital, NH-19, New Delhi, Delhi 110076.</p>
-      </div>
-    </div>
-    <div class="container text-center sidebar-middle">
-      <span class="sidebar-span">International Patient Services</span><br>
-      <h1 class="sidebar-h1">24 x 7
-        Live
-        Support</h1><br>
-      <span class="sidebar_end_span ">Get appointments, Tele-consultation, Visa Support and all International Patient
-        Services </span><br>
-      <button class="sidebar-button"> <i class="fab fa-whatsapp "
-          style="font-size:48px;"></i>Connect On Whatsapp</button>
-    </div>
-  </div> -->
-
-      <!-- xms -->
-
-      <!-- <div id="main-content text-center" class="xmx">
-    <div class="btn btn-info" onclick="openNav()"> Sidebar</div>
-  </div> -->
 
       <h2 class="heading">
         <span class=""> Hotels and Guest Houses at all budget </span>
@@ -2654,7 +2533,7 @@
                 rel="noopener noreferrer"
                 aria-label="link-referel"
               >
-                <i class="fa fa-phone"> ​</i> (+91) 99111 63990
+                <i class="fa fa-phone"> ​</i> (+91) 87968 54848
               </p>
               <img
                 class="footer_logo"
@@ -2781,18 +2660,6 @@
     </script>
 
     <script>
-      function openNav() {
-        document.getElementById("sidebar").style.width = "40%";
-        /*   setTimeout(function() {
-           document.getElementById("sidebar").style.width = "0";
-         }, 15000); // Close sidebar after 15 seconds
-        */
-      }
-
-      function closeNav() {
-        document.getElementById("sidebar").style.width = "0";
-      }
-
       // function changeTab(event, tabId) {
       //   // Get all the tabs and tab content elements
 
@@ -2902,27 +2769,11 @@
       gtag("config", "AW-922729084");
     </script>
 
-    <!-- Zoho Chat -->
-    <script>
-      window.$zoho = window.$zoho || {};
-      $zoho.salesiq = $zoho.salesiq || { ready: function () {} };
-    </script>
-    <script
-      id="zsiqscript"
-      src="https://salesiq.zohopublic.in/widget?wc=siqa53dfe61d6d76f5e682783d1725f3ea043af0fe51234cc5be1e3fccb53b8966f"
-      defer
-    ></script>
-
     <script>
       function trackConversion() {
         gtag("event", "conversion", {
           send_to: "AW-922729084/CONVERSION_LABEL",
         });
-
-        // Optional: also open Zoho chat
-        if (window.$zoho && $zoho.salesiq) {
-          $zoho.salesiq.floatwindow.visible("show");
-        }
       }
     </script>
     <script type="text/javascript" async defer>
