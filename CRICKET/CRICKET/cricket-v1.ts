@@ -367,7 +367,7 @@ class Team {
 
 class Match {
   England: Team;
-  NewZealand: Team;
+  India: Team;
   totalOvers: number;
   maxBallsPerDay: number;
   days: number;
@@ -375,7 +375,7 @@ class Match {
 
   constructor(targetScore: number) {
     this.England = new Team("England");
-    this.NewZealand = new Team("NewZealand");
+    this.India = new Team("India");
     this.totalOvers = 90 * 5;
     this.maxBallsPerDay = 90 * 6;
     this.days = 5;
@@ -397,23 +397,22 @@ class Match {
       "Josh Tongue",
     ];
 
-    const newZealandBatsmen = [
-      "Tom Latham",
-      "Devon Conway",
-      "Henry Nicholls",
-      "Rachin Ravindra",
-      "Daryl Mitchell",
-      "Tom Blundell",
-      "Glenn Phillips",
-      "Nathan Smith",
-      "Kyle Jamieson",
-      "Matt Henry",
-      "Jacob Duffy",
+    const indiaBatsmen = [
+      "Yashaswi Jaiswal",
+      "KL Rahul",
+      "Shubman Gill (c)",
+      "Devdutt Padikkal",
+      "Rishabh Pant",
+      "Washington Sundar",
+      "Dhruv Jurel",
+      "Nitish Kumar Reddy",
+      "Aakash Deep",
+      "Gurnoor Brar",
+      "Jasprit Bumrah",
     ];
+    const team = isEngland ? this.England : this.India;
 
-    const team = isEngland ? this.England : this.NewZealand;
-
-    const batsmenNames = isEngland ? englandBatsmen : newZealandBatsmen;
+    const batsmenNames = isEngland ? englandBatsmen : indiaBatsmen;
 
     batsmenNames.forEach((name) => {
       let batsman = new Player(name, true, isEngland, team);
@@ -425,15 +424,15 @@ class Match {
 
   async playMatch() {
     this.createTeam("England", true);
-    this.createTeam("NewZealand", false);
+    this.createTeam("India", false);
 
     console.log(`England's First Innings`);
 
     await this.England.batInInnings(this.targetScore, false);
 
-    console.log(`NewZealand's First Innings`);
+    console.log(`India's First Innings`);
 
-    await this.NewZealand.batInInnings(this.England.totalRuns, true);
+    await this.India.batInInnings(this.England.totalRuns, true);
 
     this.getResult();
   }
@@ -441,15 +440,15 @@ class Match {
   getResult() {
     console.log("Match Results:");
 
-    if (this.England.totalRuns > this.NewZealand.totalRuns) {
+    if (this.England.totalRuns > this.India.totalRuns) {
       console.log(
         `Congratulations England won by ${
-          this.England.totalRuns - this.NewZealand.totalRuns
+          this.England.totalRuns - this.India.totalRuns
         } runs`,
       );
-    } else if (this.NewZealand.totalRuns > this.England.totalRuns) {
+    } else if (this.India.totalRuns > this.England.totalRuns) {
       console.log(
-        `Congratulations NewZealand won by ${10 - this.NewZealand.wickets} wickets`,
+        `Congratulations India won by ${10 - this.India.wickets} wickets`,
       );
     } else {
       console.log("It's a draw.");
@@ -465,11 +464,11 @@ class Match {
     );
 
     console.log(
-      `NewZealand's Final Score: ${this.NewZealand.totalRuns} Runs, Wickets: ${
-        this.NewZealand.wickets
-      } (${this.NewZealand.getOvers()} Overs) | Run Rate: ${this.NewZealand.getRunRate(
-        Number(this.NewZealand.getOvers()),
-        this.NewZealand.totalRuns,
+      `India's Final Score: ${this.India.totalRuns} Runs, Wickets: ${
+        this.India.wickets
+      } (${this.India.getOvers()} Overs) | Run Rate: ${this.India.getRunRate(
+        Number(this.India.getOvers()),
+        this.India.totalRuns,
       )}`,
     );
   }
@@ -488,9 +487,9 @@ match.playMatch().then(() => {
     );
   });
 
-  console.log("\n========== NewZealand SCORECARD ==========\n");
+  console.log("\n========== India SCORECARD ==========\n");
 
-  match.NewZealand.players.forEach((player) => {
+  match.India.players.forEach((player) => {
     console.log(
       `${player.name} - ${player.runs} (${player.ballsFaced}) ${
         player.isOut ? "OUT" : "NOT OUT"
@@ -501,6 +500,6 @@ match.playMatch().then(() => {
   console.log("\n========== England FALL OF WICKETS ==========\n");
   match.England.showFallOfWickets();
 
-  console.log("\n========== NewZealand FALL OF WICKETS ==========\n");
-  match.NewZealand.showFallOfWickets();
+  console.log("\n========== India FALL OF WICKETS ==========\n");
+  match.India.showFallOfWickets();
 });

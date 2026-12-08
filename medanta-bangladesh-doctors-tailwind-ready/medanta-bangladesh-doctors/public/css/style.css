@@ -1320,3 +1320,232 @@ img {
         line-height: 1;
     }
 }
+
+.whatsapp-drawer-trigger {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 60;
+    display: flex;
+    width: 300px;
+    min-height: 145px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    border-radius: 18px;
+    background: #f04e30;
+    color: #fff;
+    border: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 12px 32px rgba(15, 35, 60, 0.24);
+}
+
+.whatsapp-drawer-trigger:focus-visible,
+.whatsapp-drawer-close:focus-visible,
+.whatsapp-drawer-action:focus-visible {
+    outline: 3px solid #10243e;
+    outline-offset: 3px;
+}
+
+.whatsapp-drawer-trigger[hidden] {
+    display: none !important;
+}
+
+.whatsapp-drawer-panel {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 10000;
+    width: min(360px, calc(100vw - 24px));
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 28px 20px 20px;
+    border-radius: 20px;
+    background: #f04e30;
+    color: #fff;
+    box-shadow: 0 24px 48px rgba(15, 35, 60, 0.32);
+    animation: whatsapp-drawer-enter 240ms ease-out both;
+}
+
+.whatsapp-drawer-panel[hidden] {
+    display: none !important;
+}
+
+.whatsapp-drawer-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    cursor: pointer;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.whatsapp-drawer-panel .whatsapp-drawer-logo {
+    margin: 0 auto 16px;
+}
+
+.whatsapp-drawer-panel .whatsapp-drawer-info {
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.whatsapp-drawer-action {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.whatsapp-drawer-action:hover {
+    background: rgba(255, 255, 255, 0.24);
+    color: #fff;
+}
+
+@keyframes whatsapp-drawer-enter {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .whatsapp-drawer-panel {
+        animation: none;
+    }
+}
+
+.whatsapp-drawer-logo {
+    display: block;
+    width: 80px;
+    height: 60px;
+    padding: 5px;
+    border-radius: 7px;
+    background: #fff;
+    object-fit: contain;
+}
+
+.whatsapp-drawer-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+}
+
+.whatsapp-drawer-info .fa-whatsapp {
+    flex: 0 0 34px;
+    font-size: 34px;
+}
+
+.whatsapp-drawer-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.whatsapp-drawer-support {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.whatsapp-drawer-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 20px;
+}
+
+.whatsapp-drawer-company {
+    font-size: 12px;
+    line-height: 14px;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+
+
+@media (max-width: 480px) {
+    .whatsapp-drawer-trigger {
+        right: 12px;
+        bottom: max(12px, env(safe-area-inset-bottom, 0px));
+        width: min(270px, calc(100vw - 24px));
+        min-height: 130px;
+        padding: 11px 12px;
+    }
+
+    .whatsapp-drawer-panel {
+        right: 12px;
+        bottom: max(12px, env(safe-area-inset-bottom, 0px));
+        left: 12px;
+        width: auto;
+    }
+
+    .whatsapp-drawer-logo {
+        width: 73px;
+        height: 53px;
+    }
+
+    .whatsapp-drawer-title {
+        font-size: 14px;
+        line-height: 16px;
+    }
+
+    .whatsapp-drawer-company {
+        font-size: 10px;
+        line-height: 12px;
+    }
+}
+
+
+
+.medanta-topbar-inner {
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: center;
+}
+
+.medanta-topbar {
+    background-color: #10243e;
+    color: #fff;
+}
+
+@media (min-width: 640px) {
+    .medanta-topbar-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 16px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        text-align: left;
+    }
+}

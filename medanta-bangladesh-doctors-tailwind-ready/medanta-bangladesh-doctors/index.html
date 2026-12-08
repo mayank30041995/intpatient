@@ -38,8 +38,6 @@
       />
     </noscript>
     <link rel="stylesheet" href="public/css/style.css" />
-    <link rel="stylesheet" href="public/css/doubletick.css" />
-    <script src="public/js/doubletick.js"></script>
 
     <!-- <script>
     tailwind.config = {
@@ -106,18 +104,24 @@
   </head>
 
   <body class="bg-white text-slate-800">
-    <div class="bg-ink text-white">
+    <div class="medanta-topbar">
       <div
-        class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 text-xs sm:text-sm"
+        class="medanta-topbar-inner mx-auto flex max-w-7xl items-center gap-2 px-4"
       >
-        <span>বাংলাদেশের রোগীদের জন্য বাংলা ভাষায় মেডিক্যাল কো-অর্ডিনেশন</span>
+        <span class="text-xs leading-relaxed text-slate-200 sm:text-sm">
+          বাংলাদেশ থেকে ভারতে চিকিৎসা নিতে আসা রোগীদের জন্য সমন্বিত সহায়তা
+        </span>
         <a
-          class="doubletick-trigger font-bold text-emerald-300"
-          href="#"
+          class="inline-flex max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-green-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-green-700 sm:text-sm"
+          href="https://what.sapp.link/medanta"
           target="_blank"
-          ><i class="fa fa-whatsapp fa-btn" style="font-size: 16px"></i
-          >&nbsp;WhatsApp করুন +91 87968 54646 →</a
+          rel="noopener noreferrer"
         >
+          <i class="fa fa-whatsapp" aria-hidden="true"></i>
+          <span>WhatsApp করুন</span>
+          <span class="font-medium">+91 87968 54646</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
 
@@ -149,15 +153,30 @@
         <nav
           class="hidden items-center gap-6 text-sm font-semibold text-slate-600 lg:flex"
         >
-          <a href="#doctors" class="hover:text-medanta">Doctors</a
-          ><a href="#specialities" class="hover:text-medanta">Specialities</a
-          ><a href="#journey" class="hover:text-medanta">Patient Journey</a
-          ><a href="#faq" class="hover:text-medanta">FAQ</a>
+          <a
+            href="#doctors"
+            class="hover:text-medanta"
+            rel="noopener noreferrer"
+            >Doctors</a
+          ><a
+            href="#specialities"
+            class="hover:text-medanta"
+            rel="noopener noreferrer"
+            >Specialities</a
+          ><a
+            href="#journey"
+            class="hover:text-medanta"
+            rel="noopener noreferrer"
+            >Patient Journey</a
+          ><a href="#faq" class="hover:text-medanta" rel="noopener noreferrer"
+            >FAQ</a
+          >
         </nav>
         <a
-          href="#"
+          href="https://what.sapp.link/medanta"
           target="_blank"
-          class="doubletick-trigger rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-extrabold text-white shadow"
+          class="rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-extrabold text-white shadow"
+          rel="noopener noreferrer"
         >
           <i class="fa fa-whatsapp fa-btn" style="font-size: 16px"></i>&nbsp;
           বাংলায় কথা বলুন</a
@@ -177,14 +196,14 @@
             <h1
               class="mt-5 text-4xl font-black leading-[1.08] text-ink md:text-6xl"
             >
-              End-to-End International Patient Support for Your Medanta Journey
+              Medanta – The Medicity, Gurugram
             </h1>
             <p
               class="mt-5 max-w-2xl text-lg leading-8 text-slate-650 md:text-xl"
             >
-              বাংলাদেশের রোগীদের উপযুক্ত Medanta specialist-এর সাথে সংযোগ,
-              অ্যাপয়েন্টমেন্ট সমন্বয় এবং ভারতে চিকিৎসার পুরো যাত্রা পরিকল্পনা
-              করতে সহায়তা করি।
+              We provide assistance in connecting with Medanta's specialist
+              doctors, coordinating appointments, and assisting them at every
+              step of their treatment in India.
             </p>
             <div
               class="mt-7 rounded-2xl border border-slate-200 bg-white/90 p-5 shadow-soft"
@@ -200,17 +219,19 @@
             </div>
             <div class="mt-7 flex flex-wrap gap-3">
               <a
-                href="#"
+                href="https://what.sapp.link/medanta"
                 target="_blank"
-                class="doubletick-trigger rounded-2xl bg-emerald-500 px-6 py-4 font-extrabold text-white shadow-lg"
+                class="rounded-2xl bg-emerald-500 px-6 py-4 font-extrabold text-white shadow-lg"
+                rel="noopener noreferrer"
               >
                 <i class="fa fa-whatsapp fa-btn" style="font-size: 20px"></i>
-                বাংলায় Medical Coordinator-এর সাথে কথা বলুন</a
+                Speak to the Medical Coordinator in Bengali</a
               >
               <a
                 href="#doctors"
                 class="rounded-2xl border border-slate-300 bg-white px-6 py-4 font-extrabold text-ink"
-                >Medanta Doctors দেখুন</a
+                rel="noopener noreferrer"
+                >Visit Medanta Doctors</a
               >
             </div>
             <div
@@ -351,10 +372,10 @@
               </div>
 
               <a
-                href="#"
+                href="https://what.sapp.link/medanta"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="doubletick-trigger flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-green-600 text-white font-bold hover:bg-green-700 transition whitespace-nowrap"
+                class="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-green-600 text-white font-bold hover:bg-green-700 transition whitespace-nowrap"
               >
                 <i class="fa fa-whatsapp"></i>
 
@@ -386,6 +407,7 @@
             <a
               href="#cardiac"
               class="rounded-2xl bg-white p-5 shadow-sm justify-center items-center text-center flex flex-col"
+              rel="noopener noreferrer"
             >
               <div class="text-7xl">❤️</div>
               <p class="mt-3 font-black text-ink">Cardiac Sciences</p>
@@ -396,6 +418,7 @@
             <a
               href="#cancer"
               class="rounded-2xl bg-white p-5 shadow-sm justify-center items-center text-center flex flex-col"
+              rel="noopener noreferrer"
             >
               <div class="text-7xl">🎗️</div>
               <p class="mt-3 font-black text-ink">Cancer Care</p>
@@ -406,6 +429,7 @@
             <a
               href="#neuro"
               class="rounded-2xl bg-white p-5 shadow-sm justify-center items-center text-center flex flex-col"
+              rel="noopener noreferrer"
             >
               <div class="text-7xl">🧠</div>
               <p class="mt-3 font-black text-ink">Neurosciences</p>
@@ -416,6 +440,7 @@
             <a
               href="#ortho"
               class="rounded-2xl bg-white p-5 shadow-sm justify-center items-center text-center flex flex-col"
+              rel="noopener noreferrer"
             >
               <div class="text-7xl">🦴</div>
               <p class="mt-3 font-black text-ink">Bone & Joint</p>
@@ -426,6 +451,7 @@
             <a
               href="#liver"
               class="rounded-2xl bg-white p-5 shadow-sm justify-center items-center text-center flex flex-col"
+              rel="noopener noreferrer"
             >
               <div class="text-7xl">🫀</div>
               <p class="mt-3 font-black text-ink">Liver & Digestive</p>
@@ -436,6 +462,7 @@
             <a
               href="#kidney"
               class="rounded-2xl bg-white p-5 shadow-sm justify-center items-center text-center flex flex-col"
+              rel="noopener noreferrer"
             >
               <div class="text-7xl">🩺</div>
               <p class="mt-3 font-black text-ink">Kidney & Urology</p>
@@ -496,9 +523,10 @@
                   Cardiovascular & Cardiothoracic Surgery
                 </p>
                 <a
-                  class="doubletick-trigger mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
+                  class="mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
                   target="_blank"
-                  href="#"
+                  href="https://what.sapp.link/medanta"
+                  rel="noopener noreferrer"
                   ><i class="fa fa-whatsapp fa-btn" style="font-size: 14px"></i
                   >&nbsp;Appointment on WhatsApp</a
                 >
@@ -523,9 +551,10 @@
                   Cardiovascular Surgery
                 </p>
                 <a
-                  class="doubletick-trigger mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
+                  class="mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
                   target="_blank"
-                  href="#"
+                  href="https://what.sapp.link/medanta"
+                  rel="noopener noreferrer"
                   ><i class="fa fa-whatsapp fa-btn" style="font-size: 14px"></i
                   >&nbsp;Appointment on WhatsApp</a
                 >
@@ -552,9 +581,10 @@
                   GI Surgery & Digestive Diseases
                 </p>
                 <a
-                  class="doubletick-trigger mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
+                  class="mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
                   target="_blank"
-                  href="#"
+                  href="https://what.sapp.link/medanta"
+                  rel="noopener noreferrer"
                   ><i class="fa fa-whatsapp fa-btn" style="font-size: 14px"></i
                   >&nbsp;Appointment on WhatsApp</a
                 >
@@ -581,9 +611,10 @@
                   Cardiac Surgery
                 </p>
                 <a
-                  class="doubletick-trigger mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
+                  class="mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
                   target="_blank"
-                  href="#"
+                  href="https://what.sapp.link/medanta"
+                  rel="noopener noreferrer"
                   ><i class="fa fa-whatsapp fa-btn" style="font-size: 14px"></i
                   >&nbsp;Appointment on WhatsApp</a
                 >
@@ -609,9 +640,10 @@
                 <h3 class="mt-2 text-xl font-black text-ink">Dr. Ashok</h3>
                 <p class="mt-1 text-sm leading-6 text-slate-600">Oncology</p>
                 <a
-                  class="doubletick-trigger mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
+                  class="mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
                   target="_blank"
-                  href="#"
+                  href="https://what.sapp.link/medanta"
+                  rel="noopener noreferrer"
                   ><i class="fa fa-whatsapp fa-btn" style="font-size: 14px"></i
                   >&nbsp;Appointment on WhatsApp</a
                 >
@@ -636,9 +668,10 @@
                 </h3>
                 <p class="mt-1 text-sm leading-6 text-slate-600">Oncology</p>
                 <a
-                  class="doubletick-trigger mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
+                  class="mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
                   target="_blank"
-                  href="#"
+                  href="https://what.sapp.link/medanta"
+                  rel="noopener noreferrer"
                   ><i class="fa fa-whatsapp fa-btn" style="font-size: 14px"></i
                   >&nbsp;Appointment on WhatsApp</a
                 >
@@ -665,9 +698,10 @@
                   Paediatric Oncology & Haematology
                 </p>
                 <a
-                  class="doubletick-trigger mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
+                  class="mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
                   target="_blank"
-                  href="#"
+                  href="https://what.sapp.link/medanta"
+                  rel="noopener noreferrer"
                   ><i class="fa fa-whatsapp fa-btn" style="font-size: 14px"></i
                   >&nbsp;Appointment on WhatsApp</a
                 >
@@ -694,9 +728,10 @@
                   Radiation Oncology
                 </p>
                 <a
-                  class="doubletick-trigger mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
+                  class="mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
                   target="_blank"
-                  href="#"
+                  href="https://what.sapp.link/medanta"
+                  rel="noopener noreferrer"
                   ><i class="fa fa-whatsapp fa-btn" style="font-size: 14px"></i
                   >&nbsp;Appointment on WhatsApp</a
                 >
@@ -726,9 +761,10 @@
                   Orthopaedics & Joint Replacement
                 </p>
                 <a
-                  class="doubletick-trigger mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
+                  class="mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
                   target="_blank"
-                  href="#"
+                  href="https://what.sapp.link/medanta"
+                  rel="noopener noreferrer"
                   ><i class="fa fa-whatsapp fa-btn" style="font-size: 14px"></i
                   >&nbsp;Appointment on WhatsApp</a
                 >
@@ -755,9 +791,10 @@
                   Orthopaedics
                 </p>
                 <a
-                  class="doubletick-trigger mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
+                  class="mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
                   target="_blank"
-                  href="#"
+                  href="https://what.sapp.link/medanta"
+                  rel="noopener noreferrer"
                   ><i class="fa fa-whatsapp fa-btn" style="font-size: 14px"></i
                   >&nbsp;Appointment on WhatsApp</a
                 >
@@ -784,9 +821,10 @@
                   Orthopaedics
                 </p>
                 <a
-                  class="doubletick-trigger mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
+                  class="mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
                   target="_blank"
-                  href="#"
+                  href="https://what.sapp.link/medanta"
+                  rel="noopener noreferrer"
                   ><i class="fa fa-whatsapp fa-btn" style="font-size: 14px"></i
                   >&nbsp;Appointment on WhatsApp</a
                 >
@@ -813,9 +851,10 @@
                   Orthopaedics
                 </p>
                 <a
-                  class="doubletick-trigger mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
+                  class="mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
                   target="_blank"
-                  href="#"
+                  href="https://what.sapp.link/medanta"
+                  rel="noopener noreferrer"
                   ><i class="fa fa-whatsapp fa-btn" style="font-size: 14px"></i
                   >&nbsp;Appointment on WhatsApp</a
                 >
@@ -841,9 +880,10 @@
                 <h3 class="mt-2 text-xl font-black text-ink">Dr. Arun Garg</h3>
                 <p class="mt-1 text-sm leading-6 text-slate-600">Neurology</p>
                 <a
-                  class="doubletick-trigger mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
+                  class="mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
                   target="_blank"
-                  href="#"
+                  href="https://what.sapp.link/medanta"
+                  rel="noopener noreferrer"
                   ><i class="fa fa-whatsapp fa-btn" style="font-size: 14px"></i
                   >&nbsp;Appointment on WhatsApp</a
                 >
@@ -868,9 +908,10 @@
                   Neurosurgery
                 </p>
                 <a
-                  class="doubletick-trigger mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
+                  class="mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
                   target="_blank"
-                  href="#"
+                  href="https://what.sapp.link/medanta"
+                  rel="noopener noreferrer"
                   ><i class="fa fa-whatsapp fa-btn" style="font-size: 14px"></i
                   >&nbsp;Appointment on WhatsApp</a
                 >
@@ -895,9 +936,10 @@
                 </h3>
                 <p class="mt-1 text-sm leading-6 text-slate-600">Neurology</p>
                 <a
-                  class="doubletick-trigger mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
+                  class="mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
                   target="_blank"
-                  href="#"
+                  href="https://what.sapp.link/medanta"
+                  rel="noopener noreferrer"
                   ><i class="fa fa-whatsapp fa-btn" style="font-size: 14px"></i
                   >&nbsp;Appointment on WhatsApp</a
                 >
@@ -924,9 +966,10 @@
                   Neurointervention
                 </p>
                 <a
-                  class="doubletick-trigger mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
+                  class="mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
                   target="_blank"
-                  href="#"
+                  href="https://what.sapp.link/medanta"
+                  rel="noopener noreferrer"
                   ><i class="fa fa-whatsapp fa-btn" style="font-size: 14px"></i
                   >&nbsp;Appointment on WhatsApp</a
                 >
@@ -956,9 +999,10 @@
                   Liver Transplant & HPB Surgery
                 </p>
                 <a
-                  class="doubletick-trigger mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
+                  class="mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
                   target="_blank"
-                  href="#"
+                  href="https://what.sapp.link/medanta"
+                  rel="noopener noreferrer"
                   ><i class="fa fa-whatsapp fa-btn" style="font-size: 14px"></i
                   >&nbsp;Appointment on WhatsApp</a
                 >
@@ -986,9 +1030,10 @@
                   Urology & Kidney Transplant
                 </p>
                 <a
-                  class="doubletick-trigger mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
+                  class="mt-4 block rounded-xl bg-emerald-500 px-4 py-3 text-center text-sm font-extrabold text-white"
                   target="_blank"
-                  href="#"
+                  href="https://what.sapp.link/medanta"
+                  rel="noopener noreferrer"
                   ><i class="fa fa-whatsapp fa-btn" style="font-size: 14px"></i
                   >&nbsp;Appointment on WhatsApp</a
                 >
@@ -1090,7 +1135,7 @@
               WhatsApp request তৈরি করুন
             </h3>
             <p class="mt-2 text-sm leading-6 text-slate-500">
-              Submit করলে আপনার তথ্যসহ WhatsApp খুলবে।
+              নিচের button-এ tap করে WhatsApp-এ যোগাযোগ করুন।
             </p>
             <div class="mt-5 grid gap-4">
               <input
@@ -1112,12 +1157,15 @@
                 class="min-h-28 rounded-xl border border-slate-300 px-4 py-3"
                 placeholder="Diagnosis বা সংক্ষিপ্ত medical problem"
               ></textarea
-              ><button
-                class="rounded-xl bg-emerald-500 px-5 py-4 font-extrabold text-white"
+              ><a
+                href="https://what.sapp.link/medanta"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-block text-center rounded-xl bg-emerald-500 px-5 py-4 font-extrabold text-white"
               >
                 <i class="fa fa-whatsapp fa-btn" style="font-size: 16px"></i
                 >&nbsp; WhatsApp-এ request পাঠান
-              </button>
+              </a>
             </div>
           </form>
         </div>
@@ -1139,10 +1187,10 @@
               <p class="mt-3 leading-7 text-slate-600">
                 রোগীর রিপোর্ট এবং preferred doctor বা department
                 <a
-                  href="#"
+                  href="https://what.sapp.link/medanta"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="underline doubletick-trigger"
+                  class="underline"
                 >
                   WhatsApp</a
                 >-এ পাঠান। Coordinator appointment request-এর জন্য প্রয়োজনীয়
@@ -1207,16 +1255,16 @@
             </p>
           </div>
           <div>
-            <button
-              type="submit"
+            <a
+              href="https://what.sapp.link/medanta"
+              target="_blank"
+              rel="noopener noreferrer"
               style="background: #22c55e"
               class="px-4 py-3 bg-[#0ea5e9] hover:bg-[#22C55E] text-white font-bold rounded-xl transition"
             >
-              <a href="#" target="_blank" rel="noopener noreferrer"
-                ><i class="fa fa-whatsapp fa-btn" style="font-size: 16px"></i
-                >&nbsp;বাংলায় WhatsApp করুন</a
-              >
-            </button>
+              <i class="fa fa-whatsapp fa-btn" style="font-size: 16px"></i
+              >&nbsp;বাংলায় WhatsApp করুন
+            </a>
           </div>
         </div>
         <p class="mt-7 border-t border-slate-200 pt-5 text-xs text-slate-400">
@@ -1231,99 +1279,126 @@
       class="bottom-0 left-0 right-0 z-50 border-t border-slate-200 bg-white p-3 shadow-2xl md:hidden"
     >
       <a
-        href="#"
+        href="https://what.sapp.link/medanta"
         target="_blank"
-        class="doubletick-trigger block rounded-xl bg-emerald-500 py-3 text-center font-extrabold text-white"
+        class="block rounded-xl bg-emerald-500 py-3 text-center font-extrabold text-white"
+        rel="noopener noreferrer"
         ><i class="fa fa-whatsapp fa-btn" style="font-size: 14px"></i>&nbsp;
         বাংলায় Medical Coordinator-এর সাথে কথা বলুন</a
       >
     </div>
     <div class="h-20 md:hidden"></div>
 
-    <script type="text/javascript" async defer>
-      (function (w, d, s, o, f, js, fjs) {
-        w[o] =
-          w[o] ||
-          function () {
-            (w[o].q = w[o].q || []).push(arguments);
-          };
-        ((js = d.createElement(s)), (fjs = d.getElementsByTagName(s)[0]));
-        js.id = o;
-        js.src = f;
-        js.async = 1;
-        fjs.parentNode.insertBefore(js, fjs);
-      })(
-        window,
-        document,
-        "script",
-        "dt",
-        "https://d3r49s2alut4u1.cloudfront.net/js/widget.js",
-      );
-      dt("init", {
-        crmWidgetId: "0dca8e19-7a52-4cbc-9ce7-ae96797d975f",
-        companyName:
-          "Medanta - The Medicity, Gurugram, India. International Patient Support",
-        companyLogoUrl: "",
-        phoneNumber: "918796854646",
-      });
-    </script>
+    <a
+      id="whatsappDrawerTrigger"
+      href="https://what.sapp.link/medanta"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="whatsapp-drawer-trigger"
+      aria-label="Connect with Medanta on WhatsApp"
+    >
+      <img
+        src="public/images/medantalogo.png.webp"
+        alt="Medanta The Medicity"
+        class="whatsapp-drawer-logo"
+      />
+      <span class="whatsapp-drawer-info">
+        <i class="fa fa-whatsapp" aria-hidden="true"></i>
+        <span class="whatsapp-drawer-copy">
+          <span class="whatsapp-drawer-support">Instant Support</span>
+          <span class="whatsapp-drawer-title">Connect on WhatsApp</span>
+          <span class="whatsapp-drawer-company">
+            Medanta International Patient Support
+          </span>
+        </span>
+      </span>
+    </a>
+
+    <aside
+      id="medantaSupportDrawer"
+      class="whatsapp-drawer-panel"
+      aria-labelledby="medantaDrawerTitle"
+      aria-hidden="true"
+      hidden
+    >
+      <button
+        id="whatsappDrawerClose"
+        class="whatsapp-drawer-close"
+        type="button"
+        aria-label="Close WhatsApp support drawer"
+      >
+        &times;
+      </button>
+      <img
+        src="public/images/medantalogo.png.webp"
+        alt="Medanta The Medicity"
+        class="whatsapp-drawer-logo"
+      />
+      <div class="whatsapp-drawer-info">
+        <i class="fa fa-whatsapp" aria-hidden="true"></i>
+        <div class="whatsapp-drawer-copy">
+          <span class="whatsapp-drawer-support">Instant Support</span>
+          <h2 id="medantaDrawerTitle" class="whatsapp-drawer-title">
+            Connect on WhatsApp
+          </h2>
+          <span class="whatsapp-drawer-company">
+            Medanta International Patient Support
+          </span>
+        </div>
+      </div>
+      <a
+        class="whatsapp-drawer-action"
+        href="https://what.sapp.link/medanta"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Connect with Medanta on WhatsApp"
+      >
+        <i class="fa fa-whatsapp" aria-hidden="true"></i>
+        <span>Connect on WhatsApp</span>
+      </a>
+    </aside>
 
     <script>
       document.addEventListener("DOMContentLoaded", () => {
-        function attachDoubleTickTrigger(trigger) {
-          if (trigger.dataset.doubletickTriggerAttached === "true") {
-            return;
-          }
+        const drawer = document.getElementById("medantaSupportDrawer");
+        const trigger = document.getElementById("whatsappDrawerTrigger");
+        const closeButton = document.getElementById("whatsappDrawerClose");
 
-          trigger.dataset.doubletickTriggerAttached = "true";
-
-          trigger.addEventListener("click", (e) => {
-            e.preventDefault();
-
-            const form = document.querySelector('[data-form="dt"]');
-
-            if (!form) {
-              console.error("DoubleTick widget is not loaded.");
-              return;
-            }
-
-            const textarea = form.querySelector("textarea");
-            const widgetButton = form.querySelector('[data-role="button"]');
-
-            if (!textarea || !widgetButton) {
-              console.error("DoubleTick widget controls not found.");
-              return;
-            }
-
-            textarea.value =
-              "Hello! I want assistance from Apollo Hospital, Chennai, India.";
-
-            textarea.dispatchEvent(new Event("input", { bubbles: true }));
-            textarea.dispatchEvent(new Event("change", { bubbles: true }));
-
-            widgetButton.click();
-          });
+        if (!drawer || !trigger || !closeButton) {
+          console.error("WhatsApp support drawer controls not found.");
+          return;
         }
 
-        // Existing .doubletick-trigger buttons
-        document
-          .querySelectorAll(".doubletick-trigger")
-          .forEach(attachDoubleTickTrigger);
+        let drawerTimer;
 
-        // DoubleTick creates #dt-chatButton dynamically
-        const observer = new MutationObserver(() => {
-          const button = document.getElementById("dt-chatButton");
+        function openDrawer() {
+          window.clearTimeout(drawerTimer);
+          drawer.hidden = false;
+          drawer.setAttribute("aria-hidden", "false");
+          trigger.hidden = true;
+        }
 
-          if (button) {
-            button.classList.add("doubletick-trigger");
-            attachDoubleTickTrigger(button);
+        function startDrawerTimer() {
+          window.clearTimeout(drawerTimer);
+          drawerTimer = window.setTimeout(openDrawer, 15000);
+        }
+
+        function closeDrawer() {
+          drawer.hidden = true;
+          drawer.setAttribute("aria-hidden", "true");
+          trigger.hidden = false;
+          startDrawerTimer();
+        }
+
+        closeButton.addEventListener("click", closeDrawer);
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && !drawer.hidden) {
+            closeDrawer();
+            trigger.focus();
           }
         });
 
-        observer.observe(document.body, {
-          childList: true,
-          subtree: true,
-        });
+        startDrawerTimer();
       });
     </script>
   </body>

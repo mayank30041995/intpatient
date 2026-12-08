@@ -342,7 +342,19 @@ match.playMatch().then(() => {
 });
 
 
-
+  const englandBatsmen = [
+      "Ben Duckett",
+      "Emilio Gay",
+      "Jordan Cox",
+      "Joe Root",
+      "Harry Brook",
+      "Dan Lawrence",
+      "Jamie Smith",
+      "Gus Atkinson",
+      "Ollie Robinson",
+      "Jofra Archer",
+      "Josh Tongue",
+    ];
 
 
  const englandBatsmen = [
@@ -355,8 +367,8 @@ match.playMatch().then(() => {
       'Ben Stokes',
       'Chris Woakes',
       'Gus Atkinson',
+      'Jofra Archer'
       'Brydon Carse',
-      'Shoaib Bashir',
     ];
 
 const southAfricaBatsmen = [
