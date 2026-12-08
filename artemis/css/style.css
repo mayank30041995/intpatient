@@ -1318,3 +1318,109 @@ img {
     font-display: swap;
     src: url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2) format("woff2"), url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.ttf) format("truetype");
 }
+
+.artemis-hero-banner {
+    display: flex;
+    min-height: 500px;
+    align-items: center;
+    color: #fff;
+    border-bottom: 4px solid #0ea5e9;
+    background-image:
+        linear-gradient(90deg, rgb(11 18 32 / 78%), rgb(11 18 32 / 35%)),
+        url("../img/artmis-hos-1.jpg");
+    background-position: center;
+    background-size: cover;
+}
+
+.artemis-hero-banner__inner {
+    width: 100%;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 72px 1rem;
+}
+
+.artemis-hero-banner__copy {
+    max-width: 780px;
+}
+
+.artemis-hero-banner__eyebrow {
+    margin: 0 0 16px;
+    color: #b4e5ff;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.artemis-hero-banner h1 {
+    max-width: 760px;
+    margin: 0 0 18px;
+    color: #fff;
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: 700;
+    line-height: 1.12;
+}
+
+.artemis-hero-banner__description {
+    max-width: 700px;
+    margin: 0 0 28px;
+    color: rgb(255 255 255 / 92%);
+    font-size: clamp(1rem, 1.8vw, 1.125rem);
+    line-height: 1.7;
+}
+
+.artemis-hero-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.artemis-hero-banner__button {
+    display: inline-flex;
+    min-height: 50px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.artemis-hero-banner__button--primary {
+    color: #fff;
+    background-color: #a69837;
+}
+
+.artemis-hero-banner__button--primary:hover {
+    background-color: #8d812f;
+}
+
+.artemis-hero-banner__button--secondary {
+    color: #fff;
+    border-color: rgb(255 255 255 / 75%);
+    background-color: rgb(11 18 32 / 20%);
+}
+
+.artemis-hero-banner__button--secondary:hover {
+    background-color: rgb(255 255 255 / 15%);
+}
+
+@media (max-width: 640px) {
+    .artemis-hero-banner {
+        min-height: 420px;
+        background-position: 58% center;
+    }
+
+    .artemis-hero-banner__inner {
+        padding: 56px 1rem;
+    }
+
+    .artemis-hero-banner__actions {
+        flex-direction: column;
+    }
+
+    .artemis-hero-banner__button {
+        width: 100%;
+    }
+}
