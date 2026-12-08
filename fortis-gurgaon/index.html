@@ -101,6 +101,13 @@
 
     <link
       rel="preload"
+      href="public/css/font/Raleway-Regular.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link
+      rel="preload"
       href="public/css/font/Raleway-SemiBold.ttf"
       as="font"
       type="font/ttf"
@@ -126,11 +133,35 @@
       }
 
       @font-face {
-        font-family: "Poppins";
-        src: url("public/css/font/Raleway-SemiBold.ttf") format("ttf");
+        font-family: "Raleway";
+        src: url("public/css/font/Raleway-Regular.ttf") format("truetype");
         font-weight: 400;
         font-style: normal;
-        font-display: optional;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Raleway";
+        src: url("public/css/font/Raleway-Italic.ttf") format("truetype");
+        font-weight: 400;
+        font-style: italic;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Raleway";
+        src: url("public/css/font/Raleway-SemiBold.ttf") format("truetype");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Raleway";
+        src: url("public/css/font/Raleway-Bold.ttf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
       }
 
       *,
@@ -142,7 +173,7 @@
       body {
         margin: 0;
         padding: 0;
-        font-family: "Poppins", Arial, sans-serif;
+        font-family: "Raleway", Arial, sans-serif;
         text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased;
       }
@@ -180,10 +211,23 @@
       </div>
     </div>
     <main id="main" class="hidden">
+      <div class="fortis-contactbar">
+        <div class="fortis-contactbar-inner">
+          <strong>Get Doctor’s Opinion &amp; Cost Estimate</strong>
+          <div class="fortis-contact-actions">
+            <a
+              href="https://what.sapp.link/fmri"
+              target="_blank"
+              rel="noopener"
+            >
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
+            </a>
+            <a href="tel:+919899187776">(+91) 98991 87776</a>
+          </div>
+        </div>
+      </div>
       <!-- Top bar -->
-      <div
-        class="stic top-0 z-20 bg-white/90 backdrop-blur-sm border-b border-gray-200"
-      >
+      <div class="fortis-navbar-shell">
         <div class="max-w-7xl mx-auto px-4">
           <div
             class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 py-4"
@@ -213,12 +257,37 @@
                   planning
                 </p>
               </div>
+
+              <button
+                id="mobileNavToggle"
+                class="mobile-nav-toggle"
+                type="button"
+                aria-controls="fortisNavigation"
+                aria-expanded="false"
+                aria-label="Open navigation menu"
+              >
+                <span aria-hidden="true">☰</span>
+                <span>Menu</span>
+              </button>
             </div>
 
             <!-- Navigation -->
             <nav
+              id="fortisNavigation"
+              aria-label="Main navigation"
               class="flex flex-wrap gap-2 justify-start lg:justify-end items-center"
             >
+              <div class="mobile-nav-heading">
+                <span>Menu</span>
+                <button
+                  id="mobileNavClose"
+                  type="button"
+                  aria-label="Close navigation menu"
+                >
+                  <span aria-hidden="true">×</span>
+                </button>
+              </div>
+
               <!-- Hospital Selector -->
               <select
                 onchange="if (this.value) window.location.href = this.value;"
@@ -279,11 +348,16 @@
             </nav>
           </div>
         </div>
+        <div
+          id="mobileNavBackdrop"
+          class="mobile-nav-backdrop"
+          aria-hidden="true"
+        ></div>
       </div>
 
       <!-- Hero -->
       <header
-        class="relative overflow-hidden border-b border-gray-200 bg-gradient-to-br from-slate-50 via-white to-blue-50"
+        class="fortis-hero relative overflow-hidden border-b border-gray-200 bg-gradient-to-br from-slate-50 via-white to-blue-50"
         id="top"
       >
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
@@ -300,8 +374,8 @@
               <h1
                 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-wider text-[#009933] mb-4"
               >
-                Instant help for Fortis Memorial Research Institute
-                <span class="text-gray-900"> Gurugram India </span>
+                Fortis Memorial Research Institute
+                <span class="text-white"> Gurugram India </span>
               </h1>
 
               <p class="text-gray-600 text-base leading-relaxed max-w-xl mb-6">
@@ -714,7 +788,7 @@
                   <a
                     href="./public/pdf/Performa  Invoice ALICE WAIRIMU.pdf"
                     download
-                    class="mt-8 flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl border-2 border-slate-200 text-slate-800 font-bold hover:bg-slate-100 transition"
+                    class="mt-8 flex items-center justify-center gap-2 w-full px-2 py-3 rounded-xl border-2 border-slate-200 text-slate-800 font-bold hover:bg-slate-100 transition"
                   >
                     ⬇️ Download Sample Opinion
                   </a>
@@ -2284,7 +2358,7 @@
                       <label
                         class="block text-sm font-semibold text-gray-700 mb-2"
                       >
-                        Name <span class="text-[#f04e30]">*</span>
+                        Name <span class="text-[#009933]">*</span>
                       </label>
 
                       <div class="grid grid-cols-2 gap-3">
@@ -2292,13 +2366,13 @@
                           type="text"
                           name="Name_First"
                           placeholder="First Name"
-                          class="w-full h-11 px-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f04e30] focus:border-[#f04e30] outline-none transition"
+                          class="w-full h-11 px-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#009933] focus:border-[#009933] outline-none transition"
                         />
                         <input
                           type="text"
                           name="Name_Last"
                           placeholder="Last Name"
-                          class="w-full h-11 px-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f04e30] focus:border-[#f04e30] outline-none transition"
+                          class="w-full h-11 px-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#009933] focus:border-[#009933] outline-none transition"
                         />
                       </div>
 
@@ -2315,14 +2389,14 @@
                       <label
                         class="block text-sm font-semibold text-gray-700 mb-2"
                       >
-                        Phone <span class="text-[#f04e30]">*</span>
+                        Phone <span class="text-[#009933]">*</span>
                       </label>
 
                       <input
                         type="tel"
                         name="PhoneNumber_countrycode"
                         placeholder="Enter phone number"
-                        class="w-full h-11 px-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f04e30] focus:border-[#f04e30] outline-none transition"
+                        class="w-full h-11 px-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#009933] focus:border-[#009933] outline-none transition"
                       />
 
                       <p
@@ -2345,7 +2419,7 @@
                         type="email"
                         name="Email"
                         placeholder="Enter your email"
-                        class="w-full h-11 px-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f04e30] focus:border-[#f04e30] outline-none transition"
+                        class="w-full h-11 px-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#009933] focus:border-[#009933] outline-none transition"
                       />
 
                       <p
@@ -2367,7 +2441,7 @@
                       <input
                         type="file"
                         name="FileUpload"
-                        class="w-full text-sm border border-gray-300 rounded-lg p-2 file:bg-[#f04e30] file:text-white file:border-0 file:px-4 file:py-2 file:rounded-lg file:cursor-pointer hover:file:bg-[#d84328]"
+                        class="w-full text-sm border border-gray-300 rounded-lg p-2 file:bg-[#006622] file:text-white file:border-0 file:px-4 file:py-2 file:rounded-lg file:cursor-pointer hover:file:bg-[#004d1a]"
                       />
 
                       <p
@@ -2553,7 +2627,7 @@
                 href="https://www.hosplan.com/t&c/patients"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:underline text-[14px] text-black/80"
+                class="hover:underline text-[14px] text-white"
               >
                 Terms & Conditions
               </a>
@@ -2561,14 +2635,14 @@
                 href="https://www.hosplan.com/privacypolicy"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:underline text-[14px] text-black/80"
+                class="hover:underline text-[14px] text-white"
               >
                 Privacy Policy
               </a>
               <a
                 href="#faq"
                 rel="noopener noreferrer"
-                class="hover:underline text-[14px] text-black/80"
+                class="hover:underline text-[14px] text-white"
               >
                 FAQ
               </a>
@@ -2578,7 +2652,7 @@
           <!-- Disclaimer -->
           <!-- Copyright -->
           <p
-            class="mt-4 mb-5 text-[14px] text-black/80 text-center md:text-left leading-relaxed"
+            class="mt-4 mb-5 text-[14px] text-white text-center md:text-left leading-relaxed"
           >
             © <span id="y"></span> Hosplan. All rights reserved.This page
             provides information and coordination support for patients seeking
@@ -2619,7 +2693,7 @@
               </div>
 
               <div class="flex-1">
-                <h3 class="text-2xl font-bold text-white leading-tight">
+                <h3 class="text-xl font-bold text-white leading-tight">
                   Instant Support
                 </h3>
 
@@ -2860,9 +2934,57 @@
         setVisible($("#main"), true);
         setVisible($("#loader"), true);
 
-        ipLookUp();
-        initializeDrawer();
+        const mobileNavToggle = $("#mobileNavToggle");
+        const mobileNav = $("#fortisNavigation");
+        const mobileNavClose = $("#mobileNavClose");
+        const mobileNavBackdrop = $("#mobileNavBackdrop");
 
+        function setMobileNavOpen(isOpen) {
+          mobileNav?.classList.toggle("is-open", isOpen);
+          mobileNavBackdrop?.classList.toggle("is-visible", isOpen);
+          mobileNavBackdrop?.setAttribute("aria-hidden", String(!isOpen));
+          mobileNavToggle?.setAttribute("aria-expanded", String(isOpen));
+          mobileNavToggle?.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu",
+          );
+          document.body.classList.toggle("mobile-nav-open", isOpen);
+
+          if (isOpen) {
+            mobileNavClose?.focus();
+          } else {
+            mobileNavToggle?.focus();
+          }
+        }
+
+        function closeMobileNav() {
+          if (!mobileNav?.classList.contains("is-open")) {
+            return;
+          }
+
+          setMobileNavOpen(false);
+        }
+
+        mobileNavToggle?.addEventListener("click", () => {
+          setMobileNavOpen(!mobileNav?.classList.contains("is-open"));
+        });
+        mobileNavClose?.addEventListener("click", closeMobileNav);
+        mobileNavBackdrop?.addEventListener("click", closeMobileNav);
+        mobileNav?.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", closeMobileNav);
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            closeMobileNav();
+          }
+        });
+        window.addEventListener("resize", () => {
+          if (window.innerWidth > 800) {
+            closeMobileNav();
+          }
+        });
+
+        ipLookUp();
         $("#cta-btn")?.addEventListener("click", trackConversion);
         $("#callback-btn")?.addEventListener("click", trackConversion);
 
