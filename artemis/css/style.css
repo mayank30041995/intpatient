@@ -1321,14 +1321,14 @@ img {
 
 .artemis-hero-banner {
     display: flex;
-    min-height: 500px;
+    min-height: clamp(520px, 42vw, 640px);
     align-items: center;
     color: #fff;
     border-bottom: 4px solid #0ea5e9;
     background-image:
         linear-gradient(90deg, rgb(11 18 32 / 78%), rgb(11 18 32 / 35%)),
-        url("../img/artmis-hos-1.webp");
-    background-position: center;
+        url("../img/artemis-hero.webp");
+    background-position: center 30%;
     background-size: cover;
 }
 
@@ -1408,8 +1408,8 @@ img {
 
 @media (max-width: 640px) {
     .artemis-hero-banner {
-        min-height: 420px;
-        background-position: 58% center;
+        min-height: 520px;
+        background-position: 62% center;
     }
 
     .artemis-hero-banner__inner {
