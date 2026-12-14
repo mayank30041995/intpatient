@@ -23,6 +23,247 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <link href='https://fonts.googleapis.com/css?family=Open Sans' rel='stylesheet'>
   <link href='https://fonts.googleapis.com/css?family=Lato' rel='stylesheet'>
+  <style>
+    .mobile-sticky-header {
+      display: none;
+    }
+
+    @media screen and (max-width: 800px) {
+      .mobile-sticky-header {
+        display: block;
+        position: sticky;
+        top: 0;
+        z-index: 14;
+        width: 100%;
+        background: #fff;
+        box-shadow: 0 4px 16px rgba(17, 24, 39, 0.1);
+      }
+
+      .mobile-navbar {
+        display: block !important;
+        width: 100%;
+        max-width: 100%;
+        background: linear-gradient(90deg, #93123e 0%, #b52456 100%) !important;
+        color: #fff !important;
+        padding: 0 12px;
+      }
+
+      .mobile-navbar .mobile-topbar-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .mobile-navbar .p-col-1 {
+        padding: 8px 0 !important;
+        min-width: 0;
+        flex: 1 1 auto;
+        line-height: 1.4;
+      }
+
+      .mobile-navbar .location,
+      .mobile-navbar #mobileNo {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px !important;
+        color: rgba(255, 255, 255, 0.96);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .mobile-navbar .Emergency-btn {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        background: #fff !important;
+        border: none;
+        height: 46px !important;
+        width: 50px !important;
+        margin: 8px 0 0 0 !important;
+        padding: 0 !important;
+        border-radius: 10px 10px 0 0 !important;
+        box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.12);
+        text-decoration: none !important;
+      }
+
+      .mobile-navbar .con-victor {
+        display: block !important;
+        width: 24px;
+        height: auto;
+      }
+
+      .logo-mobi,
+      .navbar-mobile {
+        display: none !important;
+      }
+
+      .mobile-nav-wrapper {
+        display: block;
+        background: #fff;
+        border-bottom: 1px solid rgba(147, 18, 62, 0.12);
+      }
+
+      .mobile-nav-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 14px;
+        min-height: 58px;
+      }
+
+      .mobile-brand {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none !important;
+      }
+
+      .mobile-brand img {
+        height: 38px;
+        width: auto;
+        max-width: 150px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .mobile-nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 38px;
+        border-radius: 10px;
+        border: 1.5px solid rgba(147, 18, 62, 0.22);
+        background: #fdf4f7;
+        color: #93123e;
+        cursor: pointer;
+        padding: 0;
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      }
+
+      .mobile-nav-toggle:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(147, 18, 62, 0.15);
+      }
+
+      .mobile-nav-toggle .toggle-bars {
+        display: flex;
+        flex-direction: column;
+        gap: 4.5px;
+        width: 18px;
+      }
+
+      .mobile-nav-toggle .toggle-bars span {
+        display: block;
+        height: 2px;
+        width: 100%;
+        background: #93123e;
+        border-radius: 2px;
+        transition: transform 0.22s ease, opacity 0.22s ease;
+      }
+
+      .mobile-nav-toggle[aria-expanded="true"] .toggle-bars span:nth-child(1) {
+        transform: translateY(6.5px) rotate(45deg);
+      }
+
+      .mobile-nav-toggle[aria-expanded="true"] .toggle-bars span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .mobile-nav-toggle[aria-expanded="true"] .toggle-bars span:nth-child(3) {
+        transform: translateY(-6.5px) rotate(-45deg);
+      }
+
+      #mobileNavbarMenu.collapse,
+      #mobileNavbarMenu.collapsing {
+        position: static !important;
+        left: 0 !important;
+        width: 100%;
+        background: #fff;
+        border-top: 1px solid rgba(147, 18, 62, 0.1);
+      }
+
+      #mobileNavbarMenu.collapse.show {
+        display: block !important;
+        left: 0 !important;
+      }
+
+      .mobile-menu-list {
+        list-style: none;
+        margin: 0;
+        padding: 10px 14px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-family: 'Lato', sans-serif;
+      }
+
+      .mobile-menu-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 700;
+        color: #2f3236;
+        background: #f9fafb;
+        text-decoration: none !important;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .mobile-menu-link.active,
+      .mobile-menu-link:hover,
+      .mobile-menu-link:active {
+        background: #fdf2f6;
+        color: #93123e;
+      }
+
+      .mobile-menu-link .menu-link-left {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .mobile-menu-link .menu-link-left i {
+        width: 18px;
+        text-align: center;
+        color: #93123e;
+        font-size: 14px;
+      }
+
+      .mobile-menu-link .menu-chevron {
+        font-size: 12px;
+        color: #9ca3af;
+      }
+
+      .mobile-menu-cta {
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 16px;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #93123e 0%, #cf4d79 100%);
+        color: #fff !important;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none !important;
+        box-shadow: 0 4px 12px rgba(147, 18, 62, 0.22);
+      }
+
+      #overview,
+      #menu,
+      #hotels {
+        scroll-margin-top: 116px;
+      }
+    }
+  </style>
+</head>
 
 <body>
   <!--top bar-->
@@ -48,24 +289,82 @@
 
     </div>
   </div>
-  <!--top bar for mobile -->
-  <!-- top bar for mobile -->
-  <div class="container mobile-navbar">
-    <div class="row ">
-      <div class="col-sm-8 col-8 p-col-1 ">
-        <span class="location"><i class="fa fa-map-marker"></i> Location: Mumbai, India </span>
-        <br>
-        <span id="mobileNo"><i class="fa fa-phone"></i> Whatsapp: (+91) 9899187773</span>
-      </div>
-      <div class="col-sm-4 col-4">
-        <button class="Emergency-btn">
-          <img class="con-victor" src="assets/logo/Vector-y.svg">
-        </button>
+  <!--mobile fixed headers (top bar + logo & toggle navbar) -->
+  <header class="mobile-sticky-header">
+    <!-- top bar for mobile -->
+    <div class="container-fluid mobile-navbar">
+      <div class="mobile-topbar-row">
+        <div class="p-col-1">
+          <span class="location"><i class="fa fa-map-marker"></i> Ernakulam, Kerala - 682040</span>
+          <span id="mobileNo"><i class="fa fa-phone"></i> Whatsapp: (+91) 9899187773</span>
+        </div>
+        <a href="https://wa.me/9899187773" target="_blank" rel="noopener noreferrer" class="Emergency-btn emn" aria-label="24/7 Emergency WhatsApp">
+          <img class="con-victor" src="assets/logo/Vector-y.svg" alt="24/7 Emergency">
+        </a>
       </div>
     </div>
-  </div>
 
-  <!--end -->
+    <!-- mobile logo + toggle navbar -->
+    <div class="mobile-nav-wrapper">
+      <div class="mobile-nav-bar">
+        <a class="mobile-brand" href="#" aria-label="Lakeshore Hospital Kochi Home">
+          <img src="assets/logo/logo.png" class="logo-x-mobi" alt="Lakeshore Hospital Kochi Logo">
+        </a>
+        <button class="mobile-nav-toggle" type="button" data-toggle="collapse" data-target="#mobileNavbarMenu" aria-controls="mobileNavbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="toggle-bars">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+      <div class="collapse" id="mobileNavbarMenu">
+        <ul class="mobile-menu-list">
+          <li>
+            <a class="mobile-menu-link active" href="#overview">
+              <span class="menu-link-left"><i class="fa fa-hospital-o"></i> Overview</span>
+              <i class="fa fa-chevron-right menu-chevron"></i>
+            </a>
+          </li>
+          <li>
+            <a class="mobile-menu-link" href="#menu">
+              <span class="menu-link-left"><i class="fa fa-user-md"></i> Doctors</span>
+              <i class="fa fa-chevron-right menu-chevron"></i>
+            </a>
+          </li>
+          <li>
+            <a class="mobile-menu-link" href="#HealthPackages">
+              <span class="menu-link-left"><i class="fa fa-heartbeat"></i> Preventive checkups</span>
+              <i class="fa fa-chevron-right menu-chevron"></i>
+            </a>
+          </li>
+          <li>
+            <a class="mobile-menu-link" href="#" onclick="LC_API.open_chat_window(); return false">
+              <span class="menu-link-left"><i class="fa fa-comments"></i> Live Chat with Doctor</span>
+              <i class="fa fa-chevron-right menu-chevron"></i>
+            </a>
+          </li>
+          <li>
+            <a class="mobile-menu-link" href="https://wa.me/8800844573" target="_blank" rel="noopener noreferrer">
+              <span class="menu-link-left"><i class="fa fa-globe"></i> International Patient</span>
+              <i class="fa fa-chevron-right menu-chevron"></i>
+            </a>
+          </li>
+          <li>
+            <a class="mobile-menu-link" href="#hotels">
+              <span class="menu-link-left"><i class="fa fa-bed"></i> Hotels</span>
+              <i class="fa fa-chevron-right menu-chevron"></i>
+            </a>
+          </li>
+          <li>
+            <a class="mobile-menu-cta" href="https://wa.me/9899187773" target="_blank" rel="noopener noreferrer">
+              <i class="fa fa-whatsapp"></i> 24/7 Emergency Support
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
 
   <!--end-->
 
@@ -73,13 +372,6 @@
   <div class="container-fluid logo ">
     <a class="navbar-brand" href="#" aria-label="alpha">
       <img src="assets/logo/logo.png" class="logo-x" alt="HTML5 Icon" width="140px" height="100%">
-
-    </a>
-  </div>
-  <!--logo mobile-->
-  <div class="container-fluid logo-mobi text-center">
-    <a class="navbar-brand" href="#" aria-label="alpha">
-      <img src="assets/logo/logo.png" class="logo-x-mobi" alt="HTML5 Icon" width="140px" height="100%">
 
     </a>
   </div>
@@ -110,21 +402,6 @@
       </ul>
     </div>
   </nav>
-  <!--mobile navbar-->
-  <div class="navbar-mobile">
-    <div style="overflow-x: auto;">
-      <ul style="list-style-type: none; white-space: nowrap;">
-        <li class="nav-li-mobi active-mobi" style="display: inline;">Overview</li>
-        <li class="nav-li-mobi" style="display: inline;">Doctors</li>
-        <li class="nav-li-mobi" style="display: inline;">Preventive checkups</li>
-        <li class="nav-li-mobi" style="display: inline;">Live Chat with Doctor</li>
-        <li class="nav-li-mobi" style="display: inline;">International Patient</li>
-        <li class="nav-li-mobi" style="display: inline;">Hotels</li>
-      </ul>
-    </div>
-  </div>
-
-  <!--end-->
 
 
 
@@ -145,7 +422,7 @@
 
 
   <!--about us-->
-  <div class="container-fluid about-us">
+  <div class="container-fluid about-us" id="overview">
     <span class="head_about_us font-weight-bold my-5">About Lakeshore
       Hospitals Kochi</span><br>
     VPS Lakeshore Hospital, located in Nettoor, Kochi, is a leading multi-specialty healthcare facility in Kerala.
@@ -189,7 +466,8 @@
   <br><br>
 
   <!--dr button-->
-  <div class="container dr_button" id="menu">
+  <div id="menu"></div>
+  <div class="container dr_button">
     <div class="row justify-content-center">
       <div class="col-md-4 col-sm-6 col-6">
         <a href="#Cardiology" style="color: rgba(255, 222, 173, 0);"> <!-- Adjusted column classes -->
@@ -220,7 +498,7 @@
   </div>
 
   <!--mobile dr button-->
-  <div class="container dr_button_mobile" id="menu">
+  <div class="container dr_button_mobile">
     <div class="row ">
       <div class=" col-sm-6 col-6"> <!-- Adjusted column classes -->
         <a href="#Cardiology" style="color: rgba(255, 222, 173, 0);">
@@ -1468,27 +1746,29 @@
   </footer>
 
 
-  <button id="openBtn"><img src="assets/logo/logo.png" class="logo_mob my-2" alt="logo-drawer" width="75%"
-      height="65px">International Patient Care</button>
+  <button id="openBtn" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false">
+    <img src="assets/logo/logo.png" class="drawer-launcher-logo" alt="Lakeshore Hospital">
+    <span>International Patient Care</span>
+  </button>
 
-  <!-- Drawer -->
-
-  <div id="drawer" class="drawer">
-    <div id="imasCircle">IMAS</div>
+  <div id="drawer" class="drawer" role="dialog" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div id="imasCircle" aria-hidden="true">IMAS</div>
     <div class="drawer-content">
-      <button id="closeBtn" type="button" class="close" aria-label="Close">
+      <button id="closeBtn" type="button" aria-label="Close support panel">
         <span aria-hidden="true">&times;</span>
       </button>
 
       <div class="drawer-banner">
-        <img src="assets/logo/logo.png" class="logo_mob my-2" alt="logo-drawer" width="60%" height="60px">
-        <h2 class="font-weight-bold">International Patient Care</h2>
+        <img src="assets/logo/logo.png" alt="Lakeshore Hospital">
+        <h2 id="drawerTitle">International Patient Care</h2>
         <p>International Support On Whatsapp</p>
       </div>
+
       <div class="drawer-items">
-        <h2 class="font-weight-bold">International Support On Whatsapp</h2>
-        <button class="btn"><i class="fa fa-whatsapp fa-btn" style="font-size:20px;"></i>
-          Connect on Whatsapp</button>
+        <h2>International Support On Whatsapp</h2>
+        <a class="drawer-whatsapp-button" href="https://wa.me/9899187773" target="_blank" rel="noopener noreferrer">
+          <i class="fa fa-whatsapp" aria-hidden="true"></i> Connect on Whatsapp
+        </a>
       </div>
     </div>
   </div>
@@ -1668,23 +1948,11 @@
       document.getElementById("sidebar").style.width = "0";
     }
 
-    function openDrawer() {
-      setInterval(function () {
-        // Get the element by its ID
-        const element = document.getElementById("drawer");
-
-        // Check if the element exists
-        if (element) {
-          document.getElementById('drawer').style.bottom = '0'; // Change to 'block' or any other desired display type
-        }
-      }, 10000);
-    }
     function callevent() {
       setTimeout(openNav, 10000);
     }
 
     callevent();
-    openDrawer();
 
     let clickCount = 0;
 
@@ -1706,35 +1974,80 @@
   </script>
   <script>
     const drawer = document.getElementById('drawer');
-
     const openButton = document.getElementById('openBtn');
+    const closeButton = document.getElementById('closeBtn');
+    let drawerAutoOpen;
 
-    document.getElementById('openBtn').addEventListener('click', function () {
-      event.stopPropagation();
-      document.getElementById('drawer').style.bottom = '0';
+    function setDrawerOpen(isOpen) {
+      drawer.classList.toggle('is-open', isOpen);
+      drawer.setAttribute('aria-hidden', String(!isOpen));
+      openButton.setAttribute('aria-expanded', String(isOpen));
+
+      if (!isOpen && drawerAutoOpen) {
+        window.clearTimeout(drawerAutoOpen);
+      }
+    }
+
+    openButton.addEventListener('click', function () {
+      window.clearTimeout(drawerAutoOpen);
+      setDrawerOpen(true);
     });
 
-    document.getElementById('closeBtn').addEventListener('click', function () {
-      event.stopPropagation();
-      document.getElementById('drawer').style.bottom = '-100%';
+    closeButton.addEventListener('click', function () {
+      setDrawerOpen(false);
     });
 
-
-    document.body.addEventListener('click', (event) => {
-      const mobileBreakpoint = 768;
-
-      if (window.innerWidth >= mobileBreakpoint) {
-        // Close drawer if the click is outside the drawer or open button
-        if (!drawer.contains(event.target) && !openBtn.contains(event.target)) {
-          document.getElementById('drawer').style.bottom = '-100%';
-        }
+    document.body.addEventListener('click', function (event) {
+      if (window.innerWidth >= 768 && !drawer.contains(event.target) && !openButton.contains(event.target)) {
+        setDrawerOpen(false);
       }
     });
 
-    // Prevent clicks inside the drawer or open button from triggering body click listener
-    drawer.addEventListener('click', event => {
-      event.stopPropagation(); // Prevent click inside drawer from closing it
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && drawer.classList.contains('is-open')) {
+        setDrawerOpen(false);
+      }
     });
+
+    drawerAutoOpen = window.setTimeout(function () {
+      setDrawerOpen(true);
+    }, 10000);
+
+    // Mobile navbar collapse helpers
+    (function () {
+      const mobileHeader = document.querySelector('.mobile-sticky-header');
+      const mobileMenu = document.getElementById('mobileNavbarMenu');
+      const mobileToggle = document.querySelector('.mobile-nav-toggle');
+      if (!mobileHeader || !mobileMenu || !mobileToggle) return;
+
+      document.querySelectorAll('#mobileNavbarMenu a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          document.querySelectorAll('#mobileNavbarMenu .mobile-menu-link').forEach(function (item) {
+            item.classList.remove('active');
+          });
+          if (link.classList.contains('mobile-menu-link')) {
+            link.classList.add('active');
+          }
+          if (window.jQuery && window.jQuery.fn.collapse) {
+            window.jQuery(mobileMenu).collapse('hide');
+          } else {
+            mobileMenu.classList.remove('show');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!mobileHeader.contains(e.target) && mobileMenu.classList.contains('show')) {
+          if (window.jQuery && window.jQuery.fn.collapse) {
+            window.jQuery(mobileMenu).collapse('hide');
+          } else {
+            mobileMenu.classList.remove('show');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          }
+        }
+      });
+    })();
 
   </script>
 </body>
