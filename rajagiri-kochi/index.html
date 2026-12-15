@@ -22,7 +22,7 @@
 
     <link href="assets/css/style.css" rel="stylesheet" />
 
-    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <!-- <link rel="preload" href="assets/css/style.css" as="style" /> -->
     <!-- <link href="assets/css/style.css" rel="stylesheet" /> -->
     <link
@@ -155,7 +155,7 @@
         </div>
       </div>
 
-      <div class="max-w-[1280px] mx-auto px-4 py-8 grid lg:grid-cols-2 gap-7">
+      <!-- <div class="max-w-[1280px] mx-auto px-4 py-8 grid lg:grid-cols-2 gap-7">
         <aside>
           <div class="bg-teal-700 text-white rounded-[28px] p-6 shadow-xl">
             <p class="text-xs tracking-widest uppercase text-white/75">
@@ -199,7 +199,7 @@
             <span class="text-sm text-gray-600">Helpdesk window</span>
           </div>
         </div>
-      </div>
+      </div> -->
     </section>
     <section class="section bg-gray-50 border-b border-gray-200 py-14">
       <div class="container max-w-[1280px] mx-auto grid gap-6 md:grid-cols-3">
@@ -1586,75 +1586,81 @@
       </div>
     </footer>
 
-    <a
-      id="rajagiriDrawerTrigger"
-      href="#"
-      class="whatsapp-drawer-trigger"
-      aria-label="Connect with Rajagiri Hospital Kochi on WhatsApp"
-      aria-controls="rajagiriSupportDrawer"
-      aria-expanded="false"
-    >
-      <img
-        src="assets/logo.png"
-        alt="Rajagiri Hospital Kochi"
-        class="whatsapp-drawer-logo"
-      />
-      <span class="whatsapp-drawer-info">
-        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-        <span class="whatsapp-drawer-copy">
-          <span class="whatsapp-drawer-support">Instant Support</span>
-          <span class="whatsapp-drawer-title">Connect on WhatsApp</span>
-          <span class="whatsapp-drawer-company">
-            Rajagiri Hospital Kochi International Patient Support
+    <div class="whatsapp-drawer-widget">
+      <button
+        id="rajagiriDrawerTrigger"
+        class="whatsapp-drawer-trigger"
+        type="button"
+        aria-label="Open WhatsApp support for Rajagiri Hospital Kochi"
+        aria-controls="rajagiriSupportDrawer"
+        aria-expanded="false"
+      >
+        <span class="whatsapp-drawer-small">
+          <span class="whatsapp-drawer-small-header">
+            <span class="whatsapp-drawer-small-logo">
+              <img src="assets/logo.png" alt="Rajagiri Hospital Kochi" />
+            </span>
+            <span class="whatsapp-drawer-small-copy">
+              <span class="whatsapp-drawer-small-title">Instant Support</span>
+              <span class="whatsapp-drawer-online">
+                <span aria-hidden="true"></span>
+                Online Now
+              </span>
+            </span>
+          </span>
+          <span class="whatsapp-drawer-small-action">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            Connect on WhatsApp
           </span>
         </span>
-      </span>
-    </a>
-
-    <aside
-      id="rajagiriSupportDrawer"
-      class="whatsapp-drawer-panel"
-      aria-labelledby="rajagiriDrawerTitle"
-      aria-hidden="true"
-      hidden
-    >
-      <button
-        id="rajagiriDrawerClose"
-        class="whatsapp-drawer-close"
-        type="button"
-        aria-label="Close WhatsApp support drawer"
-      >
-        &times;
       </button>
-      <img
-        src="assets/logo.png"
-        alt="Rajagiri Hospital Kochi"
-        class="whatsapp-drawer-logo"
-      />
-      <div class="whatsapp-drawer-info">
-        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-        <div class="whatsapp-drawer-copy">
-          <span class="whatsapp-drawer-support">Instant Support</span>
-          <h2 id="rajagiriDrawerTitle" class="whatsapp-drawer-title">
-            Connect on WhatsApp
-          </h2>
-          <span class="whatsapp-drawer-company">
-            Rajagiri Hospital Kochi International Patient Support
+
+      <aside
+        id="rajagiriSupportDrawer"
+        class="whatsapp-drawer-panel"
+        aria-labelledby="rajagiriDrawerTitle"
+        aria-hidden="true"
+        hidden
+      >
+        <div class="whatsapp-drawer-panel-header">
+          <button
+            id="rajagiriDrawerClose"
+            class="whatsapp-drawer-close"
+            type="button"
+            aria-label="Close WhatsApp support drawer"
+          >
+            &times;
+          </button>
+          <span class="whatsapp-drawer-panel-logo">
+            <img src="assets/logo.png" alt="Rajagiri Hospital Kochi" />
           </span>
         </div>
-      </div>
-      <a
-        id="rajagiriDrawerAction"
-        class="whatsapp-drawer-action"
-        href="https://what.sapp.link/rajagiri"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Connect with Rajagiri Hospital Kochi on WhatsApp"
-      >
-        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-        <span>Connect on WhatsApp</span>
-      </a>
-    </aside>
+
+        <div class="whatsapp-drawer-panel-body">
+          <div class="whatsapp-drawer-card">
+            <h2 id="rajagiriDrawerTitle">Instant Support</h2>
+            <p>On WhatsApp</p>
+          </div>
+
+          <div class="whatsapp-drawer-description">
+            <h3>International Patient</h3>
+            <p>On WhatsApp</p>
+          </div>
+
+          <a
+            id="rajagiriDrawerAction"
+            class="whatsapp-drawer-action"
+            href="https://what.sapp.link/rajagiri"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Connect with Rajagiri Hospital Kochi on WhatsApp"
+          >
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            <span>Connect on WhatsApp</span>
+          </a>
+        </div>
+      </aside>
+    </div>
 
     <script>
       document.addEventListener("DOMContentLoaded", () => {

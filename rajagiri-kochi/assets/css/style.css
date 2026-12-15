@@ -941,129 +941,262 @@ img {
     grid-template-rows: repeat(3, minmax(0, 1fr));
   }
 }
+.whatsapp-drawer-widget {
+  bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  position: fixed;
+  right: 20px;
+  z-index: 10000;
+}
 .whatsapp-drawer-trigger {
-  align-items: center;
   background: #ed2e61;
   border: 0;
-  border-radius: 18px;
-  bottom: 20px;
-  box-shadow: 0 12px 32px rgb(15 35 60 / 24%);
+  border-radius: 22px;
+  box-shadow: 0 18px 38px rgb(15 35 60 / 28%);
   box-sizing: border-box;
   color: #fff;
   cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  justify-content: center;
-  min-height: 145px;
-  padding: 12px 16px;
-  position: fixed;
-  right: 20px;
+  display: block;
+  font-family: inherit;
+  overflow: hidden;
+  padding: 0;
   text-align: left;
-  text-decoration: none;
-  width: 300px;
-  z-index: 60;
+  width: min(320px, calc(100vw - 24px));
 }
 .whatsapp-drawer-trigger[hidden] {
   display: none !important;
 }
+.whatsapp-drawer-small {
+  display: block;
+  overflow: hidden;
+  padding: 16px;
+  position: relative;
+}
+.whatsapp-drawer-small::before,
+.whatsapp-drawer-small::after,
+.whatsapp-drawer-panel::before,
+.whatsapp-drawer-panel::after {
+  background: rgb(255 255 255 / 11%);
+  border-radius: 50%;
+  content: "";
+  filter: blur(20px);
+  height: 96px;
+  pointer-events: none;
+  position: absolute;
+  width: 96px;
+  z-index: 0;
+}
+.whatsapp-drawer-small::before {
+  right: -24px;
+  top: -30px;
+}
+.whatsapp-drawer-small::after {
+  bottom: -34px;
+  left: -26px;
+}
+.whatsapp-drawer-small-header {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+.whatsapp-drawer-small-logo,
+.whatsapp-drawer-panel-logo {
+  align-items: center;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgb(15 35 60 / 18%);
+  display: flex;
+  flex: 0 0 auto;
+  height: 52px;
+  justify-content: center;
+  width: 92px;
+}
+.whatsapp-drawer-small-logo img,
+.whatsapp-drawer-panel-logo img {
+  height: 100%;
+  object-fit: contain;
+  padding: 5px;
+  width: 100%;
+}
+.whatsapp-drawer-small-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.whatsapp-drawer-small-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.whatsapp-drawer-online {
+  align-items: center;
+  color: #e8ffe5;
+  display: flex;
+  font-size: 13px;
+  gap: 7px;
+}
+.whatsapp-drawer-online span {
+  animation: whatsapp-drawer-pulse 1.5s ease-in-out infinite;
+  background: #b7f36a;
+  border-radius: 50%;
+  height: 9px;
+  width: 9px;
+}
+.whatsapp-drawer-small-action {
+  align-items: center;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 8px 18px rgb(15 35 60 / 18%);
+  color: #ed2e61;
+  display: flex;
+  font-size: 15px;
+  font-weight: 700;
+  gap: 9px;
+  justify-content: center;
+  margin-top: 15px;
+  min-height: 46px;
+  position: relative;
+  z-index: 1;
+}
+.whatsapp-drawer-small-action .fa-whatsapp {
+  font-size: 20px;
+}
 .whatsapp-drawer-panel {
   animation: whatsapp-drawer-enter 240ms ease-out both;
   background: #ed2e61;
-  border-radius: 20px;
+  border-radius: 28px;
   bottom: 12px;
-  box-sizing: border-box;
   box-shadow: 0 24px 48px rgb(15 35 60 / 32%);
+  box-sizing: border-box;
   color: #fff;
+  left: auto;
   max-height: calc(100vh - 24px);
-  overflow-y: auto;
-  padding: 28px 20px 20px;
+  overflow-x: hidden;
+  overflow-y: hidden;
   position: fixed;
-  right: 12px;
+  right: 20px;
   width: min(360px, calc(100vw - 24px));
-  z-index: 10000;
+}
+.whatsapp-drawer-panel[hidden] {
+  display: none !important;
+}
+.whatsapp-drawer-panel::before {
+  height: 160px;
+  left: -48px;
+  top: -48px;
+  width: 160px;
+}
+.whatsapp-drawer-panel::after {
+  bottom: -64px;
+  height: 190px;
+  right: -40px;
+  width: 190px;
+}
+.whatsapp-drawer-panel-header {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  padding: 22px 16px 18px;
+  position: relative;
+  z-index: 1;
+}
+.whatsapp-drawer-panel-logo {
+  border: 4px solid rgb(255 255 255 / 20%);
+  border-radius: 16px;
+  height: 58px;
+  width: 128px;
 }
 .whatsapp-drawer-close {
   align-items: center;
   background: rgb(255 255 255 / 20%);
+  backdrop-filter: blur(8px);
   border: 0;
   border-radius: 50%;
   color: #fff;
   cursor: pointer;
   display: grid;
-  font-size: 24px;
+  font-size: 23px;
   height: 36px;
   justify-items: center;
   line-height: 1;
   position: absolute;
-  right: 10px;
-  top: 10px;
+  right: 14px;
+  top: 14px;
   width: 36px;
 }
-.whatsapp-drawer-logo {
+.whatsapp-drawer-close:hover {
+  background: rgb(255 255 255 / 30%);
+}
+.whatsapp-drawer-panel-body {
+  padding: 0 18px 22px;
+  position: relative;
+  z-index: 1;
+}
+.whatsapp-drawer-card {
   background: #fff;
-  border-radius: 7px;
-  display: block;
-  height: 60px;
-  margin: 0 auto 16px;
-  object-fit: contain;
-  padding: 5px;
-  width: 80px;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgb(15 35 60 / 18%);
+  padding: 22px 12px;
+  text-align: center;
 }
-.whatsapp-drawer-info {
-  align-items: center;
-  display: flex;
-  gap: 9px;
-  justify-content: center;
-  margin-bottom: 18px;
-  width: 100%;
-}
-.whatsapp-drawer-info .fa-whatsapp {
-  flex: 0 0 34px;
-  font-size: 34px;
-}
-.whatsapp-drawer-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.whatsapp-drawer-support {
-  color: rgb(255 255 255 / 88%);
-  font-size: 14px;
-  font-weight: 600;
-}
-.whatsapp-drawer-title {
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 20px;
+.whatsapp-drawer-card h2 {
+  color: #171717;
+  font-size: 30px;
+  font-weight: 300;
+  line-height: 1.2;
   margin: 0;
 }
-.whatsapp-drawer-company {
-  color: rgb(255 255 255 / 92%);
-  font-size: 12px;
-  line-height: 14px;
+.whatsapp-drawer-card p {
+  color: #ed2e61;
+  font-size: 21px;
+  font-weight: 700;
+  margin: 7px 0 0;
+}
+.whatsapp-drawer-description {
+  margin-top: 20px;
+  text-align: center;
+}
+.whatsapp-drawer-description h3 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+}
+.whatsapp-drawer-description p {
+  color: #e8ffe5;
+  font-size: 18px;
+  margin: 3px 0 0;
 }
 .whatsapp-drawer-action {
   align-items: center;
-  background: rgb(255 255 255 / 14%);
-  border: 1px solid rgb(255 255 255 / 55%);
+  background: #fff;
   border-radius: 999px;
-  color: #fff;
+  box-shadow: 0 10px 24px rgb(15 35 60 / 20%);
+  box-sizing: border-box;
+  color: #ed2e61;
   display: flex;
   font-weight: 700;
   gap: 10px;
   justify-content: center;
+  margin: 22px auto 0;
+  max-width: 100%;
   min-height: 48px;
-  padding: 10px 16px;
+  padding: 10px 20px;
   text-decoration: none;
+  transition: transform 160ms ease;
+  width: fit-content;
 }
 .whatsapp-drawer-action:hover {
-  background: rgb(255 255 255 / 24%);
-  color: #fff;
+  color: #ed2e61;
+  transform: scale(1.03);
+}
+.whatsapp-drawer-action .fa-whatsapp {
+  font-size: 23px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .whatsapp-drawer-panel {
+  .whatsapp-drawer-panel,
+  .whatsapp-drawer-online span {
     animation: none;
   }
 }
@@ -1076,12 +1209,8 @@ img {
   }
 }
 @media (max-width: 480px) {
-  .whatsapp-drawer-trigger {
-    bottom: max(12px, env(safe-area-inset-bottom, 0px));
-    min-height: 130px;
-    padding: 11px 12px;
+  .whatsapp-drawer-widget {
     right: 12px;
-    width: min(270px, calc(100vw - 24px));
   }
   .whatsapp-drawer-panel {
     bottom: max(12px, env(safe-area-inset-bottom, 0px));
@@ -1089,17 +1218,11 @@ img {
     right: 12px;
     width: auto;
   }
-  .whatsapp-drawer-logo {
-    height: 53px;
-    width: 73px;
+  .whatsapp-drawer-card h2 {
+    font-size: 28px;
   }
-  .whatsapp-drawer-title {
-    font-size: 14px;
-    line-height: 16px;
-  }
-  .whatsapp-drawer-company {
-    font-size: 10px;
-    line-height: 12px;
+  .whatsapp-drawer-description h3 {
+    font-size: 22px;
   }
 }
 /*! CSS Used from: Embedded */
@@ -1855,6 +1978,12 @@ img {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+@keyframes whatsapp-drawer-pulse {
+  50% {
+    opacity: 0.55;
+    transform: scale(0.82);
   }
 }
 /*! CSS Used fontfaces */
