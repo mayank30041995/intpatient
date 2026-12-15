@@ -27,6 +27,241 @@
     .mobile-sticky-header {
       display: none;
     }
+
+    @media screen and (max-width: 800px) {
+      .mobile-sticky-header {
+        display: block;
+        position: sticky;
+        top: 0;
+        z-index: 14;
+        width: 100%;
+        background: #fff;
+        box-shadow: 0 4px 16px rgba(17, 24, 39, 0.1);
+      }
+
+      .mobile-navbar {
+        display: block !important;
+        width: 100%;
+        max-width: 100%;
+        background: linear-gradient(90deg, #93123e 0%, #b52456 100%) !important;
+        color: #fff !important;
+        padding: 0 12px;
+      }
+
+      .mobile-navbar .mobile-topbar-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .mobile-navbar .p-col-1 {
+        padding: 8px 0 !important;
+        min-width: 0;
+        flex: 1 1 auto;
+        line-height: 1.4;
+      }
+
+      .mobile-navbar .location,
+      .mobile-navbar #mobileNo {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px !important;
+        color: rgba(255, 255, 255, 0.96);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .mobile-navbar .Emergency-btn {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        background: #fff !important;
+        border: none;
+        height: 46px !important;
+        width: 50px !important;
+        margin: 8px 0 0 0 !important;
+        padding: 0 !important;
+        border-radius: 10px 10px 0 0 !important;
+        box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.12);
+        text-decoration: none !important;
+      }
+
+      .mobile-navbar .con-victor {
+        display: block !important;
+        width: 24px;
+        height: auto;
+      }
+
+      .logo-mobi,
+      .navbar-mobile {
+        display: none !important;
+      }
+
+      .mobile-nav-wrapper {
+        display: block;
+        background: #fff;
+        border-bottom: 1px solid rgba(147, 18, 62, 0.12);
+      }
+
+      .mobile-nav-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 14px;
+        min-height: 58px;
+      }
+
+      .mobile-brand {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none !important;
+      }
+
+      .mobile-brand img {
+        height: 38px;
+        width: auto;
+        max-width: 150px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .mobile-nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 38px;
+        border-radius: 10px;
+        border: 1.5px solid rgba(147, 18, 62, 0.22);
+        background: #fdf4f7;
+        color: #93123e;
+        cursor: pointer;
+        padding: 0;
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      }
+
+      .mobile-nav-toggle:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(147, 18, 62, 0.15);
+      }
+
+      .mobile-nav-toggle .toggle-bars {
+        display: flex;
+        flex-direction: column;
+        gap: 4.5px;
+        width: 18px;
+      }
+
+      .mobile-nav-toggle .toggle-bars span {
+        display: block;
+        height: 2px;
+        width: 100%;
+        background: #93123e;
+        border-radius: 2px;
+        transition: transform 0.22s ease, opacity 0.22s ease;
+      }
+
+      .mobile-nav-toggle[aria-expanded="true"] .toggle-bars span:nth-child(1) {
+        transform: translateY(6.5px) rotate(45deg);
+      }
+
+      .mobile-nav-toggle[aria-expanded="true"] .toggle-bars span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .mobile-nav-toggle[aria-expanded="true"] .toggle-bars span:nth-child(3) {
+        transform: translateY(-6.5px) rotate(-45deg);
+      }
+
+      #mobileNavbarMenu.collapse,
+      #mobileNavbarMenu.collapsing {
+        position: static !important;
+        left: 0 !important;
+        width: 100%;
+        background: #fff;
+        border-top: 1px solid rgba(147, 18, 62, 0.1);
+      }
+
+      #mobileNavbarMenu.collapse.show {
+        display: block !important;
+        left: 0 !important;
+      }
+
+      .mobile-menu-list {
+        list-style: none;
+        margin: 0;
+        padding: 10px 14px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-family: 'Lato', sans-serif;
+      }
+
+      .mobile-menu-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 700;
+        color: #2f3236;
+        background: #f9fafb;
+        text-decoration: none !important;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .mobile-menu-link.active,
+      .mobile-menu-link:hover,
+      .mobile-menu-link:active {
+        background: #fdf2f6;
+        color: #93123e;
+      }
+
+      .mobile-menu-link .menu-link-left {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .mobile-menu-link .menu-link-left i {
+        width: 18px;
+        text-align: center;
+        color: #93123e;
+        font-size: 14px;
+      }
+
+      .mobile-menu-link .menu-chevron {
+        font-size: 12px;
+        color: #9ca3af;
+      }
+
+      .mobile-menu-cta {
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 16px;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #93123e 0%, #cf4d79 100%);
+        color: #fff !important;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none !important;
+        box-shadow: 0 4px 12px rgba(147, 18, 62, 0.22);
+      }
+
+      #overview,
+      #menu,
+      #hotels {
+        scroll-margin-top: 116px;
+      }
+    }
   </style>
 </head>
 
@@ -63,7 +298,8 @@
           <span class="location"><i class="fa fa-map-marker"></i> Ernakulam, Kerala - 682040</span>
           <span id="mobileNo"><i class="fa fa-phone"></i> Whatsapp: (+91) 9899187773</span>
         </div>
-        <a href="https://wa.me/9899187773" target="_blank" rel="noopener noreferrer" class="Emergency-btn emn" aria-label="24/7 Emergency WhatsApp">
+        <a href="https://wa.me/9899187773" target="_blank" rel="noopener noreferrer" class="Emergency-btn emn"
+          aria-label="24/7 Emergency WhatsApp">
           <img class="con-victor" src="assets/logo/Vector-y.svg" alt="24/7 Emergency">
         </a>
       </div>
@@ -75,7 +311,8 @@
         <a class="mobile-brand" href="#" aria-label="Lakeshore Hospital Kochi Home">
           <img src="assets/logo/logo.png" class="logo-x-mobi" alt="Lakeshore Hospital Kochi Logo">
         </a>
-        <button class="mobile-nav-toggle" type="button" data-toggle="collapse" data-target="#mobileNavbarMenu" aria-controls="mobileNavbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="mobile-nav-toggle" type="button" data-toggle="collapse" data-target="#mobileNavbarMenu"
+          aria-controls="mobileNavbarMenu" aria-expanded="false" aria-label="Toggle navigation">
           <span class="toggle-bars">
             <span></span>
             <span></span>
@@ -163,6 +400,9 @@
         </li>
         <li class="nav-item">
           <a class="nav-link" href="#hotels">Hotels</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#hosplan">Hosplan</a>
         </li>
       </ul>
     </div>
@@ -1121,77 +1361,64 @@
   </div>
 
   <!--end-->
-  <div class="container">
-    <h1>Why Choose<br>Lakeshore Healthcare ?</h1>
-  </div>
-  <br>
   <!--Why Choose-->
-  <div class="container">
-    <div class="row">
-      <div class="col-md-6">
-        <!-- Left Box -->
-        <div class="box">
-          <!-- Top paragraph element -->
-          <span class="coma">“</span><br>
-          <p class="testi-text">
-            I wanted to thanks everyone at this facility for the quality of care and compassion they showed during my
-            stay. </p> <!-- Circular image -->
-          <img src="assets/img/Oval.svg" class="img-circle" alt="Circle Image">
-          <p class="text-left name_testi">Neel Desai</p>
-          <span class="text-left name_testi2">Patient</span>
+  <div class="container" id="hosplan">
+    <h1 class="p-3">Why Choose Hosplan</h1>
 
+    <div class="row g-4 row_gap">
 
-        </div>
-      </div>
       <div class="col-md-6">
-        <!-- Left Box -->
-        <div class="box">
-          <!-- Top paragraph element -->
-          <span class="coma">“</span> <br>
-          <p class="testi-text mobi-tx">
-            Received exceptional care at the hospital. The facilities were excellent, and all the staff were highly
-            cooperative.Nurses were consistently prompt in responding to call bells, regardless of the time.
-            <!-- Circular image -->
-          </p> <img src="assets/img/Oval.svg" class="img-circle mobi-circle" alt="Circle Image">
-          <p class="text-left name_testi mobi-testi">Yogesh Nath</p>
-          <span class="text-left name_testi2">Patient</span>
-
-        </div>
-      </div>
-      <div class="col-md-6">
-        <!-- Left Box -->
-        <div class="box">
-          <!-- Top paragraph element -->
-          <span class="coma">“</span>
-          <p class="testi-text mobi-tx2">
-            Outstanding medical facilities situated in the most upscale area of the city. Comprehensive services offered
-            within a single establishment. <!-- Circular image -->
+        <div class="box h-100 p-3 p-md-4">
+          <p class="testi-text mb-0">
+            <strong class="card-title-1">Free Opinions</strong><br>
+            Get complimentary medical opinions and treatment guidance from experienced specialists before you travel,
+            helping you make informed healthcare decisions with confidence.
           </p>
-          <img src="assets/img/Oval.svg" class="img-circle" alt="Circle Image">
-          <p class="text-left name_testi">Deepa P</p>
-          <span class="text-left name_testi2">Patient</span>
-
-
         </div>
       </div>
+
       <div class="col-md-6">
-        <!-- Left Box -->
-        <div class="box">
-          <!-- Top paragraph element -->
-          <span class="coma">“</span>
-          <p class="testi-text">
-            Jaslok Hospital offered outstanding treatment. The staff demonstrated professionalism and compassion from
-            the start. <!-- Circular image -->
+        <div class="box h-100 p-3 p-md-4">
+          <p class="testi-text mb-0">
+            <strong class="card-title-1">Teleconsultation with Doctors</strong><br>
+            Connect directly with leading doctors via video or phone consultation to discuss your medical reports,
+            treatment plan, and expected recovery timeline.
           </p>
-          <img src="assets/img/Oval.svg" class="img-circle" alt="Circle Image">
-          <p class="text-left name_testi"> Abbas Ali</p>
-          <span class="text-left name_testi2">Patient</span>
+        </div>
+      </div>
 
+      <div class="col-md-6">
+        <div class="box h-100 p-3 p-md-4">
+          <p class="testi-text mb-0">
+            <strong class="card-title-1">Priority in Hospital Services</strong><br>
+            Enjoy fast-track appointment scheduling, priority hospital admissions, and dedicated coordination for
+            diagnostics and consultations without unnecessary waiting.
+          </p>
+        </div>
+      </div>
 
+      <div class="col-md-6">
+        <div class="box h-100 p-3 p-md-4">
+          <p class="testi-text mb-0">
+            <strong class="card-title-1">All Local Support in India</strong><br>
+            Receive end-to-end local assistance in India, including airport transfers, accommodation arrangements,
+            language interpretation, and a dedicated care coordinator.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-12">
+        <div class="box h-100 p-3 p-md-4">
+          <p class="testi-text mb-0">
+            <strong class="card-title-1">Visa Invitation</strong><br>
+            Get prompt assistance with official medical visa invitation letters and required hospital documentation for
+            you and your accompanying attendants.
+          </p>
         </div>
       </div>
 
     </div>
+
   </div>
 
   <!--end-->

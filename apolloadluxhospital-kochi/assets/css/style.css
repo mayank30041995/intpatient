@@ -1928,3 +1928,175 @@ img {
     url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.ttf)
       format("truetype");
 }
+
+
+
+/* =================================
+   RAJAGIRI WHATSAPP DRAWER DESIGN
+================================= */
+
+#rajagiriSupportDrawer {
+    background: #ffffff !important;
+    padding: 28px 24px !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 20px !important;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.16) !important;
+    box-sizing: border-box;
+    color: #1f2937;
+}
+
+/* Close Button */
+#rajagiriSupportDrawer .whatsapp-drawer-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f4f6 !important;
+    color: #374151 !important;
+    border: none;
+    border-radius: 50%;
+    font-size: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#rajagiriSupportDrawer .whatsapp-drawer-close:hover {
+    background: #fee2e2 !important;
+    color: #dc2626 !important;
+}
+
+/* Hospital Logo */
+#rajagiriSupportDrawer .whatsapp-drawer-logo {
+    display: block;
+    width: 155px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 22px;
+}
+
+/* Information Section */
+#rajagiriSupportDrawer .whatsapp-drawer-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+}
+
+/* WhatsApp Icon */
+#rajagiriSupportDrawer .whatsapp-drawer-info > .fa-whatsapp {
+    font-size: 48px;
+    color: #25D366 !important;
+    margin-bottom: 4px;
+}
+
+/* Copy Section */
+#rajagiriSupportDrawer .whatsapp-drawer-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+/* Instant Support Badge */
+#rajagiriSupportDrawer .whatsapp-drawer-support {
+    display: inline-block;
+    background: #ffffff !important;
+    color: #15803d !important;
+    border: 2px solid #22c55e !important;
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.12);
+}
+
+/* Heading */
+#rajagiriSupportDrawer .whatsapp-drawer-title {
+    color: #111827 !important;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 0;
+}
+
+/* Hospital Description */
+#rajagiriSupportDrawer .whatsapp-drawer-company {
+    color: #4b5563 !important;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.7;
+    text-align: center;
+    display: block;
+}
+
+/* WhatsApp Action Button */
+#rajagiriSupportDrawer .whatsapp-drawer-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 25px;
+    padding: 15px 18px;
+    background: #16a34a !important;
+    color: #ffffff !important;
+    border: 1px solid #16a34a;
+    border-radius: 12px;
+    text-decoration: none !important;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+    box-shadow: 0 5px 15px rgba(22, 163, 74, 0.22);
+    transition: all 0.3s ease;
+}
+
+#rajagiriSupportDrawer .whatsapp-drawer-action:hover {
+    background: #15803d !important;
+    border-color: #15803d;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
+}
+
+#rajagiriSupportDrawer .whatsapp-drawer-action i {
+    color: #ffffff !important;
+    font-size: 23px;
+}
+
+#rajagiriSupportDrawer .whatsapp-drawer-action span {
+    color: #ffffff !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    #rajagiriSupportDrawer {
+        padding: 24px 18px !important;
+        border-radius: 16px !important;
+    }
+
+    #rajagiriSupportDrawer .whatsapp-drawer-logo {
+        width: 135px;
+    }
+
+    #rajagiriSupportDrawer .whatsapp-drawer-title {
+        font-size: 21px;
+    }
+
+    #rajagiriSupportDrawer .whatsapp-drawer-company {
+        font-size: 13px;
+    }
+
+    #rajagiriSupportDrawer .whatsapp-drawer-action {
+        font-size: 16px;
+        padding: 13px;
+    }
+}

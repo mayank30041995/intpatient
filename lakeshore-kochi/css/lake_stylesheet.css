@@ -552,7 +552,8 @@ body.drawer-open {
     bottom: -100%;
     left: 0;
     width: 100%;
-    height: 45vh;
+    height: max-content;
+    padding: 12px;
     min-height: min(320px, calc(100vh - 12px));
     max-height: calc(100vh - 12px);
     border-radius: 140px 140px 0 0;
@@ -565,6 +566,7 @@ body.drawer-open {
 
   .drawer-content {
     padding: 20px 18px 22px;
+    gap: 16px;
   }
 
   #closeBtn {
@@ -1131,7 +1133,7 @@ button {
 
 .box {
   border: 1px solid #ccc;
-  padding: 20px;
+  padding: 62px 16px !important;
   margin-bottom: 20px;
   overflow: hidden;
   border-radius: 10px;
@@ -1139,6 +1141,9 @@ button {
   padding-block: 37px;
 }
 
+.row_gap {
+    row-gap: 15px !important;
+}
 .checklist-btn {
   margin-bottom: 10px;
   margin-left: -232px;
@@ -1879,8 +1884,8 @@ a {
 
 .slider {
   display: flex;
-  min-height: 620px;
-  height: 620px;
+  min-height: 800px;
+  height: 800px;
   align-items: center;
   position: relative;
   background-image:
@@ -1890,9 +1895,9 @@ a {
       rgba(7, 18, 33, 0.38) 46%,
       rgba(7, 18, 33, 0.08) 100%
     ),
-    url("../assets/img/VPS-Lakeshore-Hospital-Kochi-Kerala.jpg");
+    url("../assets/img/VPS-Lakeshore-Hospital-Kochi-Kerala.jpeg");
   background-size: cover;
-  background-position: center 42%;
+  background-position: center 52%;
 }
 
 .inner_text {
@@ -2185,3 +2190,4 @@ a {
     scroll-margin-top: 116px;
   }
 }
+
