@@ -1,11 +1,10 @@
 body {
-  font-family: 'Open Sans';
+  font-family: "Open Sans";
 }
 
 html {
   scroll-behavior: smooth;
 }
-
 
 #openBtn {
   display: flex;
@@ -25,7 +24,9 @@ html {
   font-weight: 700;
   z-index: 1097;
   border-radius: 999px;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 #openBtn:hover {
@@ -79,7 +80,9 @@ html {
   visibility: hidden;
   pointer-events: none;
   z-index: 1099;
-  transition: transform 0.3s ease, visibility 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    visibility 0.3s ease;
 }
 
 #drawer.is-open {
@@ -264,7 +267,9 @@ body.drawer-open {
   font-size: 15px;
   font-weight: 700;
   text-decoration: none !important;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
 }
 
 .drawer-cta:hover,
@@ -513,7 +518,10 @@ body.drawer-open {
   font-weight: 700;
   text-decoration: none !important;
   box-shadow: 0 5px 14px rgba(49, 12, 27, 0.14);
-  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .drawer-whatsapp-button:hover,
@@ -659,8 +667,7 @@ body.drawer-open {
   position: relative;
   left: 80px;
   font-weight: 700;
-  font-family: 'Lato';
-
+  font-family: "Lato";
 }
 
 @media screen and (min-width: 801px) and (max-width: 1100px) {
@@ -682,7 +689,6 @@ body.drawer-open {
   background-image: url(../assets/img/lakeshore.jpg);
   background-size: 100% 100%;
   height: 395px;
-
 }
 
 .inner_text {
@@ -813,15 +819,15 @@ h1 {
   text-align: center;
   height: 46px;
   border: none;
-  background: #58595B;
+  background: #58595b;
   margin-top: -23px;
   color: white;
 }
 
-.navbar-light .navbar-nav .active>.nav-link,
+.navbar-light .navbar-nav .active > .nav-link,
 .navbar-light .navbar-nav .nav-link.active,
 .navbar-light .navbar-nav .nav-link.show,
-.navbar-light .navbar-nav .show>.nav-link {
+.navbar-light .navbar-nav .show > .nav-link {
   color: #93123e;
 }
 
@@ -831,7 +837,7 @@ h1 {
 }
 
 .navbar-light .navbar-nav .nav-link {
-  color: rgba(0, 0, 0, .5);
+  color: rgba(0, 0, 0, 0.5);
   margin-inline: 10px;
 }
 
@@ -999,7 +1005,6 @@ h1 {
   border-radius: 10px;
 }
 
-
 .card18 {
   background-image: url(..//assets/Cardiology/cibiissac-uunauy.jpg);
   background-size: 100% 100%;
@@ -1015,16 +1020,6 @@ h1 {
   margin-bottom: 56px;
   border-radius: 10px;
 }
-
-
-
-
-
-
-
-
-
-
 
 .whats-app {
   background-image: url(../assets/img/whtas-app.svg);
@@ -1049,7 +1044,7 @@ h1 {
 }
 
 .de-heading {
-  color: #58595B;
+  color: #58595b;
   font-size: 35px;
   font-weight: 500;
 }
@@ -1090,7 +1085,6 @@ button {
   position: relative;
   top: 12px;
   cursor: pointer;
-
 }
 
 .emn {
@@ -1105,7 +1099,7 @@ button {
 
 .main_all {
   background: linear-gradient(90deg, #93123e 0%, #cf4d79 100%);
-  color: #58595B;
+  color: #58595b;
   height: 758px;
   border-radius: 10px;
   display: none;
@@ -1131,7 +1125,7 @@ button {
 .mt-contant {
   position: relative;
   top: -23px;
-  color: #8A939E;
+  color: #8a939e;
   font-size: 14px;
 }
 
@@ -1264,12 +1258,8 @@ li {
   border-radius: 10px;
 }
 
-
-
-
-
 .card-hotel {
-  background: #14212A !important;
+  background: #14212a !important;
   border-radius: 10px !important;
 }
 
@@ -1342,7 +1332,7 @@ li {
 .card-pnt {
   overflow: visible !important;
   border-radius: 10px !important;
-  background: #E8ECF1 !important;
+  background: #e8ecf1 !important;
   color: #595454;
   box-shadow: 0px 0px 6px #e74a2973;
   height: 345px;
@@ -1391,7 +1381,7 @@ li {
 }
 
 .row-desgn {
-  border-bottom: 1px solid #58595B;
+  border-bottom: 1px solid #58595b;
   width: 34%;
   margin-top: -16px;
 }
@@ -1406,14 +1396,12 @@ a {
 
 .nav-link {
   text-decoration: none !important;
-
 }
 
 /*mobile css */
 @media only screen and (max-width: 360px) and (max-height: 740px) {
   .about-us {
     height: 748px !important;
-
   }
 
   .Emergency-btn {
@@ -1450,10 +1438,9 @@ a {
     width: 176px !important;
     position: relative;
     margin-bottom: -8px;
-    border: 2px solid #58595B !important;
+    border: 2px solid #58595b !important;
     margin-left: -13px !important;
   }
-
 }
 
 .dr_button_mobile {
@@ -1463,7 +1450,6 @@ a {
 .logo-mobi {
   display: none;
 }
-
 
 @media screen and (max-width: 800px) {
   .card-img-top {
@@ -1481,7 +1467,7 @@ a {
     width: 186px;
     position: relative;
     margin-bottom: -8px;
-    border: 2px solid #58595B !important;
+    border: 2px solid #58595b !important;
     margin-left: -10px;
   }
 
@@ -1495,7 +1481,6 @@ a {
   }
 
   .l-chat {
-
     font-size: 15px;
   }
 
@@ -1512,7 +1497,6 @@ a {
   }
 
   .checklist-btn {
-
     margin-top: -28px;
   }
 
@@ -1527,7 +1511,7 @@ a {
   }
 
   .row-desgn {
-    border-bottom: 1px solid #58595B;
+    border-bottom: 1px solid #58595b;
     width: 86%;
     margin-top: -16px;
   }
@@ -1552,7 +1536,6 @@ a {
   }
 
   .slider {
-
     height: 241px !important;
   }
 
@@ -1578,16 +1561,14 @@ a {
 
   .active-mobi {
     border-bottom: 4px solid #93123e;
-
   }
 
   .nav-li-mobi:hover {
     border-bottom: 4px solid #93123e;
-
   }
 
   .navbar-mobile {
-    font-family: 'Lato';
+    font-family: "Lato";
     margin-left: 0;
     margin-top: 17px;
     width: 100%;
@@ -1607,10 +1588,8 @@ a {
   }
 
   .top-bar {
-
     height: 81px !important;
   }
-
 
   .con-victor {
     display: block !important;
@@ -1665,7 +1644,6 @@ a {
   .chat_col {
     text-align: center !important;
     position: relative;
-
   }
 
   .bnnr-mobi {
@@ -1678,7 +1656,6 @@ a {
 
   .bnnr-row {
     margin-inline: 0px !important;
-
   }
 
   .sticky-text {
@@ -1706,7 +1683,6 @@ a {
 
   .logo {
     display: none;
-
   }
 
   .scrool {
@@ -1721,7 +1697,6 @@ a {
   }
 
   .sticky-btn {
-
     height: 56px;
     width: 132px !important;
   }
@@ -1747,7 +1722,6 @@ a {
   }
 
   .checklist-btn {
-
     left: 0 !important;
   }
 
@@ -1761,10 +1735,8 @@ a {
   }
 
   .btn-after-dr {
-
     margin-top: 12px !important;
   }
-
 
   .card1 {
     height: 174px !important;
@@ -1784,22 +1756,18 @@ a {
   }
 
   .main_all {
-
     height: 2018px !important;
   }
 
   .banner-bn {
     height: 218px !important;
-
   }
 
   .card-hotel {
-
     height: 377px !important;
   }
 
   .carousel-control-next-icon {
-
     right: 3px !important;
   }
 
@@ -1875,7 +1843,6 @@ a {
 
   .location {
     font-size: 15px;
-
   }
 
   #mobileNo {
@@ -1917,7 +1884,12 @@ a {
   align-items: center;
   position: relative;
   background-image:
-    linear-gradient(90deg, rgba(7, 18, 33, 0.72) 0%, rgba(7, 18, 33, 0.38) 46%, rgba(7, 18, 33, 0.08) 100%),
+    linear-gradient(
+      90deg,
+      rgba(7, 18, 33, 0.72) 0%,
+      rgba(7, 18, 33, 0.38) 46%,
+      rgba(7, 18, 33, 0.08) 100%
+    ),
     url("../assets/img/VPS-Lakeshore-Hospital-Kochi-Kerala.jpg");
   background-size: cover;
   background-position: center 42%;
@@ -1969,5 +1941,247 @@ a {
 
   .text_inner {
     font-size: clamp(30px, 6vw, 34px);
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .mobile-sticky-header {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 14;
+    width: 100%;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(17, 24, 39, 0.1);
+  }
+
+  .mobile-navbar {
+    display: block !important;
+    width: 100%;
+    max-width: 100%;
+    background: linear-gradient(90deg, #93123e 0%, #b52456 100%) !important;
+    color: #fff !important;
+    padding: 0 12px;
+  }
+
+  .mobile-navbar .mobile-topbar-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mobile-navbar .p-col-1 {
+    padding: 8px 0 !important;
+    min-width: 0;
+    flex: 1 1 auto;
+    line-height: 1.4;
+  }
+
+  .mobile-navbar .location,
+  .mobile-navbar #mobileNo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px !important;
+    color: rgba(255, 255, 255, 0.96);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-navbar .Emergency-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    background: #fff !important;
+    border: none;
+    height: 46px !important;
+    width: 50px !important;
+    margin: 8px 0 0 0 !important;
+    padding: 0 !important;
+    border-radius: 10px 10px 0 0 !important;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.12);
+    text-decoration: none !important;
+  }
+
+  .mobile-navbar .con-victor {
+    display: block !important;
+    width: 24px;
+    height: auto;
+  }
+
+  .logo-mobi,
+  .navbar-mobile {
+    display: none !important;
+  }
+
+  .mobile-nav-wrapper {
+    display: block;
+    background: #fff;
+    border-bottom: 1px solid rgba(147, 18, 62, 0.12);
+  }
+
+  .mobile-nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    min-height: 58px;
+  }
+
+  .mobile-brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none !important;
+  }
+
+  .mobile-brand img {
+    height: 38px;
+    width: auto;
+    max-width: 150px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .mobile-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(147, 18, 62, 0.22);
+    background: #fdf4f7;
+    color: #93123e;
+    cursor: pointer;
+    padding: 0;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.15s ease;
+  }
+
+  .mobile-nav-toggle:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(147, 18, 62, 0.15);
+  }
+
+  .mobile-nav-toggle .toggle-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 4.5px;
+    width: 18px;
+  }
+
+  .mobile-nav-toggle .toggle-bars span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: #93123e;
+    border-radius: 2px;
+    transition:
+      transform 0.22s ease,
+      opacity 0.22s ease;
+  }
+
+  .mobile-nav-toggle[aria-expanded="true"] .toggle-bars span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+
+  .mobile-nav-toggle[aria-expanded="true"] .toggle-bars span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-nav-toggle[aria-expanded="true"] .toggle-bars span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+
+  #mobileNavbarMenu.collapse,
+  #mobileNavbarMenu.collapsing {
+    position: static !important;
+    left: 0 !important;
+    width: 100%;
+    background: #fff;
+    border-top: 1px solid rgba(147, 18, 62, 0.1);
+  }
+
+  #mobileNavbarMenu.collapse.show {
+    display: block !important;
+    left: 0 !important;
+  }
+
+  .mobile-menu-list {
+    list-style: none;
+    margin: 0;
+    padding: 10px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: "Lato", sans-serif;
+  }
+
+  .mobile-menu-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #2f3236;
+    background: #f9fafb;
+    text-decoration: none !important;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .mobile-menu-link.active,
+  .mobile-menu-link:hover,
+  .mobile-menu-link:active {
+    background: #fdf2f6;
+    color: #93123e;
+  }
+
+  .mobile-menu-link .menu-link-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mobile-menu-link .menu-link-left i {
+    width: 18px;
+    text-align: center;
+    color: #93123e;
+    font-size: 14px;
+  }
+
+  .mobile-menu-link .menu-chevron {
+    font-size: 12px;
+    color: #9ca3af;
+  }
+
+  .mobile-menu-cta {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #93123e 0%, #cf4d79 100%);
+    color: #fff !important;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none !important;
+    box-shadow: 0 4px 12px rgba(147, 18, 62, 0.22);
+  }
+
+  #overview,
+  #menu,
+  #hotels {
+    scroll-margin-top: 116px;
   }
 }
