@@ -6,6 +6,17 @@ html {
   scroll-behavior: smooth;
 }
 
+a {
+  text-decoration: none !important;
+}
+
+/* a,
+a:hover,
+a:focus,
+a:active {
+  text-decoration: none !important;
+} */
+
 #openBtn {
   display: flex;
   align-items: center;
@@ -704,15 +715,23 @@ body.drawer-open {
 .text_inner {
   font-size: 44px;
   font-weight: 400;
+  margin-bottom: 30px;
 }
 
 .inner_button {
   border: none;
   background: #069e76;
-  width: 183px;
-  height: 52px;
+  width: fit-content;
+  padding: 15px 20px !important;
   color: white;
   border-radius: 5px;
+  text-decoration: none !important;
+}
+
+.inner_button:hover {
+  background: #015d44;
+  color: white;
+  text-decoration: none !important;
 }
 
 /*sticky element */
@@ -1080,13 +1099,27 @@ button {
   border: none;
   font-weight: 500;
   margin-top: -11px;
-  width: 265px;
+   text-decoration: none !important;
+}
+.btn-bnnr:hover {
+  background: #93123e;
+  color: white;
+  text-decoration: none !important;
+}
+
+.btn-bnnr > a {
+  text-decoration: none !important;
 }
 
 .b-chat {
   position: relative;
   top: 12px;
   cursor: pointer;
+  color: white;
+}
+
+.b-chat:hover {
+  color: rgb(223, 203, 203);
 }
 
 .emn {

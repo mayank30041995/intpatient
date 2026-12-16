@@ -1,2045 +1,2314 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-  <title>Lakeshore Kochi</title>
-  <meta charset="UTF-8">
-  <meta name="theme-color" content=" #d93537;" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css">
-  <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
-    integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
-    crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
-    integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
-    crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
-    integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
-    crossorigin="anonymous"></script>
-  <link rel="icon" type="image/x-icon" href="assets/logo/favicon.ico">
-  <link rel="preload" as="font">
-  <meta name="description" content="Aster Hospital ">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="css/lake_stylesheet.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link href='https://fonts.googleapis.com/css?family=Open Sans' rel='stylesheet'>
-  <link href='https://fonts.googleapis.com/css?family=Lato' rel='stylesheet'>
-  <style>
-    .mobile-sticky-header {
-      display: none;
-    }
-
-    @media screen and (max-width: 800px) {
+  <head>
+    <title>Lakeshore Kochi</title>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content=" #d93537;" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+    />
+    <script
+      src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+      integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
+      integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
+      integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="icon" type="image/x-icon" href="assets/logo/favicon.ico" />
+    <link rel="preload" as="font" />
+    <meta name="description" content="Aster Hospital " />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/lake_stylesheet.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css?family=Open Sans"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css?family=Lato"
+      rel="stylesheet"
+    />
+    <style>
       .mobile-sticky-header {
-        display: block;
-        position: sticky;
-        top: 0;
-        z-index: 14;
-        width: 100%;
-        background: #fff;
-        box-shadow: 0 4px 16px rgba(17, 24, 39, 0.1);
+        display: none;
       }
 
-      .mobile-navbar {
-        display: block !important;
-        width: 100%;
-        max-width: 100%;
-        background: linear-gradient(90deg, #93123e 0%, #b52456 100%) !important;
-        color: #fff !important;
-        padding: 0 12px;
+      @media screen and (max-width: 800px) {
+        .mobile-sticky-header {
+          display: block;
+          position: sticky;
+          top: 0;
+          z-index: 14;
+          width: 100%;
+          background: #fff;
+          box-shadow: 0 4px 16px rgba(17, 24, 39, 0.1);
+        }
+
+        .mobile-navbar {
+          display: block !important;
+          width: 100%;
+          max-width: 100%;
+          background: linear-gradient(
+            90deg,
+            #93123e 0%,
+            #b52456 100%
+          ) !important;
+          color: #fff !important;
+          padding: 0 12px;
+        }
+
+        .mobile-navbar .mobile-topbar-row {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 8px;
+        }
+
+        .mobile-navbar .p-col-1 {
+          padding: 8px 0 !important;
+          min-width: 0;
+          flex: 1 1 auto;
+          line-height: 1.4;
+        }
+
+        .mobile-navbar .location,
+        .mobile-navbar #mobileNo {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 12.5px !important;
+          color: rgba(255, 255, 255, 0.96);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .mobile-navbar .Emergency-btn {
+          display: inline-flex !important;
+          align-items: center;
+          justify-content: center;
+          flex: 0 0 auto;
+          background: #fff !important;
+          border: none;
+          height: 46px !important;
+          width: 50px !important;
+          margin: 8px 0 0 0 !important;
+          padding: 0 !important;
+          border-radius: 10px 10px 0 0 !important;
+          box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.12);
+          text-decoration: none !important;
+        }
+
+        .mobile-navbar .con-victor {
+          display: block !important;
+          width: 24px;
+          height: auto;
+        }
+
+        .logo-mobi,
+        .navbar-mobile {
+          display: none !important;
+        }
+
+        .mobile-nav-wrapper {
+          display: block;
+          background: #fff;
+          border-bottom: 1px solid rgba(147, 18, 62, 0.12);
+        }
+
+        .mobile-nav-bar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 8px 14px;
+          min-height: 58px;
+        }
+
+        .mobile-brand {
+          display: inline-flex;
+          align-items: center;
+          text-decoration: none !important;
+        }
+
+        .mobile-brand img {
+          height: 38px;
+          width: auto;
+          max-width: 150px;
+          object-fit: contain;
+          display: block;
+        }
+
+        .mobile-nav-toggle {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 42px;
+          height: 38px;
+          border-radius: 10px;
+          border: 1.5px solid rgba(147, 18, 62, 0.22);
+          background: #fdf4f7;
+          color: #93123e;
+          cursor: pointer;
+          padding: 0;
+          transition:
+            background-color 0.2s ease,
+            border-color 0.2s ease,
+            transform 0.15s ease;
+        }
+
+        .mobile-nav-toggle:focus {
+          outline: none;
+          box-shadow: 0 0 0 3px rgba(147, 18, 62, 0.15);
+        }
+
+        .mobile-nav-toggle .toggle-bars {
+          display: flex;
+          flex-direction: column;
+          gap: 4.5px;
+          width: 18px;
+        }
+
+        .mobile-nav-toggle .toggle-bars span {
+          display: block;
+          height: 2px;
+          width: 100%;
+          background: #93123e;
+          border-radius: 2px;
+          transition:
+            transform 0.22s ease,
+            opacity 0.22s ease;
+        }
+
+        .mobile-nav-toggle[aria-expanded="true"]
+          .toggle-bars
+          span:nth-child(1) {
+          transform: translateY(6.5px) rotate(45deg);
+        }
+
+        .mobile-nav-toggle[aria-expanded="true"]
+          .toggle-bars
+          span:nth-child(2) {
+          opacity: 0;
+        }
+
+        .mobile-nav-toggle[aria-expanded="true"]
+          .toggle-bars
+          span:nth-child(3) {
+          transform: translateY(-6.5px) rotate(-45deg);
+        }
+
+        #mobileNavbarMenu.collapse,
+        #mobileNavbarMenu.collapsing {
+          position: static !important;
+          left: 0 !important;
+          width: 100%;
+          background: #fff;
+          border-top: 1px solid rgba(147, 18, 62, 0.1);
+        }
+
+        #mobileNavbarMenu.collapse.show {
+          display: block !important;
+          left: 0 !important;
+        }
+
+        .mobile-menu-list {
+          list-style: none;
+          margin: 0;
+          padding: 10px 14px 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          font-family: "Lato", sans-serif;
+        }
+
+        .mobile-menu-link {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 10px 14px;
+          border-radius: 10px;
+          font-size: 15px;
+          font-weight: 700;
+          color: #2f3236;
+          background: #f9fafb;
+          text-decoration: none !important;
+          transition:
+            background-color 0.2s ease,
+            color 0.2s ease;
+        }
+
+        .mobile-menu-link.active,
+        .mobile-menu-link:hover,
+        .mobile-menu-link:active {
+          background: #fdf2f6;
+          color: #93123e;
+        }
+
+        .mobile-menu-link .menu-link-left {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+        }
+
+        .mobile-menu-link .menu-link-left i {
+          width: 18px;
+          text-align: center;
+          color: #93123e;
+          font-size: 14px;
+        }
+
+        .mobile-menu-link .menu-chevron {
+          font-size: 12px;
+          color: #9ca3af;
+        }
+
+        .mobile-menu-cta {
+          margin-top: 6px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          padding: 11px 16px;
+          border-radius: 10px;
+          background: linear-gradient(90deg, #93123e 0%, #cf4d79 100%);
+          color: #fff !important;
+          font-size: 14px;
+          font-weight: 700;
+          text-decoration: none !important;
+          box-shadow: 0 4px 12px rgba(147, 18, 62, 0.22);
+        }
+
+        #overview,
+        #menu,
+        #hotels {
+          scroll-margin-top: 116px;
+        }
       }
+    </style>
+  </head>
 
-      .mobile-navbar .mobile-topbar-row {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 8px;
-      }
-
-      .mobile-navbar .p-col-1 {
-        padding: 8px 0 !important;
-        min-width: 0;
-        flex: 1 1 auto;
-        line-height: 1.4;
-      }
-
-      .mobile-navbar .location,
-      .mobile-navbar #mobileNo {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 12.5px !important;
-        color: rgba(255, 255, 255, 0.96);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-
-      .mobile-navbar .Emergency-btn {
-        display: inline-flex !important;
-        align-items: center;
-        justify-content: center;
-        flex: 0 0 auto;
-        background: #fff !important;
-        border: none;
-        height: 46px !important;
-        width: 50px !important;
-        margin: 8px 0 0 0 !important;
-        padding: 0 !important;
-        border-radius: 10px 10px 0 0 !important;
-        box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.12);
-        text-decoration: none !important;
-      }
-
-      .mobile-navbar .con-victor {
-        display: block !important;
-        width: 24px;
-        height: auto;
-      }
-
-      .logo-mobi,
-      .navbar-mobile {
-        display: none !important;
-      }
-
-      .mobile-nav-wrapper {
-        display: block;
-        background: #fff;
-        border-bottom: 1px solid rgba(147, 18, 62, 0.12);
-      }
-
-      .mobile-nav-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 8px 14px;
-        min-height: 58px;
-      }
-
-      .mobile-brand {
-        display: inline-flex;
-        align-items: center;
-        text-decoration: none !important;
-      }
-
-      .mobile-brand img {
-        height: 38px;
-        width: auto;
-        max-width: 150px;
-        object-fit: contain;
-        display: block;
-      }
-
-      .mobile-nav-toggle {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 42px;
-        height: 38px;
-        border-radius: 10px;
-        border: 1.5px solid rgba(147, 18, 62, 0.22);
-        background: #fdf4f7;
-        color: #93123e;
-        cursor: pointer;
-        padding: 0;
-        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-      }
-
-      .mobile-nav-toggle:focus {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(147, 18, 62, 0.15);
-      }
-
-      .mobile-nav-toggle .toggle-bars {
-        display: flex;
-        flex-direction: column;
-        gap: 4.5px;
-        width: 18px;
-      }
-
-      .mobile-nav-toggle .toggle-bars span {
-        display: block;
-        height: 2px;
-        width: 100%;
-        background: #93123e;
-        border-radius: 2px;
-        transition: transform 0.22s ease, opacity 0.22s ease;
-      }
-
-      .mobile-nav-toggle[aria-expanded="true"] .toggle-bars span:nth-child(1) {
-        transform: translateY(6.5px) rotate(45deg);
-      }
-
-      .mobile-nav-toggle[aria-expanded="true"] .toggle-bars span:nth-child(2) {
-        opacity: 0;
-      }
-
-      .mobile-nav-toggle[aria-expanded="true"] .toggle-bars span:nth-child(3) {
-        transform: translateY(-6.5px) rotate(-45deg);
-      }
-
-      #mobileNavbarMenu.collapse,
-      #mobileNavbarMenu.collapsing {
-        position: static !important;
-        left: 0 !important;
-        width: 100%;
-        background: #fff;
-        border-top: 1px solid rgba(147, 18, 62, 0.1);
-      }
-
-      #mobileNavbarMenu.collapse.show {
-        display: block !important;
-        left: 0 !important;
-      }
-
-      .mobile-menu-list {
-        list-style: none;
-        margin: 0;
-        padding: 10px 14px 14px;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        font-family: 'Lato', sans-serif;
-      }
-
-      .mobile-menu-link {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 10px 14px;
-        border-radius: 10px;
-        font-size: 15px;
-        font-weight: 700;
-        color: #2f3236;
-        background: #f9fafb;
-        text-decoration: none !important;
-        transition: background-color 0.2s ease, color 0.2s ease;
-      }
-
-      .mobile-menu-link.active,
-      .mobile-menu-link:hover,
-      .mobile-menu-link:active {
-        background: #fdf2f6;
-        color: #93123e;
-      }
-
-      .mobile-menu-link .menu-link-left {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .mobile-menu-link .menu-link-left i {
-        width: 18px;
-        text-align: center;
-        color: #93123e;
-        font-size: 14px;
-      }
-
-      .mobile-menu-link .menu-chevron {
-        font-size: 12px;
-        color: #9ca3af;
-      }
-
-      .mobile-menu-cta {
-        margin-top: 6px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 11px 16px;
-        border-radius: 10px;
-        background: linear-gradient(90deg, #93123e 0%, #cf4d79 100%);
-        color: #fff !important;
-        font-size: 14px;
-        font-weight: 700;
-        text-decoration: none !important;
-        box-shadow: 0 4px 12px rgba(147, 18, 62, 0.22);
-      }
-
-      #overview,
-      #menu,
-      #hotels {
-        scroll-margin-top: 116px;
-      }
-    }
-  </style>
-</head>
-
-<body>
-  <!--top bar-->
-  <div class="container-fluid top-bar ">
-    <div class="row">
-      <div class="col-12 col-md-12 top-bar-text  ">
-
-        <span class="location"> <i class="fa fa-map-marker"></i> Lakeshore Hospital and Research Centre Ltd, Ernakulam,
-          Kerala - 682040 </span> <span id="mobileNo">
-        </span>&nbsp;&nbsp;&nbsp;
-        <br class="br_mobi">
-
-        <span id="mobileNo"><i class="fa fa-phone"></i> Whatsapp:
-          (+91) 9899187773</span>&nbsp;
-        <button class="btn Emergency-btn">
-          <a href=" https://wa.me/9899187773  " class="emn" style="color: rgb(32, 32, 32); "> <span
-              class="text-Emergency"> 24/7 Emergency</span><img class="con-victor" src="assets/logo/Vector-y.svg">
-        </button>
-
-      </div></a>
-
-
-
-    </div>
-  </div>
-  <!--mobile fixed headers (top bar + logo & toggle navbar) -->
-  <header class="mobile-sticky-header">
-    <!-- top bar for mobile -->
-    <div class="container-fluid mobile-navbar">
-      <div class="mobile-topbar-row">
-        <div class="p-col-1">
-          <span class="location"><i class="fa fa-map-marker"></i> Ernakulam, Kerala - 682040</span>
-          <span id="mobileNo"><i class="fa fa-phone"></i> Whatsapp: (+91) 9899187773</span>
-        </div>
-        <a href="https://wa.me/9899187773" target="_blank" rel="noopener noreferrer" class="Emergency-btn emn"
-          aria-label="24/7 Emergency WhatsApp">
-          <img class="con-victor" src="assets/logo/Vector-y.svg" alt="24/7 Emergency">
-        </a>
-      </div>
-    </div>
-
-    <!-- mobile logo + toggle navbar -->
-    <div class="mobile-nav-wrapper">
-      <div class="mobile-nav-bar">
-        <a class="mobile-brand" href="#" aria-label="Lakeshore Hospital Kochi Home">
-          <img src="assets/logo/logo.png" class="logo-x-mobi" alt="Lakeshore Hospital Kochi Logo">
-        </a>
-        <button class="mobile-nav-toggle" type="button" data-toggle="collapse" data-target="#mobileNavbarMenu"
-          aria-controls="mobileNavbarMenu" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="toggle-bars">
-            <span></span>
-            <span></span>
-            <span></span>
+  <body>
+    <!--top bar-->
+    <div class="container-fluid top-bar">
+      <div class="row">
+        <div class="col-12 col-md-12 top-bar-text">
+          <span class="location">
+            <i class="fa fa-map-marker"></i> Lakeshore Hospital and Research
+            Centre Ltd, Ernakulam, Kerala - 682040
           </span>
-        </button>
+          <span id="mobileNo"> </span>&nbsp;&nbsp;&nbsp;
+          <br class="br_mobi" />
+
+          <span id="mobileNo"
+            ><i class="fa fa-phone"></i> Whatsapp: (+91) 99111 63990</span
+          >&nbsp;
+          <button class="btn Emergency-btn">
+            <a
+              href="https://what.sapp.link/lakeshore-kochi"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="emn"
+              style="color: rgb(32, 32, 32)"
+            >
+              <span class="text-Emergency"> 24/7 Emergency</span
+              ><img class="con-victor" src="assets/logo/Vector-y.svg"
+            /></a>
+          </button>
+        </div>
       </div>
-      <div class="collapse" id="mobileNavbarMenu">
-        <ul class="mobile-menu-list">
-          <li>
-            <a class="mobile-menu-link active" href="#overview">
-              <span class="menu-link-left"><i class="fa fa-hospital-o"></i> Overview</span>
-              <i class="fa fa-chevron-right menu-chevron"></i>
-            </a>
+    </div>
+    <!--mobile fixed headers (top bar + logo & toggle navbar) -->
+    <header class="mobile-sticky-header">
+      <!-- top bar for mobile -->
+      <div class="container-fluid mobile-navbar">
+        <div class="mobile-topbar-row">
+          <div class="p-col-1">
+            <span class="location"
+              ><i class="fa fa-map-marker"></i> Ernakulam, Kerala - 682040</span
+            >
+            <span id="mobileNo"
+              ><i class="fa fa-phone"></i> Whatsapp: (+91) 99111 63990</span
+            >
+          </div>
+          <a
+            href="https://what.sapp.link/lakeshore-kochi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="Emergency-btn emn"
+            aria-label="24/7 Emergency WhatsApp"
+          >
+            <img
+              class="con-victor"
+              src="assets/logo/Vector-y.svg"
+              alt="24/7 Emergency"
+            />
+          </a>
+        </div>
+      </div>
+
+      <!-- mobile logo + toggle navbar -->
+      <div class="mobile-nav-wrapper">
+        <div class="mobile-nav-bar">
+          <a
+            class="mobile-brand"
+            href="#"
+            aria-label="Lakeshore Hospital Kochi Home"
+          >
+            <img
+              src="assets/logo/logo.png"
+              class="logo-x-mobi"
+              alt="Lakeshore Hospital Kochi Logo"
+            />
+          </a>
+          <button
+            class="mobile-nav-toggle"
+            type="button"
+            data-toggle="collapse"
+            data-target="#mobileNavbarMenu"
+            aria-controls="mobileNavbarMenu"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="toggle-bars">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
+        <div class="collapse" id="mobileNavbarMenu">
+          <ul class="mobile-menu-list">
+            <li>
+              <a class="mobile-menu-link active" href="#overview">
+                <span class="menu-link-left"
+                  ><i class="fa fa-hospital-o"></i> Overview</span
+                >
+                <i class="fa fa-chevron-right menu-chevron"></i>
+              </a>
+            </li>
+            <li>
+              <a class="mobile-menu-link" href="#menu">
+                <span class="menu-link-left"
+                  ><i class="fa fa-user-md"></i> Doctors</span
+                >
+                <i class="fa fa-chevron-right menu-chevron"></i>
+              </a>
+            </li>
+            <li>
+              <a class="mobile-menu-link" href="#HealthPackages">
+                <span class="menu-link-left"
+                  ><i class="fa fa-heartbeat"></i> Preventive checkups</span
+                >
+                <i class="fa fa-chevron-right menu-chevron"></i>
+              </a>
+            </li>
+            <li>
+              <a
+                class="mobile-menu-link"
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="menu-link-left"
+                  ><i class="fa fa-whatsapp"></i>Connect on WhatsApp</span
+                >
+                <i class="fa fa-chevron-right menu-chevron"></i>
+              </a>
+            </li>
+            <li>
+              <a
+                class="mobile-menu-link"
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="menu-link-left"
+                  ><i class="fa fa-globe"></i> International Patient</span
+                >
+                <i class="fa fa-chevron-right menu-chevron"></i>
+              </a>
+            </li>
+            <li>
+              <a class="mobile-menu-link" href="#hotels">
+                <span class="menu-link-left"
+                  ><i class="fa fa-bed"></i> Hotels</span
+                >
+                <i class="fa fa-chevron-right menu-chevron"></i>
+              </a>
+            </li>
+            <li>
+              <a
+                class="mobile-menu-cta"
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="fa fa-whatsapp"></i> 24/7 Emergency Support
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!--end-->
+
+    <!--navbar-->
+    <div class="container-fluid logo">
+      <a class="navbar-brand" href="#" aria-label="alpha">
+        <img
+          src="assets/logo/logo.png"
+          class="logo-x"
+          alt="HTML5 Icon"
+          width="140px"
+          height="100%"
+        />
+      </a>
+    </div>
+    <!--end-->
+    <!-- ... -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+      <div class="center-container" id="navbarNav">
+        <ul class="navbar-nav d-lg-flex">
+          <li class="nav-item active">
+            <a
+              role="link"
+              class="nav-link"
+              aria-label="Overview"
+              href="#overview"
+              >Overview</a
+            >
+            <span class="sr-only">(current)</span>
           </li>
-          <li>
-            <a class="mobile-menu-link" href="#menu">
-              <span class="menu-link-left"><i class="fa fa-user-md"></i> Doctors</span>
-              <i class="fa fa-chevron-right menu-chevron"></i>
-            </a>
+          <li class="nav-item">
+            <a class="nav-link" aria-label="Doctors" href="#menu">Doctors</a>
           </li>
-          <li>
-            <a class="mobile-menu-link" href="#HealthPackages">
-              <span class="menu-link-left"><i class="fa fa-heartbeat"></i> Preventive checkups</span>
-              <i class="fa fa-chevron-right menu-chevron"></i>
-            </a>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              aria-label="Healthcare Packages"
+              href="#HealthPackages"
+              >Preventive checkups</a
+            >
           </li>
-          <li>
-            <a class="mobile-menu-link" href="#" onclick="LC_API.open_chat_window(); return false">
-              <span class="menu-link-left"><i class="fa fa-comments"></i> Live Chat with Doctor</span>
-              <i class="fa fa-chevron-right menu-chevron"></i>
-            </a>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              href="https://what.sapp.link/lakeshore-kochi"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Connect on WhatsApp</a
+            >
           </li>
-          <li>
-            <a class="mobile-menu-link" href="https://wa.me/8800844573" target="_blank" rel="noopener noreferrer">
-              <span class="menu-link-left"><i class="fa fa-globe"></i> International Patient</span>
-              <i class="fa fa-chevron-right menu-chevron"></i>
-            </a>
+          <li class="nav-item">
+            <a class="nav-link" href="#hosplan">International Patient</a>
           </li>
-          <li>
-            <a class="mobile-menu-link" href="#hotels">
-              <span class="menu-link-left"><i class="fa fa-bed"></i> Hotels</span>
-              <i class="fa fa-chevron-right menu-chevron"></i>
-            </a>
+          <li class="nav-item">
+            <a class="nav-link" href="#hotels">Hotels</a>
           </li>
-          <li>
-            <a class="mobile-menu-cta" href="https://wa.me/9899187773" target="_blank" rel="noopener noreferrer">
-              <i class="fa fa-whatsapp"></i> 24/7 Emergency Support
-            </a>
+          <li class="nav-item">
+            <a class="nav-link" href="#hosplan">Hosplan</a>
           </li>
         </ul>
       </div>
+    </nav>
+
+    <!-- ... -->
+
+    <!--navbar end -->
+
+    <!--slider-->
+    <div class="container-fluid slider">
+      <div class="inner_text">
+        <span class="text_inner font-weight-bold text-uppercase"
+          >Lakeshore Hospital<br />Kochi</span
+        ><br />
+        <a
+          class="inner_button px-4 py-2"
+          href="https://what.sapp.link/lakeshore-kochi"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><i class="fa fa-whatsapp"></i> Connect on WhatsApp</a
+        >
+      </div>
     </div>
-  </header>
 
-  <!--end-->
+    <!--end-->
 
-  <!--navbar-->
-  <div class="container-fluid logo ">
-    <a class="navbar-brand" href="#" aria-label="alpha">
-      <img src="assets/logo/logo.png" class="logo-x" alt="HTML5 Icon" width="140px" height="100%">
+    <!--about us-->
+    <div class="container-fluid about-us" id="overview">
+      <span class="head_about_us font-weight-bold my-5"
+        >About Lakeshore Hospitals Kochi</span
+      ><br />
+      VPS Lakeshore Hospital, located in Nettoor, Kochi, is a leading
+      multi-specialty healthcare facility in Kerala. Established in 2003 and
+      managed by VPS Healthcare since 2016, it offers tertiary care across over
+      30 clinical departments. The hospital is accredited by the National
+      Accreditation Board for Hospitals & Healthcare Providers (NABH) and
+      features 470 beds, 43 intensive care units, and 10 operation theatres.VPS
+      Lakeshore Hospital, also known as Lakeshore Hospital is a multi
+      super-speciality hospital in Kochi, Kerala, India. It is located along
+      National Highway 66 in Nettoor, and is a 470-bedded facility with over 30
+      clinical departments. The hospital is headed by Shamsheer Vayalil, the
+      founder and managing director of VPS Healthcare. The first pediatric bone
+      marrow transplant, the first liver transplant and the first liver dialysis
+      in Kerala and the first insulin pump insertion in South India are some of
+      the reported achievements of the hospital. The new structure is supposedly
+      open to public by mid 2018.
+    </div>
 
+    <a href="#menu">
+      <div class="container-fluid scrool">
+        <div class="about-us-scrool"></div>
+      </div>
     </a>
-  </div>
-  <!--end-->
-  <!-- ... -->
-  <nav class="navbar navbar-expand-lg navbar-light">
-    <div class="center-container" id="navbarNav">
-      <ul class="navbar-nav d-lg-flex ">
-        <li class="nav-item active ">
-          <a role="link" class="nav-link" aria-label="Overview" href="#overview">Overview</a>
-          <span class="sr-only">(current)</span>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" aria-label="Doctors" href="#menu">Doctors</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" aria-label="Healthcare Packages" href="#HealthPackages">Preventive checkups</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" onclick="LC_API.open_chat_window(); return false" href="#">Live Chat with Doctor</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="https://wa.me/8800844573">International Patient</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#hotels">Hotels</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#hosplan">Hosplan</a>
-        </li>
-      </ul>
-    </div>
-  </nav>
 
+    <!--end-->
 
+    <br /><br /><br />
 
-
-  <!-- ... -->
-
-  <!--navbar end -->
-
-  <!--slider-->
-  <div class="container-fluid slider ">
-    <div class="inner_text">
-      <span class="text_inner font-weight-bold text-uppercase">Lakeshore Hospital<br>Kochi</span><br>
-      <button class=" inner_button" onclick="LC_API.open_chat_window() ; return false">Live Chat</button>
-    </div>
-  </div>
-
-  <!--end-->
-
-
-  <!--about us-->
-  <div class="container-fluid about-us" id="overview">
-    <span class="head_about_us font-weight-bold my-5">About Lakeshore
-      Hospitals Kochi</span><br>
-    VPS Lakeshore Hospital, located in Nettoor, Kochi, is a leading multi-specialty healthcare facility in Kerala.
-    Established in 2003 and managed by VPS Healthcare since 2016, it offers tertiary care across over 30 clinical
-    departments. The hospital is accredited by the National Accreditation Board for Hospitals & Healthcare Providers
-    (NABH)
-    and features 470 beds, 43 intensive care units, and 10 operation theatres.VPS Lakeshore Hospital, also known as
-    Lakeshore Hospital is a multi super-speciality hospital in Kochi, Kerala,
-    India. It is located along National Highway 66 in Nettoor, and is a 470-bedded facility with over 30 clinical
-    departments. The hospital is headed by Shamsheer Vayalil, the founder and managing director of VPS Healthcare.
-    The first pediatric bone marrow transplant, the first liver transplant and the first liver dialysis in Kerala and
-    the
-    first insulin pump insertion in South India are some of the reported achievements of the hospital. The new structure
-    is
-    supposedly open to public by mid 2018.
-  </div>
-
-  <a href="#menu">
-    <div class="container-fluid   scrool">
-      <div class="about-us-scrool">
-
-      </div>
-    </div>
-  </a>
-
-
-  <!--end-->
-
-
-  <br><br><br>
-
-
-  <div class="container heading text-center">
-    <span>
-      Our services
-    </span><br>
-    <h1 class="font-weight-bold">Departments & Specialists</h1><br>
-    <div class=" container row-desgn text-center"></div>
-  </div>
-
-  <br><br>
-
-  <!--dr button-->
-  <div id="menu"></div>
-  <div class="container dr_button">
-    <div class="row justify-content-center">
-      <div class="col-md-4 col-sm-6 col-6">
-        <a href="#Cardiology" style="color: rgba(255, 222, 173, 0);"> <!-- Adjusted column classes -->
-          <button class="btn  btn-block sticky-btn">Cardiology</button>
-      </div></a>
-      <div class="col-md-4 col-sm-6 col-6"> <!-- Adjusted column classes -->
-        <a href="#onco" style="color: rgba(255, 222, 173, 0);"> <button
-            class="btn  btn-block sticky-btn">Onocolgy</button>
-      </div></a>
-      <div class="col-md-4 col-sm-6 col-6"> <!-- Adjusted column classes -->
-        <a href="#Transplant" style="color: rgba(255, 222, 173, 0);">
-          <button class="btn  btn-block sticky-btn">Transplant</button>
-      </div></a>
-
-    </div>
-    <div class="row justify-content-center">
-      <div class="col-md-6 col-sm-6 col-6"> <!-- Adjusted column classes -->
-        <a href="#Neurology" style="color: rgba(255, 222, 173, 0);">
-
-          <button class="btn  btn-block sticky-btn">Neuro</button>
-      </div> </a>
-      <div class="col-md-6 col-sm-6 col-6"> <!-- Adjusted column classes -->
-        <a href="#Orthopedics" style="color: rgba(255, 222, 173, 0);">
-
-          <button class="btn  btn-block sticky-btn">Orthopedics</button>
-      </div></a>
-    </div>
-  </div>
-
-  <!--mobile dr button-->
-  <div class="container dr_button_mobile">
-    <div class="row ">
-      <div class=" col-sm-6 col-6"> <!-- Adjusted column classes -->
-        <a href="#Cardiology" style="color: rgba(255, 222, 173, 0);">
-          <button class="btn  btn-block sticky-btn">Cardiology</button>
-      </div></a>
-      <a href="#onco" style="color: rgba(255, 222, 173, 0);">
-        <div class=" col-sm-6 col-6"> <!-- Adjusted column classes -->
-          <button class="btn  btn-block sticky-btn"> Onocolgy</button>
-        </div>
-      </a>
-      <div class="col-sm-6 col-6"> <!-- Adjusted column classes -->
-        <a href="#Transplant" style="color: rgba(255, 222, 173, 0);">
-          <button class="btn  btn-block sticky-btn">Transplant</button>
-      </div></a>
-      <div class=" col-sm-6 col-6"> <!-- Adjusted column classes -->
-        <a href="#Neurology" style="color: rgba(255, 222, 173, 0);">
-
-          <button class="btn  btn-block sticky-btn">Neuro</button>
-      </div></a>
-      <div class=" col-sm-12 col-12 text-center"> <!-- Adjusted column classes -->
-        <a href="#Orthopedics" style="color: rgba(255, 222, 173, 0);">
-          <button class="btn  sticky-btn btn-cnter">Orthopedics</button>
-      </div></a>
-
+    <div class="container heading text-center">
+      <span> Our services </span><br />
+      <h1 class="font-weight-bold">Departments & Specialists</h1>
+      <br />
+      <div class="container row-desgn text-center"></div>
     </div>
 
-  </div>
-  <!---end -->
+    <br /><br />
 
-  <!--end-->
-
-  <br><br>
-  <div class="container">
-    <span class="text-left meet_dr">
-      Meet Our Experienced<br>
-      Doctors
-    </span>
-    <button class="btn-after-dr">Make An Appointment </button>
-
-
-
-  </div>
-  <br><br><br>
-  <!--dr card-->
-  <div class="container" id="onco">
-    <span class="de-heading font-weight-bold">Onocolgy</span>
-  </div>
-
-
-
-
-
-
-
-  <div class="container text-center mt-4">
-    <div class="row">
-      <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card1" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. V.P Gangadharan</span><br>
-            <span class="dr-name">Senior Consultant and HOD of Medical & Paediatric Oncology
-            </span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
+    <!--dr button-->
+    <div id="menu"></div>
+    <div class="container dr_button">
+      <div class="row justify-content-center">
+        <div class="col-md-4 col-sm-6 col-6">
+          <a href="#Cardiology" style="color: rgba(255, 222, 173, 0)">
+            <!-- Adjusted column classes -->
+            <button class="btn btn-block sticky-btn">Cardiology</button>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 col-6">
+          <!-- Adjusted column classes -->
+          <a href="#onco" style="color: rgba(255, 222, 173, 0)">
+            <button class="btn btn-block sticky-btn">Onocolgy</button>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 col-6">
+          <!-- Adjusted column classes -->
+          <a href="#Transplant" style="color: rgba(255, 222, 173, 0)">
+            <button class="btn btn-block sticky-btn">Transplant</button>
+          </a>
         </div>
       </div>
-      <!-- Repeat the above card block three more times -->
-      <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card2" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. Chithrathara. K
-            </span><br>
-            <span class="dr-name">HOD - Gynaec & Surgical Oncology
-            </span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
-        </div>
-      </div>
-      <!--end-->
-      <!-- Repeat the above card block three more times -->
-      <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card3" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. Anupama Gopalakrishnabhakthan
-            </span><br>
-            <span class="dr-name">Senior Consultant - Paediatric Medical Oncology
-            </span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <div class="whats-app"></div>
-          </div>
-        </div>
-      </div>
-      <!--end-->
-      <!-- Repeat the above card block three more times -->
-      <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card4" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. Joseph Edison
-            </span><br>
-            <span class="dr-name">Senior Consultant & HOD
-            </span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
-        </div>
-      </div>
-      <!--end-->
-      <!-- Repeat the above card block three more times -->
-      <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card5" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. Senthil. R
-            </span><br>
-            <span class="dr-name">Consultant & HOD - Nuclear Medicine
-            </span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
-        </div>
-      </div>
-      <!--end-->
-      <!-- Repeat the above card block three more times -->
-      <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card6" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. Annu Susan George
-            </span><br>
-            <span class="dr-name">Consultant
-            </span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
-        </div>
-      </div>
-      <!--end-->
-      <!-- Repeat the above card block three more times -->
-      <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card7" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. Anupama S
-            </span><br>
-            <span class="dr-name">Associate Consultant - Surgical & Gynaec Oncology
-            </span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
-        </div>
-      </div>
-      <!--end-->
-      <!-- Repeat the above card block three more times -->
-      <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card8" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. Shawn T Joseph
-            </span><br>
-            <span class="dr-name">Associate Consultant - Surgical & Gynaec Oncology
-            </span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
-        </div>
-      </div>
-      <!--end-->
-
-    </div>
-  </div>
-  <br>
-  <!--banner-->
-  <div class="container-fluid no-padding-container   banner-bn" id="">
-    <div class="container ">
-      <div class="row bnnr-row  ">
-        <div class="col-6 bnnr-mobi ">
-          <p>CONNECT WITH AN EXPERT FOR
-            PERSONALISED GUIDANCE & SUPPORT</p>
-        </div>
-        <div class="col-6 text-right chat_col">
-          <button class="btn-bnnr " onclick="LC_API.open_chat_window() ; return false">Live Chat</button>
-        </div>
-      </div>
-
-
-    </div>
-
-  </div>
-  <!--end-->
-  <br>
-  <div class="container">
-    <span class="de-heading font-weight-bold" id="Transplant">Transplant</span>
-  </div>
-
-
-  <div class="container text-center mt-4">
-    <div class="row">
-      <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card9" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. Abi Abraham M
-            </span><br>
-            <span class="dr-name">Director - Nephrology and Chief of Renal Transplant Services
-
-            </span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
-        </div>
-      </div>
-      <!-- Repeat the above card block three more times -->
-      <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card10" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. Datson George P
-            </span><br>
-            <span class="dr-name">Consultant
-            </span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
-        </div>
-      </div>
-      <!--end-->
-      <!-- Repeat the above card block three more times -->
-      <!-- <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card11" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. Nilesh Doctor</span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
-        </div>
-      </div> -->
-      <!--end-->
-      <!-- Repeat the above card block three more times -->
-      <!-- <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card12" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. Vivek Shetty</span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
-        </div>
-      </div> -->
-      <!--end-->
-
-
-    </div>
-  </div>
-
-
-
-
-
-
-
-  <!--banner-->
-  <div class="container-fluid no-padding-container   banner-bn" id="">
-    <div class="container ">
-      <div class="row bnnr-row  ">
-        <div class="col-6 bnnr-mobi ">
-          <p>CONNECT WITH AN EXPERT FOR
-            PERSONALISED GUIDANCE & SUPPORT</p>
-        </div>
-        <div class="col-6 text-right chat_col">
-          <button class="btn-bnnr " onclick="LC_API.open_chat_window() ; return false">Live Chat</button>
-        </div>
-      </div>
-
-
-    </div>
-
-  </div>
-  <!--end-->
-
-  <br>
-  <div class="container">
-    <span class="de-heading font-weight-bold" id="Orthopedics">Orthopedics</span>
-  </div>
-
-
-  <div class="container text-center mt-4">
-    <div class="row">
-      <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card13" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. Rajesh Simon
-            </span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
-        </div>
-      </div>
-      <!-- Repeat the above card block three more times -->
-      <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card14" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. Biju J Jacob
-            </span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
-        </div>
-      </div>
-      <!--end-->
-
-
-
-    </div>
-  </div>
-
-  <!--banner-->
-  <div class="container-fluid no-padding-container   banner-bn" id="">
-    <div class="container ">
-      <div class="row bnnr-row  ">
-        <div class="col-6 bnnr-mobi ">
-          <p>CONNECT WITH AN EXPERT FOR
-            PERSONALISED GUIDANCE & SUPPORT</p>
-        </div>
-        <div class="col-6 text-right chat_col">
-          <button class="btn-bnnr " onclick="LC_API.open_chat_window() ; return false">Live Chat</button>
-        </div>
-      </div>
-
-
-    </div>
-
-  </div>
-  <!--end-->
-
-  <br>
-  <div class="container">
-    <span class="de-heading font-weight-bold" id="Neurology">Neurology</span>
-  </div>
-
-
-  <div class="container text-center mt-4">
-    <div class="row">
-      <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card15" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. Murali Krishna Menon</span><br>
-            <span class="dr-name">Sr. Consultant & HOD
-            </span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
-        </div>
-      </div>
-      <!-- Repeat the above card block three more times -->
-      <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card16" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr.Vidya M.V
-            </span><br>
-            <span class="dr-name">Senior Consultant
-            </span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
-        </div>
-      </div>
-      <!--end-->
-
-
-
-    </div>
-  </div>
-
-
-  <!--banner-->
-  <div class="container-fluid no-padding-container   banner-bn" id="">
-    <div class="container ">
-      <div class="row bnnr-row  ">
-        <div class="col-6 bnnr-mobi ">
-          <p>CONNECT WITH AN EXPERT FOR
-            PERSONALISED GUIDANCE & SUPPORT</p>
-        </div>
-        <div class="col-6 text-right chat_col">
-          <button class="btn-bnnr " onclick="LC_API.open_chat_window() ; return false">Live Chat</button>
-        </div>
-      </div>
-
-
-    </div>
-
-  </div>
-  <!--end-->
-
-  <br>
-  <div class="container">
-    <span class="de-heading font-weight-bold" id="Cardiology">Cardiology</span>
-  </div>
-
-
-  <div class="container text-center mt-4">
-    <div class="row">
-      <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card17" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. Gopal Murugesaan</span><br>
-            <span class="dr-name">Senior Consultant & HOD</span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card18" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. K.jaishankar</span><br>
-            <span class="dr-name">Sr. Consultant - Interventional Cardiology</span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card19" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. Vijit K.cherian
-            </span><br>
-            <span class="dr-name">Senior Consultant - Cardiology & Electrophysiology
-            </span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card20" alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. Viginesh Thanikgaivasan
-            </span><br>
-            <span class="dr-name">Senior Consultant - Cardiology & Electrophysiology
-            </span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-3 col-sm-6 col-6">
-        <div class="card dr-card">
-          <div class="card-img-top card21 " alt="Card Image"></div><br>
-          <div class="card-links col-12">
-            <span class="dr-name">Dr. Epari Kumar
-            </span><br>
-            <span class="dr-name">Senior Consultant - Cardiology & Electrophysiology
-            </span><br>
-            <a class="b-chat" onclick="LC_API.open_chat_window() ; return false">Book an Appoinment</a><br>
-            <a class="l-chat" onclick="LC_API.open_chat_window() ; return false">Live Chat</a>
-          </div>
-          <div class="card-links2 col-12 ">
-            <a href=" https://wa.me/9899187773  ">
-              <div class="whats-app"></div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-
-
-
-
-    </div>
-  </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <br>
-  <br><br>
-  <div class="container main_all ">
-    <h1 style="color: white;" class="text-center pt-5">Lakeshore Hospital Preventive Health Check up Plans </h1>
-    <div class="container inner_data_health">
-      <div class="row row-style">
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Package Details</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Lakeshore Healthy Heart US $110</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Lakeshore Healthy Heart US $110</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Lakeshore Healthy Heart US $110</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Lakeshore Healthy Heart US $110</p>
-        </div>
-      </div>
-
-      <div class="row row-style">
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>BLOOD</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-      </div>
-
-      <div class="row row-style">
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>BLOOD</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-      </div>
-
-      <div class="row row-style">
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>BLOOD</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-      </div>
-
-      <div class="row row-style">
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>BLOOD</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-      </div>
-
-      <div class="row row-style">
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>BLOOD</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-      </div>
-
-      <div class="row row-style">
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>BLOOD</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-      </div>
-
-      <div class="row row-style">
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>BLOOD</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center">
-          <p>Complete Haemogram Blood Group & ABO Screening</p>
+      <div class="row justify-content-center">
+        <div class="col-md-6 col-sm-6 col-6">
+          <!-- Adjusted column classes -->
+          <a href="#Neurology" style="color: rgba(255, 222, 173, 0)">
+            <button class="btn btn-block sticky-btn">Neuro</button>
+          </a>
+        </div>
+        <div class="col-md-6 col-sm-6 col-6">
+          <!-- Adjusted column classes -->
+          <a href="#Orthopedics" style="color: rgba(255, 222, 173, 0)">
+            <button class="btn btn-block sticky-btn">Orthopedics</button>
+          </a>
         </div>
       </div>
     </div>
 
-
-
-  </div>
-
-
-  <br>
-  <div class="container text-center">
-    <h1 class="text-capitalize"> INTERNATIONAL PATIENT CHECKLIST</h1><br>
-    <span class="mt-contant">To make your experience seamless and stress-free, we've outlined <br>
-      essential steps in the trip planning process</span>
-  </div>
-  <br>
-  <!--patient checklist-->
-  <div class="container">
-    <div class="row">
-      <div class="col-md-6">
-        <!-- First Box -->
-        <div class="box">
-          <button class="btn  checklist-btn ">PRE TRAVEL PROCESS</button>
-          <ul class="mobi-ul">
-            <li>Ensure passport validity and obtain necessary travel visas.</li>
-            <li>Compile medical records, prescription, and a list of ongoing treatments.</li>
-            <li>Smoothly transitions into your healthcare journey at Lakeshore Hospitals.</li>
-          </ul><br class="mobi-br"><br class="mobi-br">
+    <!--mobile dr button-->
+    <div class="container dr_button_mobile">
+      <div class="row">
+        <div class="col-sm-6 col-6">
+          <!-- Adjusted column classes -->
+          <a href="#Cardiology" style="color: rgba(255, 222, 173, 0)">
+            <button class="btn btn-block sticky-btn">Cardiology</button>
+          </a>
         </div>
-      </div>
-      <div class="col-md-6">
-        <!-- Second Box -->
-        <div class="box">
-          <!-- Button at the top -->
-          <button class="btn  checklist-btn">INT. INSURANCE</button>
-          <!-- List items below the button -->
-          <ul class="mobi-ul">
-            <li>LVerify coverage for medical services at Lakeshore Hospitals.</li>
-            <li>Patient services assistance available for understanding insurance specifics.</li>
-            <li>Facilities a seamless claims process for your peace of mind.</li><br class="mobi-br">
-          </ul>
-        </div>
-      </div>
-
-      <div class="col-md-6">
-        <!-- Second Box -->
-        <div class="box">
-          <!-- Button at the top -->
-          <button class="btn  checklist-btn">HOTEL & STAY</button>
-          <!-- List items below the button -->
-          <ul class="mobi-ul">
-            <li>Strategically located accommodations to suit preferences.</li>
-            <li>Guidance from patient services for the right stay options.</li>
-            <li>Make your stay comfortable and convenient for a focus on health. </li><br class="mobi-br">
-          </ul>
-        </div>
-      </div>
-
-      <div class="col-md-6">
-        <!-- Second Box -->
-        <div class="box">
-          <!-- Button at the top -->
-          <button class="btn  checklist-btn">FOOD & CUSINE</button>
-          <!-- List items below the button -->
-          <ul class="mobi-ul">
-            <li>Explore local and international cuisines with dietary considerations.</li>
-            <li>Patient services guidance on dining options tailored to your needs.</li>
-            <li>Savour culinary delights while prioritising nourshiments during your stay. </li>
-          </ul><br class="mobi-br">
-        </div>
-      </div>
-
-      <div class="col-md-3">
-        <!-- Second Box -->
-
-      </div>
-
-      <div class="col-md-6">
-        <!-- Second Box -->
-        <div class="box">
-          <!-- Button at the top -->
-          <button class="btn  checklist-btn">LANGUAGE CHANGE</button>
-          <!-- List items below the button -->
-          <ul>
-            <li>Multilingual Patient Services team for effective communication.</li>
-            <li>Language interpretations services to bridge communication gaps.</li>
-            <li>Adapt seamlessly to a new language, ensuring a smooth healthcare experience. </li>
-          </ul>
-        </div>
-      </div>
-      <br>
-
-      <div class="col-md-3">
-        <!-- Second Box -->
-
-      </div>
-    </div>
-  </div>
-
-  <!--end-->
-  <!--Why Choose-->
-  <div class="container" id="hosplan">
-    <h1 class="p-3">Why Choose Hosplan</h1>
-
-    <div class="row g-4 row_gap">
-
-      <div class="col-md-6">
-        <div class="box h-100 p-3 p-md-4">
-          <p class="testi-text mb-0">
-            <strong class="card-title-1">Free Opinions</strong><br>
-            Get complimentary medical opinions and treatment guidance from experienced specialists before you travel,
-            helping you make informed healthcare decisions with confidence.
-          </p>
-        </div>
-      </div>
-
-      <div class="col-md-6">
-        <div class="box h-100 p-3 p-md-4">
-          <p class="testi-text mb-0">
-            <strong class="card-title-1">Teleconsultation with Doctors</strong><br>
-            Connect directly with leading doctors via video or phone consultation to discuss your medical reports,
-            treatment plan, and expected recovery timeline.
-          </p>
-        </div>
-      </div>
-
-      <div class="col-md-6">
-        <div class="box h-100 p-3 p-md-4">
-          <p class="testi-text mb-0">
-            <strong class="card-title-1">Priority in Hospital Services</strong><br>
-            Enjoy fast-track appointment scheduling, priority hospital admissions, and dedicated coordination for
-            diagnostics and consultations without unnecessary waiting.
-          </p>
-        </div>
-      </div>
-
-      <div class="col-md-6">
-        <div class="box h-100 p-3 p-md-4">
-          <p class="testi-text mb-0">
-            <strong class="card-title-1">All Local Support in India</strong><br>
-            Receive end-to-end local assistance in India, including airport transfers, accommodation arrangements,
-            language interpretation, and a dedicated care coordinator.
-          </p>
-        </div>
-      </div>
-
-      <div class="col-md-12">
-        <div class="box h-100 p-3 p-md-4">
-          <p class="testi-text mb-0">
-            <strong class="card-title-1">Visa Invitation</strong><br>
-            Get prompt assistance with official medical visa invitation letters and required hospital documentation for
-            you and your accompanying attendants.
-          </p>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-
-  <!--end-->
-  <br><br>
-  <div class="container text-center">
-    <h1>Hotels and Guest Houses at all budget<br>Near Lakeshore HOSPITAL
-      KOCHI</h1>
-  </div>
-  <br><br>
-  <!--hotal-->
-  <div class="container" id="hotels">
-    <div id="carouselExampleControls" class="carousel slide" data-ride="carousel">
-      <div class="carousel-inner">
-        <div class="carousel-item active">
-          <div class="row ">
-            <div class="col-sm-12 col-md-3">
-              <div class="card card-hotel">
-                <div class="price">₹3043</div>
-                <div class="distance">
-                  <i class="fa fa-map-marker"></i> 2.4km
-                </div>
-
-                <div class="card-img-top-I"></div>
-                <div class="card-body">
-                  <h5 class="card-title-hotel">
-                    Hotel Kumkum</h5>
-                  <p class="card-text-hotel">Restaurant,
-                    Free breakfast
-                  </p>
-                  <a href="#" class="btn btn-hotel" onclick="LC_API.open_chat_window() ; return false">CHAT WITH US FOR
-                    BEST DEALS</a>
-                </div>
-              </div>
-
-            </div>
-            <!--new hotel-->
-            <div class="col-sm-12 col-md-3">
-              <div class="card card-hotel">
-                <div class="price">₹3251</div>
-                <div class="distance">
-                  <i class="fa fa-map-marker"></i>2.7km
-                </div>
-
-                <div class="card-img-top-2"></div>
-                <div class="card-body">
-                  <h5 class="card-title-hotel">Hotel Ashyana</h5>
-                  <p class="card-text-hotel">Pool,
-                    Near public transit</p>
-                  <a href="#" class="btn btn-hotel" onclick="LC_API.open_chat_window() ; return false">CHAT WITH US FOR
-                    BEST DEALS</a>
-                </div>
-              </div>
-
-
-            </div><!--new hotel-->
-            <div class="col-sm-12 col-md-3">
-              <div class="card card-hotel">
-                <div class="price">₹3607</div>
-                <div class="distance">
-                  <i class="fa fa-map-marker"></i>3.1km
-                </div>
-
-                <div class="card-img-top-3"></div>
-                <div class="card-body">
-                  <h5 class="card-title-hotel">Home Sweet Home</h5>
-                  <p class="card-text-hotel">Pool,
-                    Near public transit</p>
-                  <a href="#" class="btn btn-hotel" onclick="LC_API.open_chat_window() ; return false">CHAT WITH US FOR
-                    BEST DEALS</a>
-                </div>
-              </div>
-
-
-            </div><!--new hotel-->
-            <div class="col-sm-12 col-md-3">
-              <div class="card card-hotel">
-                <div class="price">₹5040</div>
-                <div class="distance">
-                  <i class="fa fa-map-marker"></i> 200m
-                </div>
-
-                <div class="card-img-top-4"></div>
-                <div class="card-body">
-                  <h5 class="card-title-hotel">Hotel Ashyana</h5>
-                  <p class="card-text-hotel">Pool,
-                    Near public transit</p>
-                  <a href="#" class="btn btn-hotel" onclick="LC_API.open_chat_window() ; return false">CHAT WITH US FOR
-                    BEST DEALS</a>
-                </div>
-              </div>
-
-
-            </div>
-
+        <a href="#onco" style="color: rgba(255, 222, 173, 0)">
+          <div class="col-sm-6 col-6">
+            <!-- Adjusted column classes -->
+            <button class="btn btn-block sticky-btn">Onocolgy</button>
           </div>
-
-        </div>
-        <div class="carousel-item">
-          <div class="row ">
-            <!--new hotel-->
-            <div class="col-sm-12 col-md-3">
-              <div class="card card-hotel">
-                <div class="price">₹3416</div>
-                <div class="distance">
-                  <i class="fa fa-map-marker"></i> 2.7km
-                </div>
-
-                <div class="card-img-top-5"></div>
-                <div class="card-body">
-                  <h5 class="card-title-hotel">Hotel Kalpana</h5>
-                  <p class="card-text-hotel">Great breakfast,
-                    Great location</p>
-                  <a href="#" class="btn btn-hotel" onclick="LC_API.open_chat_window() ; return false">CHAT WITH US FOR
-                    BEST DEALS</a>
-                </div>
-              </div>
-
-
-            </div>
-            <!--new hotel-->
-            <div class="col-sm-12 col-md-3">
-              <div class="card card-hotel">
-                <div class="price">₹2701</div>
-                <div class="distance">
-                  <i class="fa fa-map-marker"></i>2.5km
-                </div>
-
-                <div class="card-img-top-6"></div>
-                <div class="card-body">
-                  <h5 class="card-title-hotel">Hotel Balwas</h5>
-                  <p class="card-text-hotel">Restaurant,
-                    Free breakfast</p>
-                  <a href="#" class="btn btn-hotel" onclick="LC_API.open_chat_window() ; return false">CHAT WITH US FOR
-                    BEST DEALS</a>
-                </div>
-              </div>
-
-
-            </div>
-            <!--new hotel-->
-            <div class="col-sm-12 col-md-3">
-              <div class="card card-hotel">
-                <div class="price">₹2184</div>
-                <div class="distance">
-                  <i class="fa fa-map-marker"></i> 2.7km
-                </div>
-
-                <div class="card-img-top-7"></div>
-                <div class="card-body">
-                  <h5 class="card-title-hotel">Hotel Briteway</h5>
-                  <p class="card-text-hotel">Pool,
-                    Great location</p>
-                  <a href="#" class="btn btn-hotel" onclick="LC_API.open_chat_window() ; return false">CHAT WITH US FOR
-                    BEST DEALS</a>
-                </div>
-              </div>
-
-
-            </div>
-            <!--new hotel-->
-            <div class="col-sm-12 col-md-3">
-              <div class="card card-hotel">
-                <div class="price">₹3407</div>
-                <div class="distance">
-                  <i class="fa fa-map-marker"></i>3.2km
-                </div>
-
-                <div class="card-img-top-8"></div>
-                <div class="card-body">
-                  <h5 class="card-title-hotel">Treebo Trend Amber</h5>
-                  <p class="card-text-hotel">Free Wi-Fi ,Free breakfast</p>
-                  <a href="#" class="btn btn-hotel" onclick="LC_API.open_chat_window() ; return false">CHAT WITH US FOR
-                    BEST DEALS</a>
-                </div>
-              </div>
-
-
-            </div>
-          </div>
-          <!-- Add more carousel items for each card -->
-        </div>
-
-        <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="sr-only">Previous</span>
         </a>
-        <a class="carousel-control-next" href="#carouselExampleControls" role="button" data-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="sr-only">Next</span>
-        </a>
+        <div class="col-sm-6 col-6">
+          <!-- Adjusted column classes -->
+          <a href="#Transplant" style="color: rgba(255, 222, 173, 0)">
+            <button class="btn btn-block sticky-btn">Transplant</button>
+          </a>
+        </div>
+        <div class="col-sm-6 col-6">
+          <!-- Adjusted column classes -->
+          <a href="#Neurology" style="color: rgba(255, 222, 173, 0)">
+            <button class="btn btn-block sticky-btn">Neuro</button>
+          </a>
+        </div>
+        <div class="col-sm-12 col-12 text-center">
+          <!-- Adjusted column classes -->
+          <a href="#Orthopedics" style="color: rgba(255, 222, 173, 0)">
+            <button class="btn sticky-btn btn-cnter">Orthopedics</button>
+          </a>
+        </div>
       </div>
+    </div>
+    <!---end -->
 
+    <!--end-->
+
+    <br /><br />
+    <div class="container">
+      <span class="text-left meet_dr">
+        Meet Our Experienced<br />
+        Doctors
+      </span>
+      <button class="btn-after-dr">Make An Appointment</button>
+    </div>
+    <br /><br /><br />
+    <!--dr card-->
+    <div class="container" id="onco">
+      <span class="de-heading font-weight-bold">Onocolgy</span>
+    </div>
+
+    <div class="container text-center mt-4">
+      <div class="row">
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="card dr-card">
+            <div class="card-img-top card1" alt="Card Image"></div>
+            <br />
+            <div class="card-links col-12">
+              <span class="dr-name">Dr. V.P Gangadharan</span><br />
+              <span class="dr-name"
+                >Senior Consultant and HOD of Medical & Paediatric Oncology </span
+              ><br />
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="b-chat"
+                >Connect on WhatsApp</a
+              ><br />
+            </div>
+            <div class="card-links2 col-12">
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="whats-app"></div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- Repeat the above card block three more times -->
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="card dr-card">
+            <div class="card-img-top card2" alt="Card Image"></div>
+            <br />
+            <div class="card-links col-12">
+              <span class="dr-name">Dr. Chithrathara. K </span><br />
+              <span class="dr-name">HOD - Gynaec & Surgical Oncology </span
+              ><br />
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="b-chat"
+                >Connect on WhatsApp</a
+              ><br />
+            </div>
+            <div class="card-links2 col-12">
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="whats-app"></div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!--end-->
+        <!-- Repeat the above card block three more times -->
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="card dr-card">
+            <div class="card-img-top card3" alt="Card Image"></div>
+            <br />
+            <div class="card-links col-12">
+              <span class="dr-name">Dr. Anupama Gopalakrishnabhakthan </span
+              ><br />
+              <span class="dr-name"
+                >Senior Consultant - Paediatric Medical Oncology </span
+              ><br />
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="b-chat"
+                >Connect on WhatsApp</a
+              ><br />
+            </div>
+            <div class="card-links2 col-12">
+              <div class="whats-app"></div>
+            </div>
+          </div>
+        </div>
+        <!--end-->
+        <!-- Repeat the above card block three more times -->
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="card dr-card">
+            <div class="card-img-top card4" alt="Card Image"></div>
+            <br />
+            <div class="card-links col-12">
+              <span class="dr-name">Dr. Joseph Edison </span><br />
+              <span class="dr-name">Senior Consultant & HOD </span><br />
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="b-chat"
+                >Connect on WhatsApp</a
+              ><br />
+            </div>
+            <div class="card-links2 col-12">
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="whats-app"></div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!--end-->
+        <!-- Repeat the above card block three more times -->
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="card dr-card">
+            <div class="card-img-top card5" alt="Card Image"></div>
+            <br />
+            <div class="card-links col-12">
+              <span class="dr-name">Dr. Senthil. R </span><br />
+              <span class="dr-name">Consultant & HOD - Nuclear Medicine </span
+              ><br />
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="b-chat"
+                >Connect on WhatsApp</a
+              ><br />
+            </div>
+            <div class="card-links2 col-12">
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="whats-app"></div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!--end-->
+        <!-- Repeat the above card block three more times -->
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="card dr-card">
+            <div class="card-img-top card6" alt="Card Image"></div>
+            <br />
+            <div class="card-links col-12">
+              <span class="dr-name">Dr. Annu Susan George </span><br />
+              <span class="dr-name">Consultant </span><br />
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="b-chat"
+                >Connect on WhatsApp</a
+              ><br />
+            </div>
+            <div class="card-links2 col-12">
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="whats-app"></div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!--end-->
+        <!-- Repeat the above card block three more times -->
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="card dr-card">
+            <div class="card-img-top card7" alt="Card Image"></div>
+            <br />
+            <div class="card-links col-12">
+              <span class="dr-name">Dr. Anupama S </span><br />
+              <span class="dr-name"
+                >Associate Consultant - Surgical & Gynaec Oncology </span
+              ><br />
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="b-chat"
+                >Connect on WhatsApp</a
+              ><br />
+            </div>
+            <div class="card-links2 col-12">
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="whats-app"></div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!--end-->
+        <!-- Repeat the above card block three more times -->
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="card dr-card">
+            <div class="card-img-top card8" alt="Card Image"></div>
+            <br />
+            <div class="card-links col-12">
+              <span class="dr-name">Dr. Shawn T Joseph </span><br />
+              <span class="dr-name"
+                >Associate Consultant - Surgical & Gynaec Oncology </span
+              ><br />
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="b-chat"
+                >Connect on WhatsApp</a
+              ><br />
+            </div>
+            <div class="card-links2 col-12">
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="whats-app"></div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!--end-->
+      </div>
+    </div>
+    <br />
+    <!--banner-->
+    <div class="container-fluid no-padding-container banner-bn" id="">
+      <div class="container">
+        <div class="row bnnr-row">
+          <div class="col-6 bnnr-mobi">
+            <p>CONNECT WITH AN EXPERT FOR PERSONALISED GUIDANCE & SUPPORT</p>
+          </div>
+          <div class="col-6 text-right chat_col">
+            <a
+              href="https://what.sapp.link/lakeshore-kochi"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-bnnr"
+            >
+              <i class="fa fa-whatsapp mx-1"></i> Connect on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
     <!--end-->
-    <br>
-    <div class="container text-center">
-      <span style="color: #2F3236; font-size: 12px;">*rates may vary depending on type of room, desired features and
-        level of customization</span>
+    <br />
+    <div class="container">
+      <span class="de-heading font-weight-bold" id="Transplant"
+        >Transplant</span
+      >
     </div>
-  </div>
 
-  <script>
-    // Function to check if the screen width is less than 768px (mobile devices)
-    function isMobile() {
-      return window.innerWidth < 768;
-    }
-
-    // Disable carousel auto slide for mobile devices
-    $(document).ready(function () {
-      if (isMobile()) {
-        $('#carouselExampleControls').carousel({ interval: false });
-      }
-    });
-  </script>
-  <br>
-  <!--banner-->
-  <div class="container-fluid no-padding-container   banner-bn" id="">
-    <div class="container ">
-      <div class="row bnnr-row  ">
-        <div class="col-6 bnnr-mobi ">
-          <p>CONNECT WITH AN EXPERT FOR
-            PERSONALISED GUIDANCE & SUPPORT</p>
+    <div class="container text-center mt-4">
+      <div class="row">
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="card dr-card">
+            <div class="card-img-top card9" alt="Card Image"></div>
+            <br />
+            <div class="card-links col-12">
+              <span class="dr-name">Dr. Abi Abraham M </span><br />
+              <span class="dr-name"
+                >Director - Nephrology and Chief of Renal Transplant Services </span
+              ><br />
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="b-chat"
+                >Connect on WhatsApp</a
+              ><br />
+            </div>
+            <div class="card-links2 col-12">
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="whats-app"></div>
+              </a>
+            </div>
+          </div>
         </div>
-        <div class="col-6 text-right chat_col">
-          <button class="btn-bnnr " onclick="LC_API.open_chat_window() ; return false">Live Chat</button>
+        <!-- Repeat the above card block three more times -->
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="card dr-card">
+            <div class="card-img-top card10" alt="Card Image"></div>
+            <br />
+            <div class="card-links col-12">
+              <span class="dr-name">Dr. Datson George P </span><br />
+              <span class="dr-name">Consultant </span><br />
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="b-chat"
+                >Connect on WhatsApp</a
+              ><br />
+            </div>
+            <div class="card-links2 col-12">
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="whats-app"></div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!--end-->
+        <!-- Repeat the above card block three more times -->
+        <!-- <div class="col-md-3 col-sm-6 col-6">
+                    <div class="card dr-card">
+                    <div class="card-img-top card11" alt="Card Image"></div><br>
+                    <div class="card-links col-12">
+                    <span class="dr-name">Dr. Nilesh Doctor</span><br>
+                    <a href="https://what.sapp.link/lakeshore-kochi" target="_blank" rel="noopener noreferrer" class="b-chat">Connect on WhatsApp</a><br>
+                    
+                    </div>
+                    <div class="card-links2 col-12 ">
+                    <a href="https://what.sapp.link/lakeshore-kochi" target="_blank" rel="noopener noreferrer">
+                    <div class="whats-app"></div>
+                    </a>
+                    </div>
+                    </div>
+                    </div> -->
+        <!--end-->
+        <!-- Repeat the above card block three more times -->
+        <!-- <div class="col-md-3 col-sm-6 col-6">
+                    <div class="card dr-card">
+                    <div class="card-img-top card12" alt="Card Image"></div><br>
+                    <div class="card-links col-12">
+                    <span class="dr-name">Dr. Vivek Shetty</span><br>
+                    <a href="https://what.sapp.link/lakeshore-kochi" target="_blank" rel="noopener noreferrer" class="b-chat">Connect on WhatsApp</a><br>
+                    
+                    </div>
+                    <div class="card-links2 col-12 ">
+                    <a href="https://what.sapp.link/lakeshore-kochi" target="_blank" rel="noopener noreferrer">
+                    <div class="whats-app"></div>
+                    </a>
+                    </div>
+                    </div>
+                    </div> -->
+        <!--end-->
+      </div>
+    </div>
+
+    <!--banner-->
+    <div class="container-fluid no-padding-container banner-bn" id="">
+      <div class="container">
+        <div class="row bnnr-row">
+          <div class="col-6 bnnr-mobi">
+            <p>CONNECT WITH AN EXPERT FOR PERSONALISED GUIDANCE & SUPPORT</p>
+          </div>
+          <div class="col-6 text-right chat_col">
+            <a
+              href="https://what.sapp.link/lakeshore-kochi"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-bnnr"
+            >
+              <i class="fa fa-whatsapp mx-1"></i> Connect on WhatsApp
+            </a>
+          </div>
         </div>
       </div>
+    </div>
+    <!--end-->
 
-
+    <br />
+    <div class="container">
+      <span class="de-heading font-weight-bold" id="Orthopedics"
+        >Orthopedics</span
+      >
     </div>
 
-  </div>
-  <!--end-->
+    <div class="container text-center mt-4">
+      <div class="row">
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="card dr-card">
+            <div class="card-img-top card13" alt="Card Image"></div>
+            <br />
+            <div class="card-links col-12">
+              <span class="dr-name">Dr. Rajesh Simon </span><br />
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="b-chat"
+                >Connect on WhatsApp</a
+              ><br />
+            </div>
+            <div class="card-links2 col-12">
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="whats-app"></div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- Repeat the above card block three more times -->
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="card dr-card">
+            <div class="card-img-top card14" alt="Card Image"></div>
+            <br />
+            <div class="card-links col-12">
+              <span class="dr-name">Dr. Biju J Jacob </span><br />
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="b-chat"
+                >Connect on WhatsApp</a
+              ><br />
+            </div>
+            <div class="card-links2 col-12">
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="whats-app"></div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!--end-->
+      </div>
+    </div>
 
-  <br>
-  <div class="container text-center">
-    <h1>
-      International Patient Services <br>
-      Lakeshore Hospital
-    </h1>
-  </div>
-  <br>
-  <!--Patient Services -->
-  <div class="container">
-    <div class="row">
-      <div class="col-md-4">
-        <div class="card card-pnt">
-          <img src="assets/img/i-con-2.svg" class=" rounded-circle" alt="Circle Image">
-          <div class="card-body">
-            <h1 class="card-title-1 text-center">Personalised Experience</h1>
-            <p class="card-text">Our teams comprise of travel professionals & doctors. Each provides a personalized care
-              to our patients. This ensures the highest quality of care is given at a pace the patient is comfortable
-              with & improves overall healthcare experience.
+    <!--banner-->
+    <div class="container-fluid no-padding-container banner-bn" id="">
+      <div class="container">
+        <div class="row bnnr-row">
+          <div class="col-6 bnnr-mobi">
+            <p>CONNECT WITH AN EXPERT FOR PERSONALISED GUIDANCE & SUPPORT</p>
+          </div>
+          <div class="col-6 text-right chat_col">
+            <a
+              href="https://what.sapp.link/lakeshore-kochi"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-bnnr"
+            >
+              <i class="fa fa-whatsapp mx-1"></i> Connect on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--end-->
+
+    <br />
+    <div class="container">
+      <span class="de-heading font-weight-bold" id="Neurology">Neurology</span>
+    </div>
+
+    <div class="container text-center mt-4">
+      <div class="row">
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="card dr-card">
+            <div class="card-img-top card15" alt="Card Image"></div>
+            <br />
+            <div class="card-links col-12">
+              <span class="dr-name">Dr. Murali Krishna Menon</span><br />
+              <span class="dr-name">Sr. Consultant & HOD </span><br />
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="b-chat"
+                >Connect on WhatsApp</a
+              ><br />
+            </div>
+            <div class="card-links2 col-12">
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="whats-app"></div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- Repeat the above card block three more times -->
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="card dr-card">
+            <div class="card-img-top card16" alt="Card Image"></div>
+            <br />
+            <div class="card-links col-12">
+              <span class="dr-name">Dr.Vidya M.V </span><br />
+              <span class="dr-name">Senior Consultant </span><br />
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="b-chat"
+                >Connect on WhatsApp</a
+              ><br />
+            </div>
+            <div class="card-links2 col-12">
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="whats-app"></div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!--end-->
+      </div>
+    </div>
+
+    <!--banner-->
+    <div class="container-fluid no-padding-container banner-bn" id="">
+      <div class="container">
+        <div class="row bnnr-row">
+          <div class="col-6 bnnr-mobi">
+            <p>CONNECT WITH AN EXPERT FOR PERSONALISED GUIDANCE & SUPPORT</p>
+          </div>
+          <div class="col-6 text-right chat_col">
+            <a
+              href="https://what.sapp.link/lakeshore-kochi"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-bnnr"
+            >
+              <i class="fa fa-whatsapp mx-1"></i> Connect on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--end-->
+
+    <br />
+    <div class="container">
+      <span class="de-heading font-weight-bold" id="Cardiology"
+        >Cardiology</span
+      >
+    </div>
+
+    <div class="container text-center mt-4">
+      <div class="row">
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="card dr-card">
+            <div class="card-img-top card17" alt="Card Image"></div>
+            <br />
+            <div class="card-links col-12">
+              <span class="dr-name">Dr. Gopal Murugesaan</span><br />
+              <span class="dr-name">Senior Consultant & HOD</span><br />
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="b-chat"
+                >Connect on WhatsApp</a
+              ><br />
+            </div>
+            <div class="card-links2 col-12">
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="whats-app"></div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="card dr-card">
+            <div class="card-img-top card18" alt="Card Image"></div>
+            <br />
+            <div class="card-links col-12">
+              <span class="dr-name">Dr. K.jaishankar</span><br />
+              <span class="dr-name"
+                >Sr. Consultant - Interventional Cardiology</span
+              ><br />
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="b-chat"
+                >Connect on WhatsApp</a
+              ><br />
+            </div>
+            <div class="card-links2 col-12">
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="whats-app"></div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 col-6">
+          <div class="card dr-card">
+            <div class="card-img-top card19" alt="Card Image"></div>
+            <br />
+            <div class="card-links col-12">
+              <span class="dr-name">Dr. Vijit K.cherian </span><br />
+              <span class="dr-name"
+                >Senior Consultant - Cardiology & Electrophysiology </span
+              ><br />
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="b-chat"
+                >Connect on WhatsApp</a
+              ><br />
+            </div>
+            <div class="card-links2 col-12">
+              <a
+                href="https://what.sapp.link/lakeshore-kochi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="whats-app"></div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <br />
+    <br /><br />
+    <div class="container main_all">
+      <h1 style="color: white" class="text-center pt-5">
+        Lakeshore Hospital Preventive Health Check up Plans
+      </h1>
+      <div class="container inner_data_health">
+        <div class="row row-style">
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Package Details</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Lakeshore Healthy Heart US $110</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Lakeshore Healthy Heart US $110</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Lakeshore Healthy Heart US $110</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Lakeshore Healthy Heart US $110</p>
+          </div>
+        </div>
+
+        <div class="row row-style">
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>BLOOD</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+        </div>
+
+        <div class="row row-style">
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>BLOOD</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+        </div>
+
+        <div class="row row-style">
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>BLOOD</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+        </div>
+
+        <div class="row row-style">
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>BLOOD</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+        </div>
+
+        <div class="row row-style">
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>BLOOD</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+        </div>
+
+        <div class="row row-style">
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>BLOOD</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+        </div>
+
+        <div class="row row-style">
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>BLOOD</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+          <div class="col d-flex align-items-center justify-content-center">
+            <p>Complete Haemogram Blood Group & ABO Screening</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <br />
+    <div class="container text-center">
+      <h1 class="text-capitalize">INTERNATIONAL PATIENT CHECKLIST</h1>
+      <br />
+      <span class="mt-contant"
+        >To make your experience seamless and stress-free, we've outlined <br />
+        essential steps in the trip planning process</span
+      >
+    </div>
+    <br />
+    <!--patient checklist-->
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <!-- First Box -->
+          <div class="box">
+            <button class="btn checklist-btn">PRE TRAVEL PROCESS</button>
+            <ul class="mobi-ul">
+              <li>
+                Ensure passport validity and obtain necessary travel visas.
+              </li>
+              <li>
+                Compile medical records, prescription, and a list of ongoing
+                treatments.
+              </li>
+              <li>
+                Smoothly transitions into your healthcare journey at Lakeshore
+                Hospitals.
+              </li>
+            </ul>
+            <br class="mobi-br" /><br class="mobi-br" />
+          </div>
+        </div>
+        <div class="col-md-6">
+          <!-- Second Box -->
+          <div class="box">
+            <!-- Button at the top -->
+            <button class="btn checklist-btn">INT. INSURANCE</button>
+            <!-- List items below the button -->
+            <ul class="mobi-ul">
+              <li>
+                LVerify coverage for medical services at Lakeshore Hospitals.
+              </li>
+              <li>
+                Patient services assistance available for understanding
+                insurance specifics.
+              </li>
+              <li>
+                Facilities a seamless claims process for your peace of mind.
+              </li>
+              <br class="mobi-br" />
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <!-- Second Box -->
+          <div class="box">
+            <!-- Button at the top -->
+            <button class="btn checklist-btn">HOTEL & STAY</button>
+            <!-- List items below the button -->
+            <ul class="mobi-ul">
+              <li>Strategically located accommodations to suit preferences.</li>
+              <li>
+                Guidance from patient services for the right stay options.
+              </li>
+              <li>
+                Make your stay comfortable and convenient for a focus on health.
+              </li>
+              <br class="mobi-br" />
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <!-- Second Box -->
+          <div class="box">
+            <!-- Button at the top -->
+            <button class="btn checklist-btn">FOOD & CUSINE</button>
+            <!-- List items below the button -->
+            <ul class="mobi-ul">
+              <li>
+                Explore local and international cuisines with dietary
+                considerations.
+              </li>
+              <li>
+                Patient services guidance on dining options tailored to your
+                needs.
+              </li>
+              <li>
+                Savour culinary delights while prioritising nourshiments during
+                your stay.
+              </li>
+            </ul>
+            <br class="mobi-br" />
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <!-- Second Box -->
+        </div>
+
+        <div class="col-md-6">
+          <!-- Second Box -->
+          <div class="box">
+            <!-- Button at the top -->
+            <button class="btn checklist-btn">LANGUAGE CHANGE</button>
+            <!-- List items below the button -->
+            <ul>
+              <li>
+                Multilingual Patient Services team for effective communication.
+              </li>
+              <li>
+                Language interpretations services to bridge communication gaps.
+              </li>
+              <li>
+                Adapt seamlessly to a new language, ensuring a smooth healthcare
+                experience.
+              </li>
+            </ul>
+          </div>
+        </div>
+        <br />
+
+        <div class="col-md-3">
+          <!-- Second Box -->
+        </div>
+      </div>
+    </div>
+
+    <!--end-->
+    <!--Why Choose-->
+    <div class="container" id="hosplan">
+      <h1 class="p-3">Why Choose Hosplan</h1>
+
+      <div class="row g-4 row_gap">
+        <div class="col-md-6">
+          <div class="box h-100 p-3 p-md-4">
+            <p class="testi-text mb-0">
+              <strong class="card-title-1">Free Opinions</strong><br />
+              Get complimentary medical opinions and treatment guidance from
+              experienced specialists before you travel, helping you make
+              informed healthcare decisions with confidence.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="box h-100 p-3 p-md-4">
+            <p class="testi-text mb-0">
+              <strong class="card-title-1">Teleconsultation with Doctors</strong
+              ><br />
+              Connect directly with leading doctors via video or phone
+              consultation to discuss your medical reports, treatment plan, and
+              expected recovery timeline.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="box h-100 p-3 p-md-4">
+            <p class="testi-text mb-0">
+              <strong class="card-title-1">Priority in Hospital Services</strong
+              ><br />
+              Enjoy fast-track appointment scheduling, priority hospital
+              admissions, and dedicated coordination for diagnostics and
+              consultations without unnecessary waiting.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="box h-100 p-3 p-md-4">
+            <p class="testi-text mb-0">
+              <strong class="card-title-1">All Local Support in India</strong
+              ><br />
+              Receive end-to-end local assistance in India, including airport
+              transfers, accommodation arrangements, language interpretation,
+              and a dedicated care coordinator.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <div class="box h-100 p-3 p-md-4">
+            <p class="testi-text mb-0">
+              <strong class="card-title-1">Visa Invitation</strong><br />
+              Get prompt assistance with official medical visa invitation
+              letters and required hospital documentation for you and your
+              accompanying attendants.
             </p>
           </div>
         </div>
       </div>
-      <div class="col-md-4">
-        <div class="card card-pnt">
-          <img src="assets/img/i-con-1.svg" class=" rounded-circle" alt="Circle Image">
-          <div class="card-body">
-            <h1 class="card-title-1">Save Time & Money</h1>
-            <p class="card-text">We understand the criticality of time in healthcare. Our protocols & teams are well
-              designed to handle emergencies & planned treatments. We save our patient's precious time & money at all
-              steps of travel & treatment.</p>
+    </div>
+
+    <!--end-->
+    <br /><br />
+    <div class="container text-center">
+      <h1>
+        Hotels and Guest Houses at all budget<br />Near Lakeshore HOSPITAL KOCHI
+      </h1>
+    </div>
+    <br /><br />
+    <!--hotal-->
+    <div class="container" id="hotels">
+      <div
+        id="carouselExampleControls"
+        class="carousel slide"
+        data-ride="carousel"
+      >
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="row">
+              <div class="col-sm-12 col-md-3">
+                <div class="card card-hotel">
+                  <div class="price">₹3043</div>
+                  <div class="distance">
+                    <i class="fa fa-map-marker"></i> 2.4km
+                  </div>
+
+                  <div class="card-img-top-I"></div>
+                  <div class="card-body">
+                    <h5 class="card-title-hotel">Hotel Kumkum</h5>
+                    <p class="card-text-hotel">Restaurant, Free breakfast</p>
+                    <a
+                      href="#"
+                      class="btn btn-hotel"
+                      onclick="
+                        LC_API.open_chat_window();
+                        return false;
+                      "
+                      >CHAT WITH US FOR BEST DEALS</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <!--new hotel-->
+              <div class="col-sm-12 col-md-3">
+                <div class="card card-hotel">
+                  <div class="price">₹3251</div>
+                  <div class="distance">
+                    <i class="fa fa-map-marker"></i>2.7km
+                  </div>
+
+                  <div class="card-img-top-2"></div>
+                  <div class="card-body">
+                    <h5 class="card-title-hotel">Hotel Ashyana</h5>
+                    <p class="card-text-hotel">Pool, Near public transit</p>
+                    <a
+                      href="#"
+                      class="btn btn-hotel"
+                      onclick="
+                        LC_API.open_chat_window();
+                        return false;
+                      "
+                      >CHAT WITH US FOR BEST DEALS</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <!--new hotel-->
+              <div class="col-sm-12 col-md-3">
+                <div class="card card-hotel">
+                  <div class="price">₹3607</div>
+                  <div class="distance">
+                    <i class="fa fa-map-marker"></i>3.1km
+                  </div>
+
+                  <div class="card-img-top-3"></div>
+                  <div class="card-body">
+                    <h5 class="card-title-hotel">Home Sweet Home</h5>
+                    <p class="card-text-hotel">Pool, Near public transit</p>
+                    <a
+                      href="#"
+                      class="btn btn-hotel"
+                      onclick="
+                        LC_API.open_chat_window();
+                        return false;
+                      "
+                      >CHAT WITH US FOR BEST DEALS</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <!--new hotel-->
+              <div class="col-sm-12 col-md-3">
+                <div class="card card-hotel">
+                  <div class="price">₹5040</div>
+                  <div class="distance">
+                    <i class="fa fa-map-marker"></i> 200m
+                  </div>
+
+                  <div class="card-img-top-4"></div>
+                  <div class="card-body">
+                    <h5 class="card-title-hotel">Hotel Ashyana</h5>
+                    <p class="card-text-hotel">Pool, Near public transit</p>
+                    <a
+                      href="#"
+                      class="btn btn-hotel"
+                      onclick="
+                        LC_API.open_chat_window();
+                        return false;
+                      "
+                      >CHAT WITH US FOR BEST DEALS</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+          <div class="carousel-item">
+            <div class="row">
+              <!--new hotel-->
+              <div class="col-sm-12 col-md-3">
+                <div class="card card-hotel">
+                  <div class="price">₹3416</div>
+                  <div class="distance">
+                    <i class="fa fa-map-marker"></i> 2.7km
+                  </div>
+
+                  <div class="card-img-top-5"></div>
+                  <div class="card-body">
+                    <h5 class="card-title-hotel">Hotel Kalpana</h5>
+                    <p class="card-text-hotel">
+                      Great breakfast, Great location
+                    </p>
+                    <a
+                      href="#"
+                      class="btn btn-hotel"
+                      onclick="
+                        LC_API.open_chat_window();
+                        return false;
+                      "
+                      >CHAT WITH US FOR BEST DEALS</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <!--new hotel-->
+              <div class="col-sm-12 col-md-3">
+                <div class="card card-hotel">
+                  <div class="price">₹2701</div>
+                  <div class="distance">
+                    <i class="fa fa-map-marker"></i>2.5km
+                  </div>
+
+                  <div class="card-img-top-6"></div>
+                  <div class="card-body">
+                    <h5 class="card-title-hotel">Hotel Balwas</h5>
+                    <p class="card-text-hotel">Restaurant, Free breakfast</p>
+                    <a
+                      href="#"
+                      class="btn btn-hotel"
+                      onclick="
+                        LC_API.open_chat_window();
+                        return false;
+                      "
+                      >CHAT WITH US FOR BEST DEALS</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <!--new hotel-->
+              <div class="col-sm-12 col-md-3">
+                <div class="card card-hotel">
+                  <div class="price">₹2184</div>
+                  <div class="distance">
+                    <i class="fa fa-map-marker"></i> 2.7km
+                  </div>
+
+                  <div class="card-img-top-7"></div>
+                  <div class="card-body">
+                    <h5 class="card-title-hotel">Hotel Briteway</h5>
+                    <p class="card-text-hotel">Pool, Great location</p>
+                    <a
+                      href="#"
+                      class="btn btn-hotel"
+                      onclick="
+                        LC_API.open_chat_window();
+                        return false;
+                      "
+                      >CHAT WITH US FOR BEST DEALS</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <!--new hotel-->
+              <div class="col-sm-12 col-md-3">
+                <div class="card card-hotel">
+                  <div class="price">₹3407</div>
+                  <div class="distance">
+                    <i class="fa fa-map-marker"></i>3.2km
+                  </div>
+
+                  <div class="card-img-top-8"></div>
+                  <div class="card-body">
+                    <h5 class="card-title-hotel">Treebo Trend Amber</h5>
+                    <p class="card-text-hotel">Free Wi-Fi ,Free breakfast</p>
+                    <a
+                      href="#"
+                      class="btn btn-hotel"
+                      onclick="
+                        LC_API.open_chat_window();
+                        return false;
+                      "
+                      >CHAT WITH US FOR BEST DEALS</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Add more carousel items for each card -->
+          </div>
+
+          <a
+            class="carousel-control-prev"
+            href="#carouselExampleControls"
+            role="button"
+            data-slide="prev"
+          >
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="sr-only">Previous</span>
+          </a>
+          <a
+            class="carousel-control-next"
+            href="#carouselExampleControls"
+            role="button"
+            data-slide="next"
+          >
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="sr-only">Next</span>
+          </a>
         </div>
       </div>
-      <div class="col-md-4">
-        <div class="card card-pnt">
-          <img src="assets/img/i-con-3.svg" class=" rounded-circle" alt="Circle Image">
-          <div class="card-body">
-            <h1 class="card-title-1">Comprehensive Care</h1>
-            <p class="card-text">End-to-End care from initial Opinion & Cost Estimates form best 5 hospitals,
-              visa-related, flights, airport pick-up, guest house, food, kitchen, local transport, SIM card, wi-fi,
-              doctors meetings, hospital admission, discharge, follow up, drop back to airport.</p>
+      <!--end-->
+      <br />
+      <div class="container text-center">
+        <span style="color: #2f3236; font-size: 12px"
+          >*rates may vary depending on type of room, desired features and level
+          of customization</span
+        >
+      </div>
+    </div>
+
+    <script>
+      // Function to check if the screen width is less than 768px (mobile devices)
+      function isMobile() {
+        return window.innerWidth < 768;
+      }
+
+      // Disable carousel auto slide for mobile devices
+      $(document).ready(function () {
+        if (isMobile()) {
+          $("#carouselExampleControls").carousel({ interval: false });
+        }
+      });
+    </script>
+    <br />
+    <!--banner-->
+    <div class="container-fluid no-padding-container banner-bn" id="">
+      <div class="container">
+        <div class="row bnnr-row">
+          <div class="col-6 bnnr-mobi">
+            <p>CONNECT WITH AN EXPERT FOR PERSONALISED GUIDANCE & SUPPORT</p>
+          </div>
+          <div class="col-6 text-right chat_col">
+            <a
+              href="https://what.sapp.link/lakeshore-kochi"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-bnnr"
+            >
+              <i class="fa fa-whatsapp mx-1"></i> Connect on WhatsApp
+            </a>
           </div>
         </div>
       </div>
     </div>
-  </div>
+    <!--end-->
 
-  <!--end-->
-  <br>
-  <footer class="footer">
+    <br />
+    <div class="container text-center">
+      <h1>
+        International Patient Services <br />
+        Lakeshore Hospital
+      </h1>
+    </div>
+    <br />
+    <!--Patient Services -->
     <div class="container">
       <div class="row">
         <div class="col-md-4">
-          <h5><b>Contact Info</b></h5>
-          <p>Address : XVI/612,
-            Lakeshore Hospital and Research Centre Ltd, Ernakulam, Kerala - 682040
-          </p>
-          <button class="footer-btn"> <i class="fa fa-phone"></i>
-            (+91) 88008 44573</button><br><br>
-          <span class="text-center">Patient Services by</span><br>
-          <img src="assets/logo/Layer 1.svg" alt="footer-logo">
-        </div><br><br>
-        <div class="col-md-4 lin-as">
-          <h5 class="q-l"><b>Quick links</b></h5>
-          <p>Disclaimer</p>
-          <p>Term & Conditions</p>
-          <p>Privacy Policy</p>
-          <p>Chat on Whatsapp</p>
-
-        </div>
-        <div class="col-md-4 lin-as">
-          <h5><b>Departments & Specialists</b></h5>
-          <p>Kidney Transplant</p>
-          <p>Liver Transplant</p>
-          <p>Orthopedics</p>
-          <p>Cardiology</p>
-          <p>Oncology</p>
-
-        </div>
-      </div>
-    </div>
-  </footer>
-
-
-  <button id="openBtn" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false">
-    <img src="assets/logo/logo.png" class="drawer-launcher-logo" alt="Lakeshore Hospital">
-    <span>International Patient Care</span>
-  </button>
-
-  <div id="drawer" class="drawer" role="dialog" aria-labelledby="drawerTitle" aria-hidden="true">
-    <div id="imasCircle" aria-hidden="true">IMAS</div>
-    <div class="drawer-content">
-      <button id="closeBtn" type="button" aria-label="Close support panel">
-        <span aria-hidden="true">&times;</span>
-      </button>
-
-      <div class="drawer-banner">
-        <img src="assets/logo/logo.png" alt="Lakeshore Hospital">
-        <h2 id="drawerTitle">International Patient Care</h2>
-        <p>International Support On Whatsapp</p>
-      </div>
-
-      <div class="drawer-items">
-        <h2>International Support On Whatsapp</h2>
-        <a class="drawer-whatsapp-button" href="https://wa.me/9899187773" target="_blank" rel="noopener noreferrer">
-          <i class="fa fa-whatsapp" aria-hidden="true"></i> Connect on Whatsapp
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!--sticky element-->
-  <!-- <div class="container">
-    <div class="row">
-      <div class="col-md-6"> -->
-  <!-- Your content here -->
-  <!-- </div>
-      <div class="col-md-6">
-        <div class="sticky-text text-center"> -->
-  <!-- Sticky text here -->
-  <!-- <span class="get_text">Get’s Doctor Opinion</span>
-          <br>
-          <div class="icon-container"> -->
-  <!-- Three icons inline here -->
-  <!-- <a href=" https://wa.me/9899187773  " style="color: white;"> <i class="fa fa-whatsapp"></i></a>
-            <i class="fa fa-envelope"></i>
-            <a href="tel:9899187773" style="color: white;">
-              <i class="fa fa-phone"></i></a>
+          <div class="card card-pnt">
+            <img
+              src="assets/img/i-con-2.svg"
+              class="rounded-circle"
+              alt="Circle Image"
+            />
+            <div class="card-body">
+              <h1 class="card-title-1 text-center">Personalised Experience</h1>
+              <p class="card-text">
+                Our teams comprise of travel professionals & doctors. Each
+                provides a personalized care to our patients. This ensures the
+                highest quality of care is given at a pace the patient is
+                comfortable with & improves overall healthcare experience.
+              </p>
+            </div>
           </div>
         </div>
-
+        <div class="col-md-4">
+          <div class="card card-pnt">
+            <img
+              src="assets/img/i-con-1.svg"
+              class="rounded-circle"
+              alt="Circle Image"
+            />
+            <div class="card-body">
+              <h1 class="card-title-1">Save Time & Money</h1>
+              <p class="card-text">
+                We understand the criticality of time in healthcare. Our
+                protocols & teams are well designed to handle emergencies &
+                planned treatments. We save our patient's precious time & money
+                at all steps of travel & treatment.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-pnt">
+            <img
+              src="assets/img/i-con-3.svg"
+              class="rounded-circle"
+              alt="Circle Image"
+            />
+            <div class="card-body">
+              <h1 class="card-title-1">Comprehensive Care</h1>
+              <p class="card-text">
+                End-to-End care from initial Opinion & Cost Estimates form best
+                5 hospitals, visa-related, flights, airport pick-up, guest
+                house, food, kitchen, local transport, SIM card, wi-fi, doctors
+                meetings, hospital admission, discharge, follow up, drop back to
+                airport.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </div> -->
 
-  <!---->
-  <script>
-    /* Start of LiveChat (www.livechat.com) code */
+    <!--end-->
+    <br />
+    <footer class="footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4">
+            <h5><b>Contact Info</b></h5>
+            <p>
+              Address : XVI/612, Lakeshore Hospital and Research Centre Ltd,
+              Ernakulam, Kerala - 682040
+            </p>
+            <button class="footer-btn">
+              <i class="fa fa-phone"></i> (+91) 88008 44573</button
+            ><br /><br />
+            <span class="text-center">Patient Services by</span><br />
+            <img src="assets/logo/Layer 1.svg" alt="footer-logo" />
+          </div>
+          <br /><br />
+          <div class="col-md-4 lin-as">
+            <h5 class="q-l"><b>Quick links</b></h5>
+            <p>Disclaimer</p>
+            <p>Term & Conditions</p>
+            <p>Privacy Policy</p>
+            <p>Chat on Whatsapp</p>
+          </div>
+          <div class="col-md-4 lin-as">
+            <h5><b>Departments & Specialists</b></h5>
+            <p>Kidney Transplant</p>
+            <p>Liver Transplant</p>
+            <p>Orthopedics</p>
+            <p>Cardiology</p>
+            <p>Oncology</p>
+          </div>
+        </div>
+      </div>
+    </footer>
 
-    function ipLookUp() {
-      var e = new XMLHttpRequest();
-      (e.onreadystatechange = function () {
-        if (4 == this.readyState && 200 == this.status) {
-          var n = JSON.parse(e.response);
-          console.log("location responce ", n, n.country),
-            (window.ttLocation = n.country),
-            initChat();
+    <button
+      id="openBtn"
+      type="button"
+      aria-haspopup="dialog"
+      aria-controls="drawer"
+      aria-expanded="false"
+    >
+      <a
+        href="https://what.sapp.link/lakeshore-kochi"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          src="assets/logo/logo.png"
+          class="drawer-launcher-logo"
+          alt="Lakeshore Hospital"
+        />
+        <span>International Patient Care</span>
+      </a>
+    </button>
+
+    <div
+      id="drawer"
+      class="drawer"
+      role="dialog"
+      aria-labelledby="drawerTitle"
+      aria-hidden="true"
+    >
+      <div id="imasCircle" aria-hidden="true">IMAS</div>
+      <div class="drawer-content">
+        <button id="closeBtn" type="button" aria-label="Close support panel">
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <div class="drawer-banner">
+          <img src="assets/logo/logo.png" alt="Lakeshore Hospital" />
+          <h2 id="drawerTitle">International Patient Care</h2>
+          <p>International Support On Whatsapp</p>
+        </div>
+
+        <div class="drawer-items">
+          <h2>International Support On Whatsapp</h2>
+          <a
+            class="drawer-whatsapp-button"
+            href="https://what.sapp.link/lakeshore-kochi"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fa fa-whatsapp" aria-hidden="true"></i> Connect on
+            Whatsapp
+          </a>
+        </div>
+      </div>
+    </div>
+    <script>
+      function ipLookUp() {
+        var e = new XMLHttpRequest();
+        ((e.onreadystatechange = function () {
+          if (4 == this.readyState && 200 == this.status) {
+            var n = JSON.parse(e.response);
+            (console.log("location responce ", n, n.country),
+              (window.ttLocation = n.country),
+              initChat());
+          }
+
+          function alpx() {
+            fetch(
+              "https://asia-east2-handy-amplifier-259811.cloudfunctions.net/geolocation/api/data",
+            )
+              .then((response) => response.json())
+              .then((data) => {
+                // Make sure the 'data' object is defined and has the 'country' property
+                if (data.country === "IN") {
+                  document.title = "Page not found";
+                } else {
+                  console.log("maxx");
+                }
+              });
+          }
+          alpx();
+        }),
+          e.open(
+            "GET",
+            "https://asia-east2-handy-amplifier-259811.cloudfunctions.net/geolocation",
+            !0,
+          ),
+          e.send());
+      }
+      function initChat() {
+        if ("IN" === window.ttLocation) {
+          document.body.innerHTML =
+            "<h1 class ='maxx1' style='text-align: center; padding-top: 100vh; transform: translateY(-50%); color: black'> 404 Page Not Found</h1>";
         }
+      }
+      window.onload = function () {
+        setInitialCardVisibility();
+      };
+      ipLookUp();
 
-        function alpx() {
-          fetch('https://asia-east2-handy-amplifier-259811.cloudfunctions.net/geolocation/api/data')
-            .then(response => response.json())
-            .then(data => {
-              // Make sure the 'data' object is defined and has the 'country' property
-              if (data.country === "IN") {
-                document.title = "Page not found";
+      function setInitialCardVisibility() {}
+    </script>
 
+    <script>
+      function openNav() {
+        document.getElementById("sidebar").style.width = "40%";
+      }
+
+      function closeNav() {
+        document.getElementById("sidebar").style.width = "0";
+      }
+
+      function callevent() {
+        setTimeout(openNav, 10000);
+      }
+
+      callevent();
+
+      let clickCount = 0;
+
+      // Function to be executed on the first click
+      function onFirstClick() {
+        setTimeout(openNav, 15000); // Execute openNav after 10 seconds
+      }
+
+      // Function to be executed on the second click
+      function onSecondClick() {
+        setTimeout(openNav, 30000); // Execute openNav after 150 seconds (2.5 minutes)
+      }
+
+      // Function to be executed on the third click
+      function onThirdClick() {
+        setTimeout(openNav, 60000); // Execute openNav after 150 seconds (2.5 minutes)
+      }
+    </script>
+    <script>
+      const drawer = document.getElementById("drawer");
+      const openButton = document.getElementById("openBtn");
+      const closeButton = document.getElementById("closeBtn");
+      let drawerAutoOpen;
+
+      function setDrawerOpen(isOpen) {
+        drawer.classList.toggle("is-open", isOpen);
+        drawer.setAttribute("aria-hidden", String(!isOpen));
+        openButton.setAttribute("aria-expanded", String(isOpen));
+
+        if (!isOpen && drawerAutoOpen) {
+          window.clearTimeout(drawerAutoOpen);
+        }
+      }
+
+      openButton.addEventListener("click", function () {
+        window.clearTimeout(drawerAutoOpen);
+        setDrawerOpen(true);
+      });
+
+      closeButton.addEventListener("click", function () {
+        setDrawerOpen(false);
+      });
+
+      document.body.addEventListener("click", function (event) {
+        if (
+          window.innerWidth >= 768 &&
+          !drawer.contains(event.target) &&
+          !openButton.contains(event.target)
+        ) {
+          setDrawerOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && drawer.classList.contains("is-open")) {
+          setDrawerOpen(false);
+        }
+      });
+
+      drawerAutoOpen = window.setTimeout(function () {
+        setDrawerOpen(true);
+      }, 10000);
+
+      // Mobile navbar collapse helpers
+      (function () {
+        const mobileHeader = document.querySelector(".mobile-sticky-header");
+        const mobileMenu = document.getElementById("mobileNavbarMenu");
+        const mobileToggle = document.querySelector(".mobile-nav-toggle");
+        if (!mobileHeader || !mobileMenu || !mobileToggle) return;
+
+        document
+          .querySelectorAll("#mobileNavbarMenu a")
+          .forEach(function (link) {
+            link.addEventListener("click", function () {
+              document
+                .querySelectorAll("#mobileNavbarMenu .mobile-menu-link")
+                .forEach(function (item) {
+                  item.classList.remove("active");
+                });
+              if (link.classList.contains("mobile-menu-link")) {
+                link.classList.add("active");
+              }
+              if (window.jQuery && window.jQuery.fn.collapse) {
+                window.jQuery(mobileMenu).collapse("hide");
               } else {
-                console.log("maxx");
+                mobileMenu.classList.remove("show");
+                mobileToggle.setAttribute("aria-expanded", "false");
               }
             });
-
-
-        }
-        alpx();
-      }),
-
-        e.open(
-          "GET",
-          "https://asia-east2-handy-amplifier-259811.cloudfunctions.net/geolocation",
-          !0
-        ),
-        e.send();
-
-    }
-    function initChat() {
-      "IN" === window.ttLocation
-        ? (document.body.innerHTML =
-          "<h1 class ='maxx1' style='text-align: center; padding-top: 100vh; transform: translateY(-50%); color: black'> 404 Page Not Found</h1>")
-        : (console.log("starting the chat ", window.ttLocation),
-          (window.__lc = window.__lc || {}),
-          (window.__lc.license = 7595311),
-          (function (e, n, t) {
-            function l(e) {
-              return o._h ? o._h.apply(null, e) : o._q.push(e);
-            }
-            var o = {
-              _q: [],
-              _h: null,
-              _v: "2.0",
-              on: function () {
-                l(["on", t.call(arguments)]);
-              },
-              once: function () {
-                l(["once", t.call(arguments)]);
-              },
-              off: function () {
-                l(["off", t.call(arguments)]);
-              },
-              get: function () {
-                if (!o._h)
-                  throw Error(
-                    "[LiveChatWidget] You can't use getters before load."
-                  );
-                return l(["get", t.call(arguments)]);
-              },
-              call: function () {
-                l(["call", t.call(arguments)]);
-              },
-              init: function () {
-                var e = n.createElement("script");
-                (e.async = !0),
-                  (e.type = "text/javascript"),
-                  (e.src = "https://cdn.livechatinc.com/tracking.js"),
-                  n.head.appendChild(e);
-              },
-            };
-            e.__lc.asyncInit || o.init(),
-              (e.LiveChatWidget = e.LiveChatWidget || o);
-          })(window, document, [].slice));
-    }
-    (window.onload = function () {
-      setInitialCardVisibility();
-    }),
-      ipLookUp(),
-      window.addEventListener("load", function () {
-        console.log("Page loaded ", window.ttLocation),
-          "IN" !== window.ttLocation &&
-          ((window.__lc = window.__lc || {}),
-            (window.__lc.license = 7595311),
-            (function (e, n, t) {
-              function l(e) {
-                return o._h ? o._h.apply(null, e) : o._q.push(e);
-              }
-              var o = {
-                _q: [],
-                _h: null,
-                _v: "2.0",
-                on: function () {
-                  l(["on", t.call(arguments)]);
-                },
-                once: function () {
-                  l(["once", t.call(arguments)]);
-                },
-                off: function () {
-                  l(["off", t.call(arguments)]);
-                },
-                get: function () {
-                  if (!o._h)
-                    throw Error(
-                      "[LiveChatWidget] You can't use getters before load."
-                    );
-                  return l(["get", t.call(arguments)]);
-                },
-                call: function () {
-                  l(["call", t.call(arguments)]);
-                },
-                init: function () {
-                  var e = n.createElement("script");
-                  (e.async = !0),
-                    (e.type = "text/javascript"),
-                    (e.src = "https://cdn.livechatinc.com/tracking.js"),
-                    n.head.appendChild(e);
-                },
-              };
-              e.__lc.asyncInit || o.init(),
-                (e.LiveChatWidget = e.LiveChatWidget || o);
-            })(window, document, [].slice));
-      });
-
-    function setInitialCardVisibility() { };
-
-  </script>
-
-
-  <script>
-
-    function openNav() {
-      document.getElementById("sidebar").style.width = "40%";
-
-    }
-
-    function closeNav() {
-      document.getElementById("sidebar").style.width = "0";
-    }
-
-    function callevent() {
-      setTimeout(openNav, 10000);
-    }
-
-    callevent();
-
-    let clickCount = 0;
-
-    // Function to be executed on the first click
-    function onFirstClick() {
-      setTimeout(openNav, 15000); // Execute openNav after 10 seconds
-    }
-
-    // Function to be executed on the second click
-    function onSecondClick() {
-      setTimeout(openNav, 30000); // Execute openNav after 150 seconds (2.5 minutes)
-    }
-
-    // Function to be executed on the third click
-    function onThirdClick() {
-      setTimeout(openNav, 60000); // Execute openNav after 150 seconds (2.5 minutes)
-
-    }
-  </script>
-  <script>
-    const drawer = document.getElementById('drawer');
-    const openButton = document.getElementById('openBtn');
-    const closeButton = document.getElementById('closeBtn');
-    let drawerAutoOpen;
-
-    function setDrawerOpen(isOpen) {
-      drawer.classList.toggle('is-open', isOpen);
-      drawer.setAttribute('aria-hidden', String(!isOpen));
-      openButton.setAttribute('aria-expanded', String(isOpen));
-
-      if (!isOpen && drawerAutoOpen) {
-        window.clearTimeout(drawerAutoOpen);
-      }
-    }
-
-    openButton.addEventListener('click', function () {
-      window.clearTimeout(drawerAutoOpen);
-      setDrawerOpen(true);
-    });
-
-    closeButton.addEventListener('click', function () {
-      setDrawerOpen(false);
-    });
-
-    document.body.addEventListener('click', function (event) {
-      if (window.innerWidth >= 768 && !drawer.contains(event.target) && !openButton.contains(event.target)) {
-        setDrawerOpen(false);
-      }
-    });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && drawer.classList.contains('is-open')) {
-        setDrawerOpen(false);
-      }
-    });
-
-    drawerAutoOpen = window.setTimeout(function () {
-      setDrawerOpen(true);
-    }, 10000);
-
-    // Mobile navbar collapse helpers
-    (function () {
-      const mobileHeader = document.querySelector('.mobile-sticky-header');
-      const mobileMenu = document.getElementById('mobileNavbarMenu');
-      const mobileToggle = document.querySelector('.mobile-nav-toggle');
-      if (!mobileHeader || !mobileMenu || !mobileToggle) return;
-
-      document.querySelectorAll('#mobileNavbarMenu a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          document.querySelectorAll('#mobileNavbarMenu .mobile-menu-link').forEach(function (item) {
-            item.classList.remove('active');
           });
-          if (link.classList.contains('mobile-menu-link')) {
-            link.classList.add('active');
-          }
-          if (window.jQuery && window.jQuery.fn.collapse) {
-            window.jQuery(mobileMenu).collapse('hide');
-          } else {
-            mobileMenu.classList.remove('show');
-            mobileToggle.setAttribute('aria-expanded', 'false');
+
+        document.addEventListener("click", function (e) {
+          if (
+            !mobileHeader.contains(e.target) &&
+            mobileMenu.classList.contains("show")
+          ) {
+            if (window.jQuery && window.jQuery.fn.collapse) {
+              window.jQuery(mobileMenu).collapse("hide");
+            } else {
+              mobileMenu.classList.remove("show");
+              mobileToggle.setAttribute("aria-expanded", "false");
+            }
           }
         });
-      });
+      })();
+    </script>
 
-      document.addEventListener('click', function (e) {
-        if (!mobileHeader.contains(e.target) && mobileMenu.classList.contains('show')) {
-          if (window.jQuery && window.jQuery.fn.collapse) {
-            window.jQuery(mobileMenu).collapse('hide');
-          } else {
-            mobileMenu.classList.remove('show');
-            mobileToggle.setAttribute('aria-expanded', 'false');
-          }
-        }
-      });
-    })();
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=AW-922729084"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
 
-  </script>
-</body>
+      gtag("config", "AW-922729084");
+    </script>
+
+    <script>
+      function trackConversion() {
+        gtag("event", "conversion", {
+          send_to: "AW-922729084/CONVERSION_LABEL",
+        });
+      }
+    </script>
+  </body>
+</html>
