@@ -99,6 +99,7 @@ interface InningsSummary {
   runs: number;
   wickets: number;
   overs: string;
+  runRate: string;
   scorecard: { name: string; runs: number; balls: number; isOut: boolean }[];
   fallOfWickets: FallOfWicket[];
 }
@@ -133,6 +134,7 @@ class Team {
       runs: this.totalRuns,
       wickets: this.wickets,
       overs: this.getOvers(),
+      runRate: this.getRunRate(this.ballsBowled, this.totalRuns),
       scorecard: this.players.map((p) => ({
         name: p.name,
         runs: p.runs,
@@ -162,16 +164,27 @@ class Team {
     this.players.push(player);
   }
 
-  showStatus() {
+  showStatus(oppositionTeam?: Team, isFirstInningsOfMatch: boolean = false) {
     console.log(`\n${this.name}'s Current Status:`);
-    console.log(
-      `Total Runs: ${this.totalRuns}, Wickets: ${
-        this.wickets
-      }, Overs: ${this.getOvers()}, Run Rate: ${this.getRunRate(
-        this.ballsBowled,
-        this.totalRuns,
-      )}`,
-    );
+    let statusLine = `Total Runs: ${this.totalRuns}, Wickets: ${
+      this.wickets
+    }, Overs: ${this.getOvers()}, Run Rate: ${this.getRunRate(
+      this.ballsBowled,
+      this.totalRuns,
+    )}`;
+
+    if (oppositionTeam && !isFirstInningsOfMatch) {
+      const diff = this.matchTotalRuns - oppositionTeam.matchTotalRuns;
+      if (diff > 0) {
+        statusLine += ` | Lead by ${diff} runs`;
+      } else if (diff < 0) {
+        statusLine += ` | Trail by ${Math.abs(diff)} runs`;
+      } else {
+        statusLine += ` | Scores are Level`;
+      }
+    }
+
+    console.log(statusLine);
   }
 
   getOvers(): string {
@@ -184,6 +197,8 @@ class Team {
     target: number,
     isFourthInnings: boolean,
     matchState: { ballsRemaining: number },
+    oppositionTeam?: Team,
+    isFirstInningsOfMatch: boolean = false,
   ): Promise<{ targetReached: boolean; matchBallsExhausted: boolean }> {
     let overRuns = 0;
     let ballCountInOver = 0;
@@ -191,7 +206,6 @@ class Team {
     let strikerIndex = 0;
     let nonStrikerIndex = 1;
     let nextBatsmanIndex = 2;
-    let inningsBalls = 0;
     let wicketFellThisBall = false;
 
     let striker = this.players[strikerIndex];
@@ -204,11 +218,10 @@ class Team {
     ) {
       console.log(`Bowler bowls to ${striker.name}...`);
 
-      await new Promise((resolve) => setTimeout(resolve, 15000));
+      await new Promise((resolve) => setTimeout(resolve, 7000));
 
       await striker.bat();
 
-      inningsBalls++;
       this.ballsBowled++;
       matchState.ballsRemaining--;
 
@@ -296,7 +309,7 @@ class Team {
         return { targetReached: true, matchBallsExhausted: false };
       }
 
-      // Optional Declaration logic (e.g., if a team piles on > 550 runs in 1st/2nd/3rd innings)
+      // Optional Declaration logic
       if (!isFourthInnings && this.totalRuns >= target) {
         console.log(`${this.name} declares at ${this.totalRuns}/${this.wickets}! 📣`);
         break;
@@ -316,7 +329,7 @@ class Team {
         }
 
         wicketFellThisBall = false;
-        this.showStatus();
+        this.showStatus(oppositionTeam, isFirstInningsOfMatch);
 
         if (isFourthInnings) {
           console.log(
@@ -326,7 +339,7 @@ class Team {
           );
         }
 
-        await new Promise((resolve) => setTimeout(resolve, 18000));
+        await new Promise((resolve) => setTimeout(resolve, 8000));
       }
     }
 
@@ -339,14 +352,14 @@ class Team {
       );
     }
 
-    this.showStatus();
+    this.showStatus(oppositionTeam, isFirstInningsOfMatch);
     return { targetReached: false, matchBallsExhausted };
   }
 }
 
 class Match {
-  England: Team;
   India: Team;
+  Australia: Team;
   totalOvers: number;
   maxBallsInMatch: number;
   days: number;
@@ -355,49 +368,49 @@ class Match {
   resultText: string = "";
 
   constructor(defaultCap: number) {
-    this.England = new Team("England");
     this.India = new Team("India");
+    this.Australia = new Team("Australia");
     this.days = 5;
-    this.totalOvers = 90 * this.days; // 450 overs in a Test match
-    this.maxBallsInMatch = this.totalOvers * 6; // 2700 balls
+    this.totalOvers = 90 * this.days;
+    this.maxBallsInMatch = this.totalOvers * 6;
     this.defaultCap = defaultCap;
   }
 
   createTeams() {
-    const englandBatsmen = [
-      "Ben Duckett",
-      "Emilio Gay",
-      "Jordan Cox",
-      "Joe Root",
-      "Harry Brook",
-      "Dan Lawrence",
-      "Jamie Smith",
-      "Gus Atkinson",
-      "Ollie Robinson",
-      "Jofra Archer",
-      "Josh Tongue",
-    ];
+  const indiaBatsmen = [
+  'Yashaswi Jaiswal',
+  'KL Rahul',
+  'Shubman Gill (c)',
+  'Sai Sudharsan',
+  'Rishabh Pant',
+  'Washington Sundar',
+  'Dhruv Jurel',
+  'Nitish Kumar Reddy',
+  'Ravindra Jadeja',
+  'Jasprit Bumrah',
+  'kuldeep yadav',
+];
 
-    const indiaBatsmen = [
-      "Yashaswi Jaiswal",
-      "KL Rahul",
-      "Shubman Gill (c)",
-      "Devdutt Padikkal",
-      "Rishabh Pant",
-      "Washington Sundar",
-      "Dhruv Jurel",
-      "Nitish Kumar Reddy",
-      "Aakash Deep",
-      "Gurnoor Brar",
-      "Jasprit Bumrah",
-    ];
-
-    englandBatsmen.forEach((name) => {
-      this.England.addPlayer(new Player(name, true, true, this.England));
-    });
+  const australiaBatsmen = [
+  "Usman Khawaja",
+  "Jake Weatherald",
+  "Marnus Labuschagne",
+  "Steve Smith",
+  "Travis Head",
+  "Cameron Green",
+  "Alex Carey",
+  "Mitchell Starc",
+  "Nathan Lyon",
+  "Brendan Doggett",
+  "Scott Boland"
+];
 
     indiaBatsmen.forEach((name) => {
-      this.India.addPlayer(new Player(name, true, false, this.India));
+      this.India.addPlayer(new Player(name, true, true, this.India));
+    });
+
+    australiaBatsmen.forEach((name) => {
+      this.Australia.addPlayer(new Player(name, true, false, this.Australia));
     });
   }
 
@@ -405,84 +418,116 @@ class Match {
     this.createTeams();
     const matchState = { ballsRemaining: this.maxBallsInMatch };
 
-    // ================= 1ST INNINGS (ENGLAND) =================
-    console.log("\n🏏 === 1ST INNINGS: ENGLAND === 🏏");
-    const inn1 = await this.England.batInInnings(this.defaultCap, false, matchState);
-    this.England.saveInningsSummary(1);
+    // ================= 1ST INNINGS (India) =================
+    console.log("\n🏏 === 1ST INNINGS: India === 🏏");
+    const inn1 = await this.India.batInInnings(
+      this.defaultCap,
+      false,
+      matchState,
+      this.Australia,
+      true,
+    );
+    this.India.saveInningsSummary(1);
     if (inn1.matchBallsExhausted) return this.finalizeDraw();
 
     // ================= 2ND INNINGS (INDIA) =================
     console.log("\n🏏 === 2ND INNINGS: INDIA === 🏏");
-    const inn2 = await this.India.batInInnings(this.defaultCap, false, matchState);
-    this.India.saveInningsSummary(1);
+    const inn2 = await this.Australia.batInInnings(
+      this.defaultCap,
+      false,
+      matchState,
+      this.India,
+      false,
+    );
+    this.Australia.saveInningsSummary(1);
     if (inn2.matchBallsExhausted) return this.finalizeDraw();
 
     // Check Follow-On (200+ run lead in a 5-day Test)
-    const firstInningsLead = this.England.totalRuns - this.India.totalRuns;
+    const firstInningsLead = this.India.totalRuns - this.Australia.totalRuns;
     if (firstInningsLead >= 200 && Math.random() < 0.7) {
       this.followOnEnforced = true;
       console.log(
-        `\n📢 England leads by ${firstInningsLead} runs and ENFORCES THE FOLLOW-ON!`,
+        `\n📢 India leads by ${firstInningsLead} runs and ENFORCES THE FOLLOW-ON!`,
       );
     }
 
     if (this.followOnEnforced) {
       // ================= 3RD INNINGS (INDIA FOLLOWING ON) =================
       console.log("\n🏏 === 3RD INNINGS: INDIA (FOLLOW-ON) === 🏏");
-      this.India.resetForInnings();
-      const inn3 = await this.India.batInInnings(this.defaultCap, false, matchState);
-      this.India.saveInningsSummary(2);
-
-      // Check if England won by an innings
-      if (this.India.matchTotalRuns < this.England.matchTotalRuns) {
-        if (inn3.matchBallsExhausted) return this.finalizeDraw();
-        const margin = this.England.matchTotalRuns - this.India.matchTotalRuns;
-        this.resultText = `🏆 England won by an innings and ${margin} runs!`;
-        return;
-      }
-
-      if (inn3.matchBallsExhausted) return this.finalizeDraw();
-
-      // ================= 4TH INNINGS (ENGLAND CHASING) =================
-      const target = this.India.matchTotalRuns - this.England.matchTotalRuns + 1;
-      console.log(`\n🏏 === 4TH INNINGS: ENGLAND (TARGET: ${target}) === 🏏`);
-      this.England.resetForInnings();
-      const inn4 = await this.England.batInInnings(target, true, matchState);
-      this.England.saveInningsSummary(2);
-
-      this.evaluateFourthInningsResult(
-        this.England,
+      this.Australia.resetForInnings();
+      const inn3 = await this.Australia.batInInnings(
+        this.defaultCap,
+        false,
+        matchState,
         this.India,
-        target,
-        inn4.targetReached,
-        inn4.matchBallsExhausted,
+        false,
       );
-    } else {
-      // ================= 3RD INNINGS (ENGLAND) =================
-      console.log("\n🏏 === 3RD INNINGS: ENGLAND === 🏏");
-      this.England.resetForInnings();
-      const inn3 = await this.England.batInInnings(this.defaultCap, false, matchState);
-      this.England.saveInningsSummary(2);
-      if (inn3.matchBallsExhausted) return this.finalizeDraw();
+      this.Australia.saveInningsSummary(2);
 
-      // Check if India already leads after 3 innings (rare, only if England scored 0 in 2nd dig after trailing)
-      if (this.India.matchTotalRuns > this.England.matchTotalRuns) {
-        const margin = this.India.matchTotalRuns - this.England.matchTotalRuns;
+      if (this.Australia.matchTotalRuns < this.India.matchTotalRuns) {
+        if (inn3.matchBallsExhausted) return this.finalizeDraw();
+        const margin = this.India.matchTotalRuns - this.Australia.matchTotalRuns;
         this.resultText = `🏆 India won by an innings and ${margin} runs!`;
         return;
       }
 
-      // ================= 4TH INNINGS (INDIA CHASING) =================
-      const target = this.England.matchTotalRuns - this.India.matchTotalRuns + 1;
-      console.log(`\n🏏 === 4TH INNINGS: INDIA (TARGET: ${target}) === 🏏`);
+      if (inn3.matchBallsExhausted) return this.finalizeDraw();
+
+      // ================= 4TH INNINGS (India CHASING) =================
+      const target = this.Australia.matchTotalRuns - this.India.matchTotalRuns + 1;
+      console.log(`\n🏏 === 4TH INNINGS: India (TARGET: ${target}) === 🏏`);
       this.India.resetForInnings();
-      const inn4 = await this.India.batInInnings(target, true, matchState);
+      const inn4 = await this.India.batInInnings(
+        target,
+        true,
+        matchState,
+        this.Australia,
+        false,
+      );
       this.India.saveInningsSummary(2);
 
       this.evaluateFourthInningsResult(
         this.India,
-        this.England,
+        this.Australia,
+        inn4.targetReached,
+        inn4.matchBallsExhausted,
+      );
+    } else {
+      // ================= 3RD INNINGS (India) =================
+      console.log("\n🏏 === 3RD INNINGS: India === 🏏");
+      this.India.resetForInnings();
+      const inn3 = await this.India.batInInnings(
+        this.defaultCap,
+        false,
+        matchState,
+        this.Australia,
+        false,
+      );
+      this.India.saveInningsSummary(2);
+      if (inn3.matchBallsExhausted) return this.finalizeDraw();
+
+      if (this.Australia.matchTotalRuns > this.India.matchTotalRuns) {
+        const margin = this.Australia.matchTotalRuns - this.India.matchTotalRuns;
+        this.resultText = `🏆 Australia won by an innings and ${margin} runs!`;
+        return;
+      }
+
+      // ================= 4TH INNINGS (INDIA CHASING) =================
+      const target = this.India.matchTotalRuns - this.Australia.matchTotalRuns + 1;
+      console.log(`\n🏏 === 4TH INNINGS: INDIA (TARGET: ${target}) === 🏏`);
+      this.Australia.resetForInnings();
+      const inn4 = await this.Australia.batInInnings(
         target,
+        true,
+        matchState,
+        this.India,
+        false,
+      );
+      this.Australia.saveInningsSummary(2);
+
+      this.evaluateFourthInningsResult(
+        this.Australia,
+        this.India,
         inn4.targetReached,
         inn4.matchBallsExhausted,
       );
@@ -492,11 +537,13 @@ class Match {
   evaluateFourthInningsResult(
     chasingTeam: Team,
     bowlingTeam: Team,
-    target: number,
     targetReached: boolean,
     matchBallsExhausted: boolean,
   ) {
-    if (targetReached || chasingTeam.matchTotalRuns >= bowlingTeam.matchTotalRuns + 1) {
+    if (
+      targetReached ||
+      chasingTeam.matchTotalRuns >= bowlingTeam.matchTotalRuns + 1
+    ) {
       this.resultText = `🏆 ${chasingTeam.name} won by ${10 - chasingTeam.wickets} wickets!`;
     } else if (matchBallsExhausted) {
       this.finalizeDraw();
@@ -517,10 +564,21 @@ class Match {
     console.log(`MATCH RESULT: ${this.resultText}`);
     console.log("==================================================\n");
 
-    [this.England, this.India].forEach((team) => {
+    // Same-line summary list of both innings for each team with Run Rate
+    console.log("========== INNINGS SUMMARY ==========");
+    [this.India, this.Australia].forEach((team) => {
       team.inningsHistory.forEach((inn) => {
         console.log(
-          `\n========== ${team.name.toUpperCase()} - INNINGS ${inn.inningsNumber} (${inn.runs}/${inn.wickets} in ${inn.overs} ov) ==========`,
+          `${team.name} (Inn ${inn.inningsNumber}): ${inn.runs}/${inn.wickets} (${inn.overs} ov) | RR: ${inn.runRate}`,
+        );
+      });
+    });
+
+    // Detailed scorecards and Fall of Wickets
+    [this.India, this.Australia].forEach((team) => {
+      team.inningsHistory.forEach((inn) => {
+        console.log(
+          `\n========== ${team.name.toUpperCase()} - INNINGS ${inn.inningsNumber} (${inn.runs}/${inn.wickets} in ${inn.overs} ov | RR: ${inn.runRate}) ==========`,
         );
         inn.scorecard.forEach((p) => {
           console.log(
@@ -528,12 +586,16 @@ class Match {
           );
         });
 
-        console.log(`\n--- Fall of Wickets (${team.name} Inn ${inn.inningsNumber}) ---`);
+        console.log(
+          `\n--- Fall of Wickets (${team.name} Inn ${inn.inningsNumber}) ---`,
+        );
         if (inn.fallOfWickets.length === 0) {
           console.log("No wickets fell.");
         } else {
           inn.fallOfWickets.forEach((fow) => {
-            console.log(`${fow.wicket}-${fow.score} (${fow.overs} ov) - ${fow.batsman}`);
+            console.log(
+              `${fow.wicket}-${fow.score} (${fow.overs} ov) - ${fow.batsman}`,
+            );
           });
         }
       });

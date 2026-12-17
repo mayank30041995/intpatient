@@ -1218,6 +1218,20 @@ const indiaBatsmen = [
   'Nitish Kumar Reddy',
   'Ravindra Jadeja',
   'Jasprit Bumrah',
+  'kuldeep yadav',
+];
+
+const indiaBatsmen = [
+  'Yashaswi Jaiswal',
+  'KL Rahul',
+  'Shubman Gill (c)',
+  'Sai Sudharsan',
+  'Rishabh Pant',
+  'Washington Sundar',
+  'Dhruv Jurel',
+  'Nitish Kumar Reddy',
+  'Ravindra Jadeja',
+  'Jasprit Bumrah',
   'Mohammed Siraj',
 ];
 
